@@ -36,7 +36,7 @@ export default function Journal() {
       id="journal"
       aria-labelledby="journal-title"
     >
-      <div className="journal-heading">
+      <div className="journal-heading" data-reveal>
         <span className="section-eyebrow">مجله نیلوا‌مون</span>
         <h2 id="journal-title">
           کمی مکث، <span>کمی کشف</span>
@@ -48,8 +48,13 @@ export default function Journal() {
       </div>
 
 <div className="nova-grid">
-  {topics.map((topic) => (
-    <article className={`nova-card nova-card--${topic.key}`} key={topic.key}>
+  {topics.map((topic, index) => (
+        <article
+      className={`nova-card nova-card--${topic.key}`}
+      key={topic.key}
+      data-reveal
+      data-reveal-delay={index * 120}
+    >
       <Image
         src={topic.image}
         alt=""

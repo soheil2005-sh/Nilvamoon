@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import {
   AnimatePresence,
   MotionConfig,
@@ -31,6 +31,37 @@ type AtlasCategory = {
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const ENTRY_MARKS = ["الف", "ب", "ج"] as const;
+/* آیکون‌های تزئینی بالای باکس توضیحات (هر آیکون = چند مسیر SVG) */
+const PANEL_ICONS: Partial<Record<CategoryId, string[][]>> = {
+  ancient: [
+    // چشم
+    [
+      "M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z",
+      "M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z",
+    ],
+    // ماه
+    ["M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z"],
+    // درخشش
+    [
+      "M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z",
+      "M19 17v4M17 19h4",
+    ],
+  ],
+  tarot: [
+    // کارت
+    [
+      "M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z",
+      "M12 8l1.2 2.6 2.8.3-2.1 1.9.6 2.8L12 14.2 9.5 15.6l.6-2.8L8 10.9l2.8-.3L12 8Z",
+    ],
+    // خورشید
+    [
+      "M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z",
+      "M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
+    ],
+    // ستاره
+    ["M12 3l2.4 5.6L20 9.3l-4.4 3.9L17 19l-5-3-5 3 1.4-5.8L4 9.3l5.6-.7z"],
+  ],
+};
 
 const CATEGORIES: readonly AtlasCategory[] = [
   {
@@ -135,7 +166,6 @@ function rayPath(
 /* ---------- اجزای کشیدنی (Living Symbols) ----------
    نکته: هیچ شرطی بر اساس کاهش حرکت در رندر نیست؛
    کاهش حرکت در CSS با «.atlas-svg path» اعمال می‌شود. */
-
 function Draw({
   d,
   className,
@@ -150,8 +180,9 @@ function Draw({
       d={d}
       className={className}
       initial={{ pathLength: 0, opacity: 0 }}
-      animate={{ pathLength: 1, opacity: 1 }}
-      transition={{ duration: 1.8, delay, ease: EASE }}
+      whileInView={{ pathLength: 1, opacity: 1 }}
+      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+      transition={{ duration: 1.1, delay: delay * 0.45, ease: EASE }}
     />
   );
 }
@@ -174,12 +205,12 @@ function FillDot({
       r={r}
       className="atlas-gold-fill"
       initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 1, delay, ease: EASE }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+      transition={{ duration: 0.7, delay: delay * 0.45, ease: EASE }}
     />
   );
 }
-
 function AtlasIllustration({
   id,
   pupilX,
@@ -762,7 +793,7 @@ const eyeRotation = useTransform(
             </p>
           </motion.header>
 
-          <div className="atlas-tabs" role="tablist" aria-label="دسته‌بندی نمادها">
+          <div className="atlas-tabs" role="tablist" aria-label="دسته‌بندی نمادها" data-reveal>
             {CATEGORIES.map((category, index) => {
               const selected = category.id === active.id;
               return (
@@ -790,9 +821,10 @@ const eyeRotation = useTransform(
             })}
           </div>
 
-          <div className="atlas-stage">
-<motion.div
-  className="atlas-vitrine"
+          <div className="atlas-stage" data-category={active.id}>
+            <motion.div
+                className="atlas-vitrine"
+              data-category={active.id}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
@@ -871,7 +903,6 @@ const eyeRotation = useTransform(
                 animate={{ x: "320%" }}
                 transition={{ duration: 1.5, ease: EASE }}
               />
-
               <div className="atlas-art">
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -879,25 +910,25 @@ const eyeRotation = useTransform(
                     className="atlas-art-frame"
                     initial={{ opacity: 0, scale: 0.97 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 1.02 }}
-                    transition={{ duration: 0.6, ease: EASE }}
+                    exit={{ opacity: 0, scale: 1.02, transition: { duration: 0.12 } }}
+                    transition={{ duration: 0.3, ease: EASE }}
                   >
-<AtlasIllustration
-  id={active.id}
-  pupilX={active.id === "ancient" ? pupilX : undefined}
-  pupilY={active.id === "ancient" ? pupilY : undefined}
-  eyeRotation={active.id === "ancient" ? eyeRotation : undefined}
-  waterDrift={active.id === "dream" ? waterDrift : undefined}
-  waterCounterDrift={
-    active.id === "dream" ? waterCounterDrift : undefined
-  }
-  waterSurge={active.id === "dream" ? waterSurge : undefined}
-  waterTouchX={active.id === "dream" ? waterTouchX : undefined}
-  waterTouchY={active.id === "dream" ? waterTouchY : undefined}
-  waterRippleKey={active.id === "dream" ? waterRipple.key : 0}
-  waterRippleX={waterRipple.x}
-  waterRippleY={waterRipple.y}
-/>
+                    <AtlasIllustration
+                      id={active.id}
+                      pupilX={active.id === "ancient" ? pupilX : undefined}
+                      pupilY={active.id === "ancient" ? pupilY : undefined}
+                      eyeRotation={active.id === "ancient" ? eyeRotation : undefined}
+                      waterDrift={active.id === "dream" ? waterDrift : undefined}
+                      waterCounterDrift={
+                        active.id === "dream" ? waterCounterDrift : undefined
+                      }
+                      waterSurge={active.id === "dream" ? waterSurge : undefined}
+                      waterTouchX={active.id === "dream" ? waterTouchX : undefined}
+                      waterTouchY={active.id === "dream" ? waterTouchY : undefined}
+                      waterRippleKey={active.id === "dream" ? waterRipple.key : 0}
+                      waterRippleX={waterRipple.x}
+                      waterRippleY={waterRipple.y}
+                    />
                   </motion.div>
                 </AnimatePresence>
               </div>
@@ -908,6 +939,8 @@ const eyeRotation = useTransform(
             <div
               className="atlas-panel"
               data-category={active.id}
+              data-reveal
+              data-reveal-delay="150"
               role="tabpanel"
               id="atlas-panel"
               aria-labelledby={`atlas-tab-${active.id}`}
@@ -919,8 +952,8 @@ const eyeRotation = useTransform(
                   className="atlas-panel-body"
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.4, ease: EASE }}
+                  exit={{ opacity: 0, y: -6, transition: { duration: 0.15 } }}
+                  transition={{ duration: 0.3, ease: EASE }}
                 >
                   <p className="atlas-panel-era">{active.era}</p>
                   <h3>{active.heading}</h3>
@@ -941,16 +974,22 @@ const eyeRotation = useTransform(
                   </ul>
                 </motion.div>
               </AnimatePresence>
-
-              {active.id === "tarot" && (
-                <svg className="atlas-panel-flower" viewBox="0 0 180 150" aria-hidden="true" focusable="false">
-                  <g fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round">
-                    <path d="M154 148C137 112 139 76 166 30M143 112C112 100 104 80 105 62M151 88C172 79 176 62 173 50" />
-                    <path d="M109 66C91 49 94 33 108 27C120 35 120 51 109 66ZM105 83C84 80 74 66 82 53C98 54 107 67 105 83ZM160 57C151 39 157 24 172 20C181 34 174 49 160 57Z" />
-                    <path d="M108 27C112 14 128 13 133 26C136 39 123 48 109 39C96 48 83 39 88 26C93 13 105 15 108 27Z" />
-                    <circle cx="108" cy="31" r="5" />
-                  </g>
-                </svg>
+                                  {PANEL_ICONS[active.id] && (
+                <div className="atlas-panel-icons" aria-hidden="true">
+                  {PANEL_ICONS[active.id]?.map((paths, i) => (
+                    <span
+                      key={`${active.id}-${i}`}
+                      className="atlas-panel-icon"
+                      style={{ animationDelay: `${i * 0.08}s, ${i * 0.7}s` }}
+                    >
+                      <svg viewBox="0 0 24 24" focusable="false">
+                        {paths.map((d) => (
+                          <path key={d} d={d} />
+                        ))}
+                      </svg>
+                    </span>
+                  ))}
+                </div>
               )}
               <div className="atlas-panel-footer">
                 <span className="atlas-soon">به‌زودی در بایگانی نمادها</span>

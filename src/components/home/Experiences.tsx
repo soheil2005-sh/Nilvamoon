@@ -58,7 +58,7 @@ export default function Experiences() {
       id="experiences"
       aria-labelledby="experiences-title"
     >
-      <div className="experiences-heading">
+      <div className="experiences-heading" data-reveal>
         <span className="section-eyebrow">✦ مسیرهای کشف و شهود ✦</span>
 
         <h2 id="experiences-title">
@@ -72,11 +72,13 @@ export default function Experiences() {
       </div>
 
       <div className="nova-grid">
-        {experiences.map((item) => (
+        {experiences.map((item, index) => (
           <article
             className={`nova-card nova-card--${item.kind}`}
             id={item.id}
             key={item.id}
+            data-reveal
+            data-reveal-delay={index * 120}
           >
             <Image
               src={item.image}
@@ -107,7 +109,7 @@ export default function Experiences() {
         ))}
       </div>
 
-      <div className="nova-cta-wrap">
+      <div className="nova-cta-wrap" data-reveal>
         {/* بعداً که صفحهٔ فال‌ها ساخته شد، فقط href را عوض کن؛ مثلاً href="/fal" */}
         <a href="#experiences" className="glass-cta">
           <span className="glass-cta-label">ادامه فال‌ها</span>

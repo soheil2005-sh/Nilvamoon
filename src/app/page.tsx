@@ -8,6 +8,7 @@ import Journal from "@/components/home/Journal";
 import About from "@/components/home/About";
 import Footer from "@/components/home/Footer";
 import FloatingDock from "@/components/layout/FloatingDock";
+import ScrollReveal from "@/components/layout/ScrollReveal";
 import { SITE_NAME, SITE_NAME_EN, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -43,12 +44,14 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
+      <ScrollReveal />
+
       <Header />
       <main>
         <Hero />
         <Experiences />
         <HowItWorks />
-        <SymbolsAtlas />   {/* ← خط جدید */}
+        <SymbolsAtlas />
         <Journal />
         <About />
       </main>

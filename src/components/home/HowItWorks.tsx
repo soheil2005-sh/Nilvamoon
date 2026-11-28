@@ -171,15 +171,14 @@ function HowCard({
   const bandX = useTransform(
     progress,
     [0, 1],
-    [`${-170 - index * 20}%`, `${210 - index * 20}%`]
+    [`${-45 - index * 10}%`, `${105 - index * 10}%`]
   );
-
   return (
     <motion.li
       className="how-grid-item"
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1, margin: "0px 0px 15% 0px" }}
+      viewport={{ once: true, amount: 0, margin: "0px 0px 35% 0px" }}
       transition={{
         duration: 0.55,
         delay: index * 0.08,
@@ -263,7 +262,7 @@ export default function HowItWorks() {
       ([entry]) => {
         section.dataset.inview = entry.isIntersecting ? "true" : "false";
       },
-      { rootMargin: "200px 0px" }
+        { rootMargin: "700px 0px" }
     );
 
     observer.observe(section);
@@ -316,7 +315,7 @@ export default function HowItWorks() {
         </div>
 
         <div className="how-inner">
-          <header className="how-heading">
+          <header className="how-heading" data-reveal>
             <div className="how-emblem" aria-hidden="true">
               <span className="how-emblem-halo" />
 
@@ -368,7 +367,7 @@ export default function HowItWorks() {
             ))}
           </ol>
 
-          <div className="how-note">
+          <div className="how-note" data-reveal>
             <span className="how-note-star" aria-hidden="true">
               ✧
             </span>

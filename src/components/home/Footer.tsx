@@ -11,7 +11,7 @@ setYear(new Date().getFullYear().toLocaleString("fa-IR", { useGrouping: false })
 
   return (
     <footer className="site-footer" id="contact">
-      <div className="footer-main">
+      <div className="footer-main" data-reveal>
         <a href="#home" className="footer-brand">
           NilvaMoon <span>☾</span>
         </a>
@@ -26,7 +26,7 @@ setYear(new Date().getFullYear().toLocaleString("fa-IR", { useGrouping: false })
         </nav>
       </div>
 
-      <div className="footer-bottom">
+      <div className="footer-bottom" data-reveal data-reveal-delay="150">
         <span>© {year} NilvaMoon</span>
         <span>ساخته‌شده برای لحظه‌های کشف</span>
       </div>
