@@ -7643,3 +7643,1183 @@ bottom: calc(16px + env(safe-area-inset-bottom, 0px));  z-index: 150;
     animation: none !important;
   }
 }
+
+/* =========================================
+   NILVAMOON — LUNAR HERO V5
+   ماه واقعی · آسمان شب · مدار کارت‌های متحرک
+   این بلوک باید آخرین بخش globals.css بماند.
+========================================= */
+
+/* ---------- ۱) ابعاد و متغیرها ---------- */
+
+.lunar {
+  --stage-w: 640px;
+  --stage-h: 600px;
+  --r: 232px;
+  --card-w: 160px;
+  --art-h: 58px;
+  --moon: 250px;
+  --sky: calc(var(--r) * 1.72);
+  --orbit-t: 72s;
+  --art-paper: rgba(255, 255, 255, 0.9);
+  --art-dark: #2a1a33;
+
+  position: relative;
+  width: min(100%, 680px);
+  justify-self: center;
+  direction: ltr;
+  container-type: inline-size;
+}
+
+.dark .lunar {
+  --art-paper: rgba(255, 255, 255, 0.12);
+  --art-dark: #120b1f;
+}
+
+/* مقدار پیش‌فرض مقیاس (برای مرورگرهای قدیمی) */
+.lunar-box {
+  --s: 0.82;
+  position: relative;
+  width: calc(var(--stage-w) * var(--s));
+  height: calc(var(--stage-h) * var(--s));
+  margin-inline: auto;
+}
+
+@media (max-width: 1180px) {
+  .lunar-box {
+    --s: 0.95;
+  }
+}
+
+@media (max-width: 640px) {
+  .lunar-box {
+    --s: 0.85;
+  }
+}
+
+/* مقیاس دقیق: عرض ستون ÷ عرض طراحی (حداکثر ۱) */
+@supports (scale: calc(tan(atan2(1px, 1px)))) {
+  .lunar-box {
+    --s: clamp(0.55, tan(atan2(100cqw, var(--stage-w))), 1);
+  }
+}
+
+.lunar-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  transform-origin: 0 0;
+  scale: var(--s);
+  isolation: isolate;
+}
+
+/* ---------- ۲) هاله و حلقه‌ها ---------- */
+
+.lunar-aura {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: calc(var(--sky) * 1.45);
+  height: calc(var(--sky) * 1.45);
+  margin: auto;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(233, 193, 183, 0.5) 0%,
+    rgba(201, 150, 190, 0.22) 38%,
+    rgba(120, 90, 170, 0.08) 58%,
+    transparent 72%
+  );
+  animation: lunar-breathe 7s ease-in-out infinite;
+}
+
+.dark .lunar-aura {
+  background: radial-gradient(
+    circle,
+    rgba(233, 193, 183, 0.22) 0%,
+    rgba(160, 110, 190, 0.14) 40%,
+    rgba(90, 60, 130, 0.05) 60%,
+    transparent 72%
+  );
+}
+
+.lunar-ring {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.lunar-ring--outer {
+  z-index: 1;
+  width: calc(var(--r) * 2 + 112px);
+  height: calc(var(--r) * 2 + 112px);
+  border: 1px dotted rgba(107, 69, 87, 0.22);
+}
+
+.dark .lunar-ring--outer {
+  border-color: rgba(233, 193, 183, 0.18);
+}
+
+/* مدار دقیق کارت‌ها + ستارهٔ دنباله‌دار */
+.lunar-ring--cards {
+  z-index: 3;
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  border: 1px dashed rgba(201, 160, 90, 0.5);
+  animation: lunar-turn 50s linear infinite reverse;
+}
+
+.dark .lunar-ring--cards {
+  border-color: rgba(233, 193, 183, 0.32);
+}
+
+.lunar-spark {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff, #f1cf95 50%, transparent 72%);
+  box-shadow: 0 0 12px 3px rgba(214, 170, 110, 0.75);
+}
+
+/* ---------- ۳) گنبد آسمان شب ---------- */
+
+.lunar-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: var(--sky);
+  height: var(--sky);
+  margin: auto;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(233, 193, 183, 0.45);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 40%,
+    #3b2b5c 0%,
+    #2a2048 36%,
+    #181230 70%,
+    #0f0a1f 100%
+  );
+  box-shadow:
+    0 0 0 7px rgba(255, 255, 255, 0.34),
+    0 0 0 8px rgba(201, 160, 90, 0.3),
+    0 34px 80px rgba(66, 38, 84, 0.34),
+    inset 0 0 70px rgba(201, 150, 190, 0.2);
+}
+
+.dark .lunar-sky {
+  box-shadow:
+    0 0 0 7px rgba(255, 255, 255, 0.06),
+    0 0 0 8px rgba(233, 193, 183, 0.22),
+    0 34px 80px rgba(0, 0, 0, 0.5),
+    inset 0 0 70px rgba(201, 150, 190, 0.16);
+}
+
+.lunar-nebula {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 25% 72%, rgba(201, 122, 160, 0.28), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 78% 25%, rgba(110, 120, 210, 0.26), transparent 70%);
+  animation: lunar-nebula 24s ease-in-out infinite alternate;
+}
+
+/* پرتوهای ظریف و آهستهٔ ماه */
+.lunar-rays {
+  position: absolute;
+  inset: -30%;
+  background: repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    rgba(255, 226, 214, 0.2) 0deg 0.7deg,
+    transparent 0.7deg 11deg
+  );
+  -webkit-mask-image: radial-gradient(circle, transparent 0 30%, #000 45%, transparent 72%);
+  mask-image: radial-gradient(circle, transparent 0 30%, #000 45%, transparent 72%);
+  animation: lunar-turn 180s linear infinite;
+}
+
+.lunar-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff6ee;
+  box-shadow: 0 0 6px 1px rgba(255, 226, 214, 0.8);
+  opacity: 0.3;
+  animation: lunar-twinkle 3s ease-in-out infinite;
+}
+
+/* شهاب */
+.lunar-meteor {
+  position: absolute;
+  top: 14%;
+  right: 4%;
+  width: 70px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(255, 240, 230, 0), rgba(255, 240, 230, 0.95));
+  opacity: 0;
+  transform: rotate(145deg);
+  animation: lunar-meteor 9s linear 3s infinite;
+}
+
+/* حلقهٔ دور ماه */
+.lunar-ring--moon {
+  width: calc(var(--moon) + 44px);
+  height: calc(var(--moon) + 44px);
+  border: 1px dashed rgba(233, 193, 183, 0.4);
+  animation: lunar-turn 90s linear infinite reverse;
+}
+
+.lunar-ring-star {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: #fff3dc;
+  box-shadow: 0 0 10px 2px rgba(246, 220, 174, 0.8);
+}
+
+/* ---------- ۴) خود ماه ---------- */
+
+.lunar-moon-glow {
+  position: absolute;
+  inset: 0;
+  width: calc(var(--moon) * 0.97);
+  height: calc(var(--moon) * 0.97);
+  margin: auto;
+  border-radius: 50%;
+  box-shadow:
+    0 0 32px 6px rgba(233, 193, 183, 0.6),
+    0 0 90px 28px rgba(201, 150, 190, 0.3);
+  animation: lunar-breathe 7s ease-in-out infinite;
+}
+
+.lunar-moon {
+  position: absolute;
+  inset: 0;
+  width: var(--moon);
+  height: var(--moon);
+  margin: auto;
+  animation: lunar-float 10s ease-in-out infinite;
+}
+
+.lunar-moon-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.lunar-shade {
+  transform: translateX(170px);
+  animation: lunar-phase 46s ease-in-out infinite alternate;
+}
+
+.lunar-label {
+  position: absolute;
+  right: 0;
+  bottom: 9%;
+  left: 0;
+  color: rgba(233, 193, 183, 0.85);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* جرقه‌های طلایی بیرون گنبد */
+.lunar-sparkle {
+  position: absolute;
+  z-index: 4;
+  color: #b9904f;
+  line-height: 1;
+  pointer-events: none;
+  animation: lunar-twinkle 4s ease-in-out infinite;
+}
+
+.dark .lunar-sparkle {
+  color: #f0c46c;
+}
+
+.lunar-sparkle--1 { top: 9%; left: 24%; font-size: 20px; }
+.lunar-sparkle--2 { top: 16%; right: 12%; font-size: 17px; animation-delay: -1s; }
+.lunar-sparkle--3 { bottom: 13%; left: 12%; font-size: 22px; animation-delay: -2s; }
+.lunar-sparkle--4 { bottom: 9%; right: 22%; font-size: 17px; animation-delay: -3s; }
+.lunar-sparkle--5 { top: 46%; left: 2%; font-size: 14px; animation-delay: -1.5s; }
+
+/* ---------- ۵) مدار کارت‌ها ---------- */
+
+.lunar-orbit {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.lunar-item {
+  --i: 0;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  animation: lunar-orbit var(--orbit-t) linear infinite;
+  animation-delay: calc(var(--i) * var(--orbit-t) / -6);
+  will-change: transform;
+}
+
+.lunar-item--1 { --i: 0; }
+.lunar-item--2 { --i: 1; }
+.lunar-item--3 { --i: 2; }
+.lunar-item--4 { --i: 3; }
+.lunar-item--5 { --i: 4; }
+.lunar-item--6 { --i: 5; }
+
+.lunar-pos {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateX(var(--r));
+}
+
+/* با هاور روی صحنه، مدار می‌ایستد تا متن راحت خوانده شود */
+.lunar-box:hover .lunar-item,
+.lunar-box:hover .lunar-card {
+  animation-play-state: paused;
+}
+
+/* ---------- ۶) کارت‌ها ---------- */
+
+.lunar-card {
+  --accent: #6a4687;
+  --c1: #f6eefa;
+  --c2: #ddcdea;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: var(--card-w);
+  padding: 8px 8px 11px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  background: linear-gradient(155deg, var(--c1), var(--c2));
+  box-shadow:
+    0 14px 30px rgba(66, 42, 69, 0.16),
+    0 2px 6px rgba(66, 42, 69, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  direction: rtl;
+  text-align: center;
+  translate: -50% -50%;
+  pointer-events: auto;
+  animation: lunar-counter var(--orbit-t) linear infinite;
+  animation-delay: calc(var(--i) * var(--orbit-t) / -6);
+  will-change: transform;
+  transition:
+    scale 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.lunar-card:hover {
+  scale: 1.06;
+  box-shadow:
+    0 20px 40px rgba(66, 42, 69, 0.24),
+    0 0 26px rgba(233, 193, 183, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* درخششِ عبوری هنگام هاور */
+.lunar-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -70%;
+  width: 45%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.8s ease;
+  pointer-events: none;
+}
+
+.lunar-card:hover::after {
+  left: 130%;
+}
+
+.lunar-card--tarot   { --accent: #6a4687; --c1: #f6eefa; --c2: #ddcdea; }
+.lunar-card--hafez   { --accent: #8a5a1f; --c1: #fcf3df; --c2: #efdbb2; }
+.lunar-card--coffee  { --accent: #8a4a32; --c1: #f7e8dc; --c2: #e2bfa8; }
+.lunar-card--dream   { --accent: #4a5ba6; --c1: #eaf0fc; --c2: #cbd8f1; }
+.lunar-card--ai      { --accent: #9f3f6d; --c1: #fdebf2; --c2: #efc3d6; }
+.lunar-card--symbols { --accent: #2f7a82; --c1: #e6f3f2; --c2: #c2e0de; }
+
+.lunar-card-art {
+  position: relative;
+  height: var(--art-h);
+  overflow: hidden;
+  border-radius: 14px;
+  color: var(--accent);
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.lunar-card-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lunar-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.lunar-card strong {
+  color: #2f2030;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.lunar-card small {
+  color: #62526a;
+  font-size: 10.5px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+/* ---------- ۷) استایل‌های مشترک تصویر کارت‌ها ---------- */
+
+.lunar-card-art .art-fill {
+  fill: var(--art-paper);
+}
+
+.lunar-card-art .art-solid {
+  fill: currentColor;
+  stroke: none;
+}
+
+.lunar-card-art .art-dark {
+  fill: var(--art-dark);
+  stroke: none;
+}
+
+.lunar-card-art .art-cloud {
+  fill: currentColor;
+  stroke: none;
+  opacity: 0.26;
+}
+
+.lunar-card-art .art-cloud--soft {
+  opacity: 0.18;
+}
+
+/* تاروت */
+.a-fan {
+  transform-origin: 60px 66px;
+  transform-box: view-box;
+}
+
+.a-fan--l {
+  transform: rotate(-16deg);
+  animation: art-fan-l 3.6s ease-in-out infinite alternate;
+}
+
+.a-fan--r {
+  transform: rotate(16deg);
+  animation: art-fan-r 3.6s ease-in-out infinite alternate;
+}
+
+.a-bob {
+  animation: art-bob 2.6s ease-in-out infinite alternate;
+}
+
+/* چشمک ستاره‌ها */
+.a-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: art-twinkle 2.8s ease-in-out infinite;
+}
+
+.a-twinkle--2 { animation-delay: -0.9s; }
+.a-twinkle--3 { animation-delay: -1.8s; }
+
+/* حافظ */
+.a-verse {
+  animation: art-verse 3s ease-in-out infinite;
+}
+
+.a-verse--2 { animation-delay: -1s; }
+.a-verse--3 { animation-delay: -2s; }
+
+.a-petal {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: art-petal 6s ease-in infinite;
+}
+
+.a-petal--2 { animation-delay: -2s; }
+.a-petal--3 { animation-delay: -4s; }
+
+/* قهوه */
+.a-steam {
+  animation: art-steam 3.2s ease-in-out infinite;
+}
+
+.a-steam--2 { animation-delay: -1.1s; }
+.a-steam--3 { animation-delay: -2.1s; }
+
+/* خواب */
+.a-cloud {
+  animation: art-drift 6s ease-in-out infinite alternate;
+}
+
+.a-cloud--2 {
+  animation-duration: 8s;
+  animation-direction: alternate-reverse;
+}
+
+/* هوش مصنوعی */
+.a-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0.16;
+  animation: art-glow 3.4s ease-in-out infinite;
+}
+
+.a-spin {
+  transform-origin: 60px 32px;
+  transform-box: view-box;
+  animation: art-spin 12s linear infinite;
+}
+
+.a-spin--rev {
+  animation-duration: 16s;
+  animation-direction: reverse;
+}
+
+/* نمادها */
+.a-look {
+  animation: art-look 7s ease-in-out infinite;
+}
+
+/* ---------- ۸) حالت تاریک کارت‌ها ---------- */
+
+.dark .lunar-card {
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.dark .lunar-card:hover {
+  box-shadow:
+    0 20px 42px rgba(0, 0, 0, 0.45),
+    0 0 28px rgba(233, 193, 183, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.dark .lunar-card--tarot   { --accent: #cdb7ee; --c1: #4a3a63; --c2: #2f2644; }
+.dark .lunar-card--hafez   { --accent: #f0c46c; --c1: #5a4630; --c2: #3a2d25; }
+.dark .lunar-card--coffee  { --accent: #eab08f; --c1: #5c4034; --c2: #38292a; }
+.dark .lunar-card--dream   { --accent: #a9b8f2; --c1: #35436e; --c2: #222a4a; }
+.dark .lunar-card--ai      { --accent: #f2a9c8; --c1: #6a3a58; --c2: #40263f; }
+.dark .lunar-card--symbols { --accent: #8fd6d6; --c1: #2e5a60; --c2: #1f3a46; }
+
+.dark .lunar-card-art {
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.dark .lunar-card strong {
+  color: #fff4fa;
+}
+
+.dark .lunar-card small {
+  color: #dccdde;
+}
+
+/* ---------- ۹) keyframes ---------- */
+
+@keyframes lunar-orbit {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes lunar-counter {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+
+@keyframes lunar-turn {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes lunar-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-7px); }
+}
+
+@keyframes lunar-breathe {
+  0%, 100% { opacity: 0.7; transform: scale(0.97); }
+  50%      { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes lunar-phase {
+  from { transform: translateX(118px); }
+  to   { transform: translateX(236px); }
+}
+
+@keyframes lunar-nebula {
+  from { transform: translate3d(-3%, 2%, 0) scale(1); }
+  to   { transform: translate3d(3%, -2%, 0) scale(1.12); }
+}
+
+@keyframes lunar-twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.7); }
+  50%      { opacity: 1; transform: scale(1.3); }
+}
+
+@keyframes lunar-meteor {
+  0%, 86% { opacity: 0; transform: translate(0, 0) rotate(145deg); }
+  88%     { opacity: 1; }
+  100%    { opacity: 0; transform: translate(-150px, 105px) rotate(145deg); }
+}
+
+@keyframes art-fan-l {
+  from { transform: rotate(-7deg); }
+  to   { transform: rotate(-24deg); }
+}
+
+@keyframes art-fan-r {
+  from { transform: rotate(7deg); }
+  to   { transform: rotate(24deg); }
+}
+
+@keyframes art-bob {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-3px); }
+}
+
+@keyframes art-twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.7); }
+  50%      { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes art-verse {
+  0%, 100% { opacity: 0.3; }
+  50%      { opacity: 1; }
+}
+
+@keyframes art-petal {
+  0%   { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  15%  { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(14px, 60px) rotate(220deg); }
+}
+
+@keyframes art-steam {
+  0%   { opacity: 0; transform: translateY(5px); }
+  35%  { opacity: 0.85; }
+  100% { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes art-drift {
+  from { transform: translateX(-5px); }
+  to   { transform: translateX(6px); }
+}
+
+@keyframes art-glow {
+  0%, 100% { opacity: 0.1; transform: scale(0.85); }
+  50%      { opacity: 0.26; transform: scale(1.12); }
+}
+
+@keyframes art-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes art-look {
+  0%, 18%   { transform: translateX(0); }
+  32%, 48%  { transform: translateX(-5px); }
+  62%, 78%  { transform: translateX(5px); }
+  100%      { transform: translateX(0); }
+}
+
+/* ---------- ۱۰) چیدمان تک‌ستونه تا ۱۱۸۰px ---------- */
+
+@media (max-width: 1180px) {
+  .hero-section.hero-v3 {
+    padding: 55px 5% 85px;
+    min-height: auto;
+  }
+
+  .hero-v3__layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .hero-v3__copy {
+    order: 1;
+    max-width: 700px;
+    text-align: center;
+  }
+
+  .hero-v3__copy h1 {
+    text-align: center;
+  }
+
+  .hero-v3__description {
+    margin-right: auto;
+    margin-left: auto;
+    text-align: center;
+  }
+
+  .hero-v3__actions,
+  .hero-v3__trust {
+    justify-content: center;
+  }
+
+  .lunar {
+    order: 2;
+  }
+}
+
+/* ---------- ۱۱) موبایل ---------- */
+
+@media (max-width: 640px) {
+  .lunar {
+    --stage-w: 380px;
+    --stage-h: 400px;
+    --r: 134px;
+    --card-w: 112px;
+    --art-h: 40px;
+    --moon: 138px;
+    --orbit-t: 60s;
+  }
+
+  .lunar-card {
+    gap: 5px;
+    padding: 6px 6px 8px;
+    border-radius: 15px;
+  }
+
+  .lunar-card-art {
+    border-radius: 10px;
+  }
+
+  .lunar-card strong {
+    font-size: 11px;
+  }
+
+  /* زیرعنوان فقط برای screen reader و موتور جستجو می‌ماند */
+  .lunar-card small {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .lunar-label {
+    font-size: 7px;
+    letter-spacing: 2px;
+  }
+}
+
+/* ---------- ۱۲) کاهش حرکت: کارت‌ها ثابت و مرتب دور ماه ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .lunar *,
+  .lunar *::before,
+  .lunar *::after {
+    animation: none !important;
+  }
+
+  .lunar-item {
+    transform: rotate(calc(var(--i) * 60deg));
+  }
+
+  .lunar-card {
+    transform: rotate(calc(var(--i) * -60deg));
+  }
+
+  .lunar-meteor {
+    display: none;
+  }
+
+  .lunar-star {
+    opacity: 0.8;
+  }
+
+  .a-petal {
+    opacity: 0;
+  }
+
+  .lunar-card,
+  .lunar-card::after {
+    transition: none;
+  }
+}
+/* =========================================
+   NILVAMOON — LUNAR HERO V5.2
+   مدار بیضی کج + عمق سه‌بعدی + ماه بزرگ و زنده
+   این بلوک باید آخرین بخش globals.css بماند.
+========================================= */
+
+/* ---------- ۱) ابعاد و پارامترهای مدار (دسکتاپ) ---------- */
+/*
+  --rx / --ry : شعاع افقی و عمودی بیضی (قبل از کج شدن)
+  --ax / --ay : دامنهٔ واقعی حرکت بعد از ۱۲ درجه کج شدن
+  --phx / --phy / --dx / --gy : فاز حرکت (از روی همین اعداد محاسبه شده‌اند)
+  اگر --rx یا --ry را عوض کردی، این‌ها باید دوباره محاسبه شوند؛ بگو تا حساب کنم.
+*/
+.lunar {
+  --stage-w: 940px;
+  --stage-h: 720px;
+  --card-w: 150px;
+  --sky: 500px;
+  --moon: 330px;
+  --orbit-t: 84s;
+
+  --tilt: -12deg;
+  --rx: 380px;
+  --ry: 260px;
+  --ax: 376px;
+  --ay: 266px;
+  --phx: 0.02297;
+  --phy: 0.29794;
+  --dx: 8.27deg;
+  --gy: 17.26deg;
+}
+
+/* ---------- ۲) حلقه‌ها: بیضی کج ---------- */
+
+.lunar-ring--outer {
+  z-index: 1;
+  width: calc(var(--rx) * 2 + 100px);
+  height: calc(var(--ry) * 2 + 100px);
+  rotate: var(--tilt);
+}
+
+.lunar-ring--cards {
+  z-index: 1;
+  width: calc(var(--rx) * 2);
+  height: calc(var(--ry) * 2);
+  rotate: var(--tilt);
+  animation: none;
+  border: 1.5px dashed rgba(201, 160, 90, 0.7);
+  box-shadow:
+    0 0 18px rgba(233, 193, 183, 0.4),
+    inset 0 0 18px rgba(233, 193, 183, 0.22);
+}
+
+.dark .lunar-ring--cards {
+  border-color: rgba(240, 196, 108, 0.5);
+  box-shadow:
+    0 0 20px rgba(233, 193, 183, 0.22),
+    inset 0 0 20px rgba(233, 193, 183, 0.12);
+}
+
+.lunar-spark {
+  display: none;
+}
+
+/* ---------- ۳) رنگ زندهٔ ماه ---------- */
+
+.lunar-moon::after {
+  content: "";
+  position: absolute;
+  inset: 1.3%;
+  z-index: 2;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 36% 30%,
+    rgba(255, 224, 170, 0.1) 0%,
+    rgba(247, 188, 150, 0.4) 52%,
+    rgba(214, 120, 165, 0.5) 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  animation: lunar-tint 16s ease-in-out infinite alternate;
+}
+
+@keyframes lunar-tint {
+  from { opacity: 0; }
+  to   { opacity: 0.85; }
+}
+
+/* ---------- ۴) مدار سه‌بعدی ---------- */
+
+/* بخش مدار نباید stacking context بسازد تا کارت‌ها بتوانند پشت ماه بروند */
+.lunar-orbit {
+  z-index: auto;
+}
+
+.lunar-item {
+  --dur: calc(var(--orbit-t) / 2);
+  --dx-delay: calc(var(--orbit-t) * -1 * (var(--i) / 6 + var(--phx)));
+  --dy-delay: calc(var(--orbit-t) * -1 * (var(--i) / 6 + var(--phy)));
+
+  will-change: translate;
+  animation:
+    lunar-ox var(--dur) cubic-bezier(0.37, 0, 0.63, 1) var(--dx-delay) infinite alternate,
+    lunar-z var(--dur) linear var(--dy-delay) infinite alternate;
+}
+
+.lunar-pos {
+  transform: none;
+  will-change: translate;
+  animation: lunar-oy var(--dur) cubic-bezier(0.37, 0, 0.63, 1) var(--dy-delay) infinite alternate;
+}
+
+.lunar-card {
+  transform: none;
+  will-change: scale, opacity;
+  animation: lunar-depth var(--dur) cubic-bezier(0.37, 0, 0.63, 1) var(--dy-delay) infinite alternate;
+}
+
+/* با هاور هیچ‌چیز متوقف نشود */
+.lunar-box:hover .lunar-item,
+.lunar-box:hover .lunar-pos,
+.lunar-box:hover .lunar-card {
+  animation-play-state: running;
+}
+
+@keyframes lunar-ox {
+  from { translate: calc(var(--ax) * -1) 0; }
+  to   { translate: var(--ax) 0; }
+}
+
+@keyframes lunar-oy {
+  from { translate: 0 calc(var(--ay) * -1); }
+  to   { translate: 0 var(--ay); }
+}
+
+/* جلو: بزرگ و روشن | عقب: کوچک و کم‌رنگ */
+@keyframes lunar-depth {
+  from { scale: 0.8; opacity: 0.6; }
+  to   { scale: 1.06; opacity: 1; }
+}
+
+/* نیمهٔ عقبی مدار: پشت ماه */
+@keyframes lunar-z {
+  0%, 49.9% { z-index: 1; }
+  50%, 100% { z-index: 9; }
+}
+
+/* ---------- ۵) موبایل ---------- */
+
+@media (max-width: 640px) {
+  .lunar {
+    --stage-w: 540px;
+    --stage-h: 520px;
+    --card-w: 104px;
+    --sky: 290px;
+    --moon: 190px;
+    --orbit-t: 72s;
+
+    --rx: 215px;
+    --ry: 175px;
+    --ax: 213px;
+    --ay: 177px;
+    --phx: 0.02725;
+    --phy: 0.29064;
+    --dx: 9.81deg;
+    --gy: 14.63deg;
+  }
+
+  .lunar-card strong {
+    font-size: 12px;
+  }
+}
+
+/* ---------- ۶) کاهش حرکت: کارت‌ها ثابت و مرتب روی بیضی ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .lunar-item,
+  .lunar-pos,
+  .lunar-card {
+    transform: none;
+    animation: none !important;
+  }
+
+  .lunar-item {
+    z-index: 5;
+    translate: calc(var(--ax) * -1 * cos(calc(var(--i) * 60deg + var(--dx)))) 0;
+  }
+
+  .lunar-pos {
+    translate: 0 calc(var(--ay) * sin(calc(var(--i) * 60deg + var(--gy))));
+  }
+
+  .lunar-moon::after {
+    animation: none !important;
+    opacity: 0.3;
+  }
+}
+/* =========================================
+   NILVAMOON — LUNAR HERO V5.3
+   کارت‌های بزرگ‌تر · ماه بدون بالا-پایین · درخشش زنده · شب تمیز
+   این بلوک باید آخرین بخش globals.css بماند.
+========================================= */
+
+/* ---------- ۱) اندازهٔ کارت‌ها (دسکتاپ و تبلت) ---------- */
+
+.lunar {
+  --stage-w: 980px;
+  --card-w: 190px;
+  --art-h: 82px;
+}
+
+.lunar-card {
+  gap: 8px;
+  padding: 9px 9px 13px;
+  border-radius: 22px;
+}
+
+.lunar-card-art {
+  border-radius: 16px;
+}
+
+.lunar-card strong {
+  font-size: 15px;
+}
+
+.lunar-card small {
+  font-size: 12px;
+}
+
+/* ---------- ۲) ماه: بدون بالا-پایین، درخشش زنده ---------- */
+
+.lunar-moon {
+  animation: none;
+  isolation: isolate;
+}
+
+/* هالهٔ بیرونی: کم و زیاد شدن واضح */
+.lunar-moon-glow {
+  animation: lunar-glow 5.5s ease-in-out infinite;
+}
+
+/* نور نرم پشت ماه؛ با تأخیر نسبت به هالهٔ بیرونی */
+.lunar-moon::before {
+  content: "";
+  position: absolute;
+  inset: -14%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 226, 206, 0.55) 0%,
+    rgba(233, 193, 183, 0.28) 45%,
+    transparent 70%
+  );
+  opacity: 0.15;
+  animation: lunar-halo 5.5s ease-in-out -2.7s infinite;
+  pointer-events: none;
+}
+
+@keyframes lunar-glow {
+  0%, 100% { opacity: 0.35; transform: scale(0.94); }
+  50%      { opacity: 1;    transform: scale(1.09); }
+}
+
+@keyframes lunar-halo {
+  0%, 100% { opacity: 0.15; transform: scale(0.96); }
+  50%      { opacity: 0.85; transform: scale(1.06); }
+}
+
+/* ---------- ۳) رنگ داخل تصویر کارت‌ها: مات ---------- */
+
+.lunar {
+  --art-paper: #fffaf6;
+}
+
+.dark .lunar {
+  --art-paper: #3f3253;
+}
+
+.dark .lunar-card--tarot   { --art-paper: #54426f; }
+.dark .lunar-card--hafez   { --art-paper: #6b5538; }
+.dark .lunar-card--coffee  { --art-paper: #6d4b3d; }
+.dark .lunar-card--dream   { --art-paper: #3f4e80; }
+.dark .lunar-card--ai      { --art-paper: #7a4565; }
+.dark .lunar-card--symbols { --art-paper: #37686f; }
+
+/* ---------- ۴) حلقهٔ دور گنبد: مات تا کارت تمیز پشتش برود ---------- */
+
+.lunar-sky {
+  box-shadow:
+    0 0 0 7px #f6ecf0,
+    0 0 0 8px rgba(201, 160, 90, 0.3),
+    0 34px 80px rgba(66, 38, 84, 0.34),
+    inset 0 0 70px rgba(201, 150, 190, 0.2);
+}
+
+.dark .lunar-sky {
+  box-shadow:
+    0 0 0 7px #2a2145,
+    0 0 0 8px rgba(233, 193, 183, 0.28),
+    0 34px 80px rgba(0, 0, 0, 0.5),
+    inset 0 0 70px rgba(201, 150, 190, 0.16);
+}
+
+/* ---------- ۵) موبایل (باید بعد از بخش‌های بالا بیاید) ---------- */
+
+@media (max-width: 640px) {
+  .lunar {
+    --stage-w: 570px;
+    --card-w: 128px;
+    --art-h: 56px;
+  }
+
+  .lunar-card {
+    gap: 6px;
+    padding: 6px 6px 9px;
+    border-radius: 16px;
+  }
+
+  .lunar-card-art {
+    border-radius: 11px;
+  }
+
+  .lunar-card strong {
+    font-size: 14px;
+  }
+}
+
+/* ---------- ۶) کاهش حرکت ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .lunar-moon-glow,
+  .lunar-moon::before {
+    animation: none !important;
+  }
+
+  .lunar-moon::before {
+    opacity: 0.4;
+  }
+}
