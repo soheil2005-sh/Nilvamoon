@@ -8823,3 +8823,506 @@ bottom: calc(16px + env(safe-area-inset-bottom, 0px));  z-index: 150;
     opacity: 0.4;
   }
 }
+/* =========================================
+   NILVAMOON — EXPERIENCES V4 (پیشوند exp-)
+========================================= */
+
+.exp-wrap {
+  --exp-ink: #2b1f2e;
+  --exp-soft: #4f4256;
+  --exp-card: rgba(255, 255, 255, 0.62);
+  --exp-line: rgba(107, 69, 87, 0.16);
+  --exp-veil: 251, 244, 246;
+  display: grid;
+  gap: clamp(46px, 6vw, 74px);
+  width: min(1160px, 100%);
+  margin: 0 auto;
+  direction: rtl;
+}
+
+.dark .exp-wrap {
+  --exp-ink: #fff4fa;
+  --exp-soft: #d9ccd6;
+  --exp-card: rgba(52, 42, 68, 0.62);
+  --exp-line: rgba(255, 255, 255, 0.14);
+  --exp-veil: 28, 21, 40;
+}
+
+/* ---------- عنوان دسته‌ها ---------- */
+
+.exp-group-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 26px;
+  text-align: center;
+}
+
+.exp-group-head h3 {
+  position: relative;
+  margin: 0;
+  padding: 0 46px;
+  color: var(--exp-ink);
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.exp-group-head h3::before,
+.exp-group-head h3::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 32px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c9a05a);
+}
+
+.exp-group-head h3::before { right: 0; }
+.exp-group-head h3::after { left: 0; transform: scaleX(-1); }
+
+.exp-group-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+/* ---------- اجزای مشترک ---------- */
+
+.exp-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.exp-meta--top {
+  position: absolute;
+  z-index: 5;
+  top: 20px;
+  right: 20px;
+  left: 20px;
+}
+
+.exp-chip,
+.exp-num {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.exp-chip {
+  padding: 6px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.exp-num {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.exp-chip--night {
+  color: #fff4fa;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.exp-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--accent, #c9a05a);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.exp-note::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.exp-title {
+  margin: 8px 0;
+  color: var(--exp-ink);
+  font-size: clamp(21px, 2vw, 26px);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.exp-desc {
+  margin: 0 0 18px;
+  color: var(--exp-soft);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.exp-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--exp-line);
+}
+
+.exp-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border: 1px solid var(--exp-line);
+  border-radius: 999px;
+  color: var(--exp-soft);
+  background: rgba(255, 255, 255, 0.28);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.exp-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent, #c9a05a);
+}
+
+/* ---------- رنگ تأکیدی هر تجربه ---------- */
+
+.exp-ai { --accent: #6b4557; }
+.exp-mini--dream { --accent: #6f5aa6; }
+.exp-mini--candle { --accent: #c9803a; }
+.exp-mini--tea { --accent: #5f7f4f; }
+.exp-mini--love { --accent: #b63f6a; }
+.exp-mini--daily { --accent: #b8860b; }
+.exp-mini--birth { --accent: #5a62a8; }
+
+.dark .exp-ai { --accent: #e9c1b7; }
+.dark .exp-mini--dream { --accent: #c4b5f2; }
+.dark .exp-mini--candle { --accent: #f4b86b; }
+.dark .exp-mini--tea { --accent: #a9cf92; }
+.dark .exp-mini--love { --accent: #f29ab8; }
+.dark .exp-mini--daily { --accent: #f5d37a; }
+.dark .exp-mini--birth { --accent: #b3b9f2; }
+
+/* =========================================
+   ۱) کارت هوش مصنوعی (پهن، شیشه‌ای + پنجرهٔ شب)
+========================================= */
+
+.exp-ai {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 10px;
+  padding: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 32px;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.78),
+    rgba(249, 235, 240, 0.6) 55%,
+    rgba(233, 193, 183, 0.38)
+  );
+  box-shadow:
+    0 22px 52px rgba(66, 38, 60, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+
+.exp-ai:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 32px 66px rgba(66, 38, 60, 0.2),
+    0 0 30px rgba(233, 193, 183, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.dark .exp-ai {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: linear-gradient(
+    160deg,
+    rgba(60, 48, 80, 0.78),
+    rgba(40, 31, 58, 0.72) 60%,
+    rgba(70, 44, 70, 0.6)
+  );
+  box-shadow:
+    0 22px 52px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.exp-ai-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 28px;
+}
+
+.exp-ai .exp-title {
+  font-size: clamp(28px, 3.2vw, 38px);
+}
+
+.exp-ai-window {
+  position: relative;
+  isolation: isolate;
+  min-height: 300px;
+  overflow: hidden;
+  border: 1px solid rgba(233, 193, 183, 0.5);
+  border-radius: 24px;
+  background: radial-gradient(
+    ellipse at 50% 46%,
+    #7a4f68 0%,
+    #4a2f55 42%,
+    #1f1636 78%,
+    #130e26 100%
+  );
+  box-shadow:
+    inset 0 0 40px rgba(233, 193, 183, 0.18),
+    0 8px 22px rgba(40, 24, 66, 0.22);
+}
+
+/* قاب طلایی ظریف */
+.exp-ai-window::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  z-index: 3;
+  border: 1px solid rgba(201, 160, 90, 0.4);
+  border-radius: 17px;
+  pointer-events: none;
+}
+
+.exp-ai-art {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.exp-ai-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.exp-ai-glint {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 38%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.9s ease;
+  pointer-events: none;
+}
+
+.exp-ai:hover .exp-ai-glint { left: 130%; }
+
+/* =========================================
+   ۲) کارت‌های کوچک (عکس پس‌زمینه + شیشه)
+========================================= */
+
+.exp-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.exp-mini {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 170px;
+  padding: 20px 22px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 26px;
+  background: var(--exp-card);
+  box-shadow: 0 14px 38px rgba(49, 32, 48, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+.exp-mini:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 24px 54px rgba(49, 32, 48, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.dark .exp-mini {
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* عکس پس‌زمینه */
+.exp-mini-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.exp-mini-image {
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.exp-mini:hover .exp-mini-image { transform: scale(1.07); }
+
+/* پوشش شیشه‌ای: سمت متن (راست) مات، سمت چپ عکس دیده می‌شود */
+.exp-mini-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    270deg,
+    rgba(var(--exp-veil), 0.96) 0%,
+    rgba(var(--exp-veil), 0.88) 50%,
+    rgba(var(--exp-veil), 0.38) 100%
+  );
+}
+
+/* هالهٔ رنگی هر تجربه */
+.exp-mini::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -40%;
+  right: -10%;
+  width: 62%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent), transparent 68%);
+  opacity: 0.16;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.exp-mini:hover::before { opacity: 0.3; }
+
+.exp-mini-art {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border: 1px solid var(--exp-line);
+  border-radius: 22px;
+  color: var(--accent);
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.dark .exp-mini-art {
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.exp-mini-art svg {
+  display: block;
+  width: 46px;
+  height: 46px;
+}
+
+.exp-mini-text { min-width: 0; }
+.exp-mini .exp-title { margin: 0 0 4px; font-size: 19px; }
+.exp-mini .exp-desc { margin: 0 0 10px; font-size: 13px; line-height: 1.95; }
+
+/* =========================================
+   انیمیشن‌ها (فقط transform / opacity)
+========================================= */
+
+.exp-twinkle circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: exp-twinkle 3.2s ease-in-out infinite;
+}
+
+.exp-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: exp-pulse 4s ease-in-out infinite;
+}
+
+.exp-spin {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: exp-spin 22s linear infinite;
+}
+.exp-spin--rev { animation-duration: 30s; animation-direction: reverse; }
+.exp-spin--slow { animation-duration: 40s; }
+
+.exp-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: exp-flame 2.2s ease-in-out infinite;
+}
+
+.exp-steam { animation: exp-steam-line 3.2s ease-in-out infinite; }
+.exp-steam--2 { animation-delay: -1.1s; }
+.exp-steam--3 { animation-delay: -2.1s; }
+
+.exp-heart {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: exp-heart 2.6s ease-in-out infinite;
+}
+
+@keyframes exp-twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@keyframes exp-pulse { 0%, 100% { opacity: 0.6; transform: scale(0.94); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes exp-spin { to { transform: rotate(360deg); } }
+@keyframes exp-flame { 0%, 100% { transform: scale(1, 1) skewX(0deg); } 30% { transform: scale(0.94, 1.07) skewX(3deg); } 65% { transform: scale(1.04, 0.95) skewX(-3deg); } }
+@keyframes exp-steam-line { 0% { opacity: 0; transform: translateY(5px); } 40% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(-6px); } }
+@keyframes exp-heart { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.1); } 30% { transform: scale(0.98); } 45% { transform: scale(1.07); } }
+
+/* =========================================
+   واکنش‌گرا
+========================================= */
+
+@media (max-width: 1000px) {
+  .exp-mini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 800px) {
+  .exp-ai { grid-template-columns: 1fr; }
+  .exp-ai-window { order: -1; min-height: 230px; border-radius: 20px; }
+  .exp-ai-body { padding: 20px 16px 12px; }
+}
+
+@media (max-width: 680px) {
+  .exp-mini-grid { grid-template-columns: 1fr; }
+  .exp-ai { border-radius: 26px; }
+  .exp-mini { min-height: 150px; padding: 18px; border-radius: 22px; }
+  .exp-mini-art { width: 60px; height: 60px; border-radius: 18px; }
+  .exp-mini-art svg { width: 40px; height: 40px; }
+}
+
+/* =========================================
+   کاهش حرکت
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-ai,
+  .exp-ai-glint,
+  .exp-mini,
+  .exp-mini-image,
+  .exp-mini::before { transition: none !important; }
+
+  .exp-wrap *,
+  .exp-wrap *::before,
+  .exp-wrap *::after { animation: none !important; }
+}
