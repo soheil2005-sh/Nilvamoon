@@ -1,10 +1,8 @@
 @import "tailwindcss";
 
-/* =================================
-   NILVAMOON — DESIGN SYSTEM
-================================= */
+/* ============ TOKENS ============ */
 
-/* Brand Colors — refined luxury mystical palette */
+/* Brand Colors */
 :root {
   --background: #f6eff2;
   --foreground: #231c2e;   /* ≈ 15:1 */
@@ -13,7 +11,6 @@
   --border: rgba(35, 28, 46, 0.12);
 
   --plum: #7d3a60;         /* رنگ اصلی/لینک ≈ 7:1 */
-/* فقط تزئینی */
   --gold-text: #7a5714;    /* طلاییِ متنی روی روشن ≈ 5.7:1 */
   --rose: #d49ab0;
 --violet: #2c2438;
@@ -152,6 +149,7 @@ button,input,textarea {
    NILVAMOON — GLASS HEADER
 ================================= */
 
+/* ============ HEADER ============ */
 .site-header {
   position: sticky;
   top: 16px;
@@ -607,6 +605,7 @@ button,input,textarea {
    HERO — CELESTIAL LUXURY
 ========================================= */
 
+/* ============ HERO ============ */
 .hero-section {
   position: relative;
   isolation: isolate;
@@ -828,6 +827,7 @@ button,input,textarea {
    NILVAMOON — EXPERIENCES SECTION
 ================================= */
 
+/* ============ EXPERIENCES ============ */
 .experiences-section {
   position: relative;
   isolation: isolate;
@@ -1242,6 +1242,7 @@ html { scroll-padding-top: 105px; }
 .experiences-heading h2 span,.journal-heading h2 span,.about-inner h2 span { color: var(--berry); }
 
 /* Editorial journal section */
+/* ============ JOURNAL ============ */
 .journal-section {
   position: relative;
   padding: clamp(76px, 9vw, 112px) 7%;
@@ -1255,6 +1256,7 @@ html { scroll-padding-top: 105px; }
 .journal-heading p { margin: 0; color: var(--muted); font-size: 14px; line-height: 2.1; }
 
 /* About and footer */
+/* ============ ABOUT ============ */
 .about-section { padding: 84px 7%; }
 
 .about-inner { width: min(820px,100%); margin: 0 auto; padding: clamp(30px,5vw,58px); border: 1px solid var(--glass-border); border-radius: 30px; background: var(--glass-bg); box-shadow: var(--glass-shadow); text-align: center; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
@@ -1265,6 +1267,7 @@ html { scroll-padding-top: 105px; }
 
 .about-link { display: inline-flex; align-items: center; gap: 9px; color: var(--berry); font-size: 13px; font-weight: 850; text-decoration: none; }
 
+/* ============ FOOTER ============ */
 .site-footer { padding: 42px 7% 20px; color: #f5edf1; background: linear-gradient(135deg,#30202f,#211a2a 72%,#3b2438); }
 
 .footer-main { display: flex; align-items: center; justify-content: space-between; gap: 22px; width: min(1160px,100%); margin: 0 auto 35px; }
@@ -1906,6 +1909,7 @@ bottom: calc(16px + env(safe-area-inset-bottom, 0px));  z-index: 150;
   opacity: 1;
 }
 
+/* ============ FLOATING DOCK ============ */
 .dock-bar {
   position: relative;
   height: 140px;
@@ -2141,6 +2145,7 @@ bottom: calc(16px + env(safe-area-inset-bottom, 0px));  z-index: 150;
    اسطرلاب · شیشه‌ی سه‌بعدی · درخشش CD
 ========================================= */
 
+/* ============ HOW IT WORKS ============ */
 .how-section {
   /* متغیرهایی که جاوااسکریپت با اسکرول عوض می‌کند */
 --tilt: 0;
@@ -3040,6 +3045,7 @@ bottom: calc(16px + env(safe-area-inset-bottom, 0px));  z-index: 150;
    NILVAMOON — ATLAS OF SYMBOLS (اطلس نشانه‌ها)
 ========================================= */
 
+/* ============ ATLAS ============ */
 .atlas-section {
   --atlas-line: 125 58 96;
   --atlas-gold: #b07d3e;
