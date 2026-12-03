@@ -162,20 +162,17 @@ export default function FloatingDock() {
 
   useLayoutEffect(() => {
     measure();
-    // Reveal the dock only after measuring it, before the browser paints.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setReady(true);
-
-    const observer = new ResizeObserver(measure);
-    if (barRef.current) observer.observe(barRef.current);
+    const ro = new ResizeObserver(() => {
+      measure();
+      setReady(true);
+    });
+    if (barRef.current) ro.observe(barRef.current);
 
     return () => {
-      observer.disconnect();
+      ro.disconnect();
       cancelAnimationFrame(frameRef.current);
       frameRef.current = 0;
     };
-    // measure only reads refs and remains stable for this mount.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // گوی با اسکرول، بخشِ در حال دیدن را دنبال می‌کند
