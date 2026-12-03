@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 /* ============ TOKENS ============ */
 
@@ -1108,6 +1108,7 @@ button,input,textarea {
 }
 
 .dark {
+  --muted: #bdb1c8;
   --plum: #e5a8c2;
   --gold-text: #f0c46c;
 }
@@ -6549,3 +6550,401 @@ bottom: calc(16px + env(safe-area-inset-bottom, 0px));  z-index: 150;
   .exp-wrap *,.exp-wrap *::before,.exp-wrap *::after { animation: none !important; }
 
 }
+/* =========================================
+   NILVAMOON — EXPERIENCES V5
+   کارت «تعبیر خواب با هوش مصنوعی» + بخش فال‌ها
+========================================= */
+
+/* ---------- کارت تعبیر خواب: قاب شیشه‌ای با پنجرهٔ رؤیا ---------- */
+
+.exp-dream {
+  --accent: #7c63b8;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: clamp(10px, 1.4vw, 18px);
+  padding: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 34px;
+  background: linear-gradient(
+    150deg,
+    rgba(255, 252, 255, 0.88),
+    rgba(242, 235, 252, 0.72) 48%,
+    rgba(217, 203, 240, 0.62)
+  );
+  box-shadow:
+    0 28px 64px rgba(58, 40, 82, 0.16),
+    0 4px 12px rgba(58, 40, 82, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s ease;
+}
+
+.exp-dream::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 75% at 92% 0%, rgba(157, 129, 214, 0.26), transparent 62%),
+    radial-gradient(ellipse 45% 60% at 4% 100%, rgba(201, 160, 90, 0.16), transparent 68%);
+}
+
+.exp-dream:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 38px 84px rgba(58, 40, 82, 0.22),
+    0 6px 16px rgba(58, 40, 82, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* متن کارت */
+
+.exp-dream-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(22px, 2.6vw, 38px) clamp(18px, 2.4vw, 34px);
+}
+
+.exp-dream-title {
+  margin: 12px 0 14px;
+  color: var(--exp-ink);
+  font-size: clamp(27px, 3.1vw, 41px);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.exp-dream-desc {
+  max-width: 46ch;
+  margin: 0 0 20px;
+  color: var(--exp-soft);
+  font-size: 14.5px;
+  line-height: 2.1;
+}
+
+.exp-dream-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 26px;
+  padding: 0;
+  list-style: none;
+}
+
+.exp-dream-points li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border: 1px solid rgba(124, 99, 184, 0.26);
+  border-radius: 999px;
+  color: #4f3d77;
+  background: rgba(255, 255, 255, 0.58);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.8;
+}
+
+.exp-dream-points li::before {
+  content: "✦";
+  color: var(--accent);
+  font-size: 9px;
+  line-height: 1;
+}
+
+.exp-dream-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(124, 99, 184, 0.2);
+}
+
+.exp-dream-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  border-radius: 999px;
+  color: #fdfaff;
+  background: linear-gradient(135deg, #6d55a9, #513c86 62%, #43306f);
+  box-shadow:
+    0 12px 26px rgba(67, 48, 111, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+
+.exp-dream-cta span {
+  color: #f0c46c;
+  font-size: 12px;
+}
+
+.exp-dream:hover .exp-dream-cta {
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 32px rgba(67, 48, 111, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* پنجرهٔ رؤیا */
+
+.exp-dream-visual {
+  position: relative;
+  isolation: isolate;
+  min-height: 400px;
+  overflow: hidden;
+  border: 1px solid rgba(124, 99, 184, 0.24);
+  border-radius: 26px;
+  background: radial-gradient(
+    ellipse at 64% 24%,
+    #6a5799 0%,
+    #3f3163 44%,
+    #221a3a 82%,
+    #17112a 100%
+  );
+  box-shadow:
+    inset 0 0 60px rgba(190, 168, 240, 0.2),
+    inset 0 -34px 64px rgba(12, 8, 26, 0.5),
+    0 10px 26px rgba(40, 26, 66, 0.22);
+}
+
+.exp-dream-image {
+  object-fit: cover;
+  object-position: 50% 26%;
+  opacity: 0.72;
+  filter: saturate(0.85) contrast(1.05);
+  transition:
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.6s ease;
+}
+
+.exp-dream:hover .exp-dream-image {
+  opacity: 0.84;
+  transform: scale(1.05);
+}
+
+.exp-dream-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 70% 18%, rgba(255, 236, 200, 0.2), transparent 56%),
+    linear-gradient(
+      205deg,
+      rgba(28, 20, 50, 0.12) 0%,
+      rgba(28, 20, 50, 0.44) 52%,
+      rgba(18, 12, 34, 0.72) 100%
+    );
+}
+
+.exp-dream-art {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.exp-dream-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.exp-dream-meta {
+  position: absolute;
+  z-index: 4;
+  top: 18px;
+  right: 18px;
+  left: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.exp-dream-float {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: exp-dream-float 16s ease-in-out infinite;
+}
+
+@keyframes exp-dream-float {
+  0%,
+  100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+/* ---------- حالت تاریک ---------- */
+
+.dark .exp-dream {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: linear-gradient(
+    150deg,
+    rgba(58, 46, 84, 0.8),
+    rgba(38, 30, 58, 0.74) 52%,
+    rgba(62, 44, 76, 0.66)
+  );
+  box-shadow:
+    0 28px 64px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.dark .exp-dream::before {
+  background:
+    radial-gradient(ellipse 55% 75% at 92% 0%, rgba(140, 110, 200, 0.24), transparent 62%),
+    radial-gradient(ellipse 45% 60% at 4% 100%, rgba(201, 160, 90, 0.1), transparent 68%);
+}
+
+.dark .exp-dream:hover {
+  box-shadow:
+    0 38px 84px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.dark .exp-dream-points li {
+  color: #e6dbf7;
+  border-color: rgba(196, 181, 242, 0.26);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.dark .exp-dream-foot { border-top-color: rgba(255, 255, 255, 0.14); }
+
+.dark .exp-dream-cta {
+  color: #fdfaff;
+  border-color: rgba(255, 255, 255, 0.2);
+  background: linear-gradient(135deg, #9a7fd0, #6b4f9e 62%, #543d80);
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+/* ---------- فال‌ها: کمی فاصلهٔ بصری از کارت خواب ---------- */
+
+.exp-group--fortunes { position: relative; }
+
+.exp-group--fortunes::before {
+  content: "";
+  position: absolute;
+  top: calc(-1 * clamp(23px, 3vw, 37px));
+  left: 50%;
+  width: min(320px, 62%);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgba(201, 160, 90, 0.42), transparent);
+  pointer-events: none;
+}
+
+/* ---------- تجربه‌های دیگر: چیدمان ۳ + ۲ ---------- */
+
+.exp-mini-grid--other {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-top: 0;
+}
+
+.exp-mini-grid--other > .exp-mini { grid-column: span 2; }
+
+.exp-mini-grid--other > .exp-mini:nth-child(n + 4) { grid-column: span 3; }
+
+/* ---------- واکنش‌گرا ---------- */
+
+@media (max-width: 820px) {
+  .exp-dream {
+    grid-template-columns: 1fr;
+    border-radius: 26px;
+  }
+
+  .exp-dream-visual {
+    order: -1;
+    min-height: 230px;
+    border-radius: 20px;
+  }
+
+  .exp-dream-body { padding: 20px 16px 14px; }
+
+  .exp-dream-title { margin-top: 8px; }
+
+  .exp-dream-desc { margin-bottom: 16px; }
+
+  .exp-dream-points { margin-bottom: 20px; }
+}
+
+@media (max-width: 1000px) {
+  .exp-mini-grid--other { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .exp-mini-grid--other > .exp-mini { grid-column: span 1; }
+
+  .exp-mini-grid--other > .exp-mini:nth-child(n + 4) { grid-column: span 1; }
+
+  .exp-mini-grid--other > .exp-mini:last-child { grid-column: span 2; }
+}
+
+@media (max-width: 680px) {
+  .exp-mini-grid--other { grid-template-columns: 1fr; }
+
+  .exp-mini-grid--other > .exp-mini:last-child { grid-column: span 1; }
+
+  .exp-dream-cta { width: 100%; justify-content: center; }
+
+  .exp-dream-foot { gap: 10px; justify-content: center; }
+}
+
+/* ---------- کاهش حرکت ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-dream,
+  .exp-dream-image,
+  .exp-dream-cta {
+    transition: none !important;
+  }
+
+  .exp-dream-float { animation: none !important; }
+}
+
+/* =========================================
+   NILVAMOON — اصلاحات
+========================================= */
+
+/* تیتر هیرو در دسکتاپ: بدون کلمهٔ تنها در خط آخر */
+@media (min-width: 1181px) {
+  .hero-v3__copy h1 { font-size: clamp(34px, 3.4vw, 48px); }
+}
+
+.hero-v3__copy h1 { text-wrap: balance; }
+
+/* لینک‌های منو وقتی می‌پرند، زیر هدر پنهان نشوند */
+.nova-card[id] { scroll-margin-top: 20px; }
+
+/* آیتم‌هایی از منو که هنوز صفحه ندارند */
+.site-header .header-dropdown .menu-soon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  color: var(--muted);
+  font-size: 14px;
+  cursor: default;
+}
+
+.site-header .header-dropdown .menu-soon small {
+  color: var(--gold-text);
+  font-size: 11px;
+}
+
+/* نوشتهٔ «اسکرول کن» زیر نوار شناور پنهان می‌شد */
+.hero-bottom { display: none; }

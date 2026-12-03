@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { ReactElement } from "react";
 
 type FeaturedKind = "hafez" | "tarot" | "coffee";
-type MiniKind = "dream" | "candle" | "tea" | "love" | "daily" | "birth";
+type MiniKind = "candle" | "tea" | "love" | "daily" | "birth";
 
 const featured: {
   id: string;
@@ -65,15 +65,6 @@ const minis: {
   title: string;
   description: string;
 }[] = [
-  {
-    id: "dream",
-    kind: "dream",
-    image: "/images/experiences/dream.jpg",
-    alt: "تصویر تعبیر خواب",
-    title: "تعبیر خواب",
-    description:
-      "خوابت را بنویس و با کمک هوش مصنوعی، نمادها و معناهای احتمالی آن را کشف کن.",
-  },
   {
     id: "candle",
     kind: "candle",
@@ -173,6 +164,72 @@ function AiScene() {
   );
 }
 
+/* ---------- صحنهٔ کارت تعبیر خواب ---------- */
+
+function DreamScene() {
+  return (
+    <svg viewBox="0 0 360 280" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <defs>
+        <radialGradient id="dream-halo">
+          <stop offset="0" stopColor="#f6e8ff" stopOpacity=".5" />
+          <stop offset="1" stopColor="#f6e8ff" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+
+      <g className="exp-dream-float">
+        <circle cx="188" cy="104" r="108" fill="url(#dream-halo)" />
+      </g>
+
+      <g className="exp-twinkle" fill="#fff6e6">
+        <circle cx="86" cy="46" r="2" />
+        <circle cx="140" cy="26" r="1.5" style={{ animationDelay: "-1.1s" }} />
+        <circle cx="318" cy="58" r="2.2" style={{ animationDelay: "-0.5s" }} />
+        <circle cx="300" cy="192" r="1.6" style={{ animationDelay: "-1.8s" }} />
+        <circle cx="36" cy="132" r="1.8" style={{ animationDelay: "-2.4s" }} />
+        <circle cx="188" cy="72" r="1.4" style={{ animationDelay: "-0.9s" }} />
+      </g>
+
+      {/* صورت‌فلکی خواب */}
+      <g
+        fill="none"
+        stroke="#cdbdf0"
+        strokeOpacity=".55"
+        strokeWidth="1"
+        strokeLinecap="round"
+      >
+        <path d="M26 150l40-32 26 14 32-36" />
+        <path d="M92 132l24 28" />
+      </g>
+      <g fill="#f7efff">
+        <circle cx="26" cy="150" r="2.2" />
+        <circle cx="66" cy="118" r="2.8" />
+        <circle cx="92" cy="132" r="2" />
+        <circle cx="124" cy="96" r="2.6" />
+        <circle cx="116" cy="160" r="1.8" />
+      </g>
+
+      {/* نمادهای خواب: کلید و مارپیچ */}
+      <g
+        fill="none"
+        stroke="#fff4e2"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <g strokeOpacity=".3">
+          <circle cx="66" cy="224" r="8" />
+          <path d="M66 232v18M66 244h6" />
+        </g>
+
+        <path
+          strokeOpacity=".24"
+          d="M178 238c0-9 12-12 16-3 3 9-7 15-15 11-8-5-6-19 5-22 12-3 22 7 20 18"
+        />
+      </g>
+    </svg>
+  );
+}
+
 /* ---------- آیکون‌های کارت‌های کوچک ---------- */
 
 const BIRTH_DOTS = Array.from({ length: 12 }, (_, i) => {
@@ -182,30 +239,6 @@ const BIRTH_DOTS = Array.from({ length: 12 }, (_, i) => {
     (32 - 25 * Math.cos(angle)).toFixed(1),
   ] as const;
 });
-
-function DreamIcon() {
-  return (
-    <svg viewBox="0 0 64 64" focusable="false">
-      <g transform="translate(30 6) scale(1.3)">
-        <path
-          className="exp-pulse"
-          fill="currentColor"
-          d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z"
-        />
-      </g>
-      <g className="exp-twinkle" fill="currentColor">
-        <circle cx="14" cy="16" r="2" />
-        <circle cx="26" cy="9" r="1.5" style={{ animationDelay: "-1.2s" }} />
-      </g>
-      <g fill="currentColor" opacity=".85">
-        <circle cx="22" cy="45" r="7" />
-        <circle cx="32" cy="40" r="9" />
-        <circle cx="43" cy="45" r="6" />
-        <rect x="15" y="45" width="35" height="8" rx="4" />
-      </g>
-    </svg>
-  );
-}
 
 function CandleIcon() {
   return (
@@ -298,7 +331,6 @@ function BirthIcon() {
 }
 
 const MINI_ICON: Record<MiniKind, () => ReactElement> = {
-  dream: DreamIcon,
   candle: CandleIcon,
   tea: TeaIcon,
   love: LoveIcon,
@@ -323,13 +355,13 @@ export default function Experiences() {
         </h2>
 
         <p>
-          از هوش مصنوعی نیلوا‌مون تا تعبیر خواب، فال حافظ، تاروت و قهوه؛ راه
-          خودت رو انتخاب کن.
+          از هوش مصنوعی نیلوا‌مون و تعبیر خواب با هوش مصنوعی تا فال حافظ، تاروت
+          و قهوه؛ راه خودت رو انتخاب کن.
         </p>
       </div>
 
       <div className="exp-wrap">
-        {/* ===== دستهٔ ۱: هوش مصنوعی ===== */}
+        {/* ===== ۱) هوش مصنوعی ===== */}
         <div className="exp-group">
           <div className="exp-group-head" data-reveal>
             <h3>هوش مصنوعی نیلوا‌مون</h3>
@@ -364,10 +396,69 @@ export default function Experiences() {
           </article>
         </div>
 
-        {/* ===== دستهٔ ۲: فال‌ها و تعبیر خواب ===== */}
-        <div className="exp-group">
+        {/* ===== ۲) تعبیر خواب با هوش مصنوعی ===== */}
+        <article
+          className="exp-dream"
+          id="dream"
+          data-reveal
+          aria-labelledby="dream-title"
+        >
+          <div className="exp-dream-body">
+            <span className="exp-note">نمادها، تصویرها، معنا</span>
+
+            <h3 className="exp-dream-title" id="dream-title">
+              تعبیر خواب با هوش مصنوعی
+            </h3>
+
+            <p className="exp-dream-desc">
+              خوابت را همان‌طور که به یاد داری بنویس؛ نیلوا‌مون نمادها،
+              احساس‌ها و تصویرهای خواب را آرام کنار هم می‌گذارد تا نگاهی تازه
+              به معنای احتمالی آن پیدا کنی.
+            </p>
+
+            <ul className="exp-dream-points">
+              <li>تحلیل نمادها و تصویرها</li>
+              <li>روایتی شخصی و بی‌قضاوت</li>
+              <li>برای خواب‌های تکرارشونده</li>
+            </ul>
+
+            <div className="exp-dream-foot">
+              <span className="exp-dream-cta">
+                خوابت را برای تعبیر بنویس
+                <span aria-hidden="true">✦</span>
+              </span>
+              <span className="exp-status">به‌زودی</span>
+            </div>
+          </div>
+
+          <div className="exp-dream-visual">
+            <Image
+              src="/images/experiences/dream.jpg"
+              alt="تعبیر خواب با هوش مصنوعی؛ هلال ماه، ستاره‌ها و نمادهای رؤیا"
+              fill
+              sizes="(max-width: 820px) 92vw, 45vw"
+              className="exp-dream-image"
+            />
+
+            <span className="exp-dream-veil" aria-hidden="true" />
+
+            <div className="exp-dream-art" aria-hidden="true">
+              <DreamScene />
+            </div>
+
+            <div className="exp-dream-meta">
+              <span className="exp-chip exp-chip--night">تعبیر خواب</span>
+              <span className="exp-chip exp-chip--night">هوش مصنوعی</span>
+            </div>
+
+            <span className="exp-ai-glint" aria-hidden="true" />
+          </div>
+        </article>
+
+        {/* ===== ۳) فال‌ها ===== */}
+        <div className="exp-group exp-group--fortunes">
           <div className="exp-group-head" data-reveal>
-            <h3>فال‌ها و تعبیر خواب</h3>
+            <h3>فال‌ها</h3>
             <p>روایت‌های کهن، با نگاهی تازه.</p>
           </div>
 
@@ -405,8 +496,16 @@ export default function Experiences() {
               </article>
             ))}
           </div>
+        </div>
 
-          <div className="exp-mini-grid">
+        {/* ===== ۴) تجربه‌های دیگر ===== */}
+        <div className="exp-group">
+          <div className="exp-group-head" data-reveal>
+            <h3>تجربه‌های دیگر</h3>
+            <p>نشانه‌های کوچکِ روزمره، برای لحظه‌ای مکث.</p>
+          </div>
+
+          <div className="exp-mini-grid exp-mini-grid--other">
             {minis.map((item, index) => {
               const Icon = MINI_ICON[item.kind];
 
@@ -418,7 +517,7 @@ export default function Experiences() {
                   data-reveal
                   data-reveal-delay={index * 90}
                 >
-                  <div className="exp-mini-media" aria-hidden="false">
+                  <div className="exp-mini-media">
                     <Image
                       src={item.image}
                       alt={item.alt}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 function MenuIcon() {
   return (
@@ -59,15 +59,32 @@ const NAV_ITEMS = [
   { label: "آشپزی", href: "#cooking" },
   { label: "تعبیر خواب", href: "#dreams" },
   { label: "روانشناسی", href: "#psychology" },
-  { label: "پزشکی و سلامت", href: "#health" },
-  { label: "تقویم", href: "#calendar" },
+  { label: "پزشکی و سلامت", href: "#health", soon: true },
+  { label: "تقویم", href: "#calendar", soon: true },
   { label: "ارتباط با ما", href: "#contact" },
 ];
+
+function subscribeToTheme(onStoreChange: () => void) {
+  document.addEventListener("theme-change", onStoreChange);
+  return () => document.removeEventListener("theme-change", onStoreChange);
+}
+
+function getThemeSnapshot() {
+  return document.documentElement.classList.contains("dark");
+}
+
+function getServerThemeSnapshot() {
+  return false;
+}
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [isDark, setIsDark] = useState(false);
+  const isDark = useSyncExternalStore(
+    subscribeToTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot
+  );
   const headerRef = useRef<HTMLElement>(null);
 
   // بستن منو/جستجو با کلید Esc یا کلیک بیرون از هدر
@@ -96,7 +113,10 @@ export default function Header() {
   function toggleTheme() {
     const nextTheme = !isDark;
     document.documentElement.classList.toggle("dark", nextTheme);
-    setIsDark(nextTheme);
+    document.dispatchEvent(new Event("theme-change"));
+    try {
+      localStorage.setItem("theme", nextTheme ? "dark" : "light");
+    } catch {}
   }
 
   return (
@@ -149,15 +169,22 @@ export default function Header() {
 
         {menuOpen && (
           <nav className="header-dropdown" aria-label="منوی اصلی">
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMenuOpen(false)}
-              >
-                {item.label}
-              </a>
-            ))}
+            {NAV_ITEMS.map((item) =>
+              item.soon ? (
+                <span key={item.label} className="menu-soon">
+                  {item.label}
+                  <small>به‌زودی</small>
+                </span>
+              ) : (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {item.label}
+                </a>
+              )
+            )}
           </nav>
         )}
 

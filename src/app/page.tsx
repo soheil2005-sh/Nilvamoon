@@ -13,6 +13,28 @@ import { SITE_NAME, SITE_NAME_EN, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
+  title: {
+    absolute: "تعبیر خواب با هوش مصنوعی، فال حافظ و تاروت | نیلوا‌مون",
+  },
+  description:
+    "تعبیر خواب با هوش مصنوعی، فال حافظ با معنی، فال تاروت و فال قهوه در نیلوا‌مون؛ خوابت را بنویس تا نمادها و معناهای احتمالی‌اش را کشف کنی.",
+  openGraph: {
+    title: "تعبیر خواب با هوش مصنوعی، فال حافظ و تاروت | نیلوا‌مون",
+    description:
+      "خوابت را بنویس و تعبیر خواب با هوش مصنوعی را تجربه کن؛ کنار فال حافظ، تاروت و قهوه در نیلوا‌مون.",
+    url: "/",
+    locale: "fa_IR",
+    type: "website",
+    siteName: SITE_NAME_EN,
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "تعبیر خواب با هوش مصنوعی و فال‌های نیلوا‌مون",
+      },
+    ],
+  },
 };
 
 const jsonLd = {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 // href فعلاً فقط برای آینده نگه داشته شده؛ بعداً هر دکمه به صفحهٔ خودش وصل می‌شود
 const ITEMS: { label: string; href: string; icon: ReactNode }[] = [
   {
@@ -10,17 +10,17 @@ const ITEMS: { label: string; href: string; icon: ReactNode }[] = [
   },
   {
     label: "فال‌ها",
-    href: "/fal",
+    href: "#experiences",
     icon: <path d="M12 3l2.4 5.6L20 9.3l-4.4 3.9L17 19l-5-3-5 3 1.4-5.8L4 9.3l5.6-.7z" />,
   },
   {
     label: "مجله",
-    href: "/majale",
+    href: "#journal",
     icon: <path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11" />,
   },
   {
     label: "درباره ما",
-    href: "/darbare-ma",
+    href: "#about",
     icon: (
       <>
         <circle cx="12" cy="8" r="3.5" />
@@ -30,7 +30,7 @@ const ITEMS: { label: string; href: string; icon: ReactNode }[] = [
   },
   {
     label: "ارتباط با ما",
-    href: "/tamas",
+    href: "#contact",
     icon: <path d="M4 6h16v12H4zM4 7l8 6 8-6" />,
   },
 ];
@@ -162,15 +162,57 @@ export default function FloatingDock() {
 
   useLayoutEffect(() => {
     measure();
+    // Reveal the dock only after measuring it, before the browser paints.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setReady(true);
-    const ro = new ResizeObserver(measure);
-    if (barRef.current) ro.observe(barRef.current);
+
+    const observer = new ResizeObserver(measure);
+    if (barRef.current) observer.observe(barRef.current);
 
     return () => {
-      ro.disconnect();
+      observer.disconnect();
       cancelAnimationFrame(frameRef.current);
       frameRef.current = 0;
     };
+    // measure only reads refs and remains stable for this mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // گوی با اسکرول، بخشِ در حال دیدن را دنبال می‌کند
+  useEffect(() => {
+    let frame = 0;
+
+    function update() {
+      frame = 0;
+      const line = window.innerHeight * 0.5;
+      let current = 0;
+
+      ITEMS.forEach((item, i) => {
+        const section = document.getElementById(item.href.slice(1));
+        if (section && section.getBoundingClientRect().top <= line) current = i;
+      });
+
+      // ته صفحه: فوتر کوتاه است و به وسط صفحه نمی‌رسد
+      const root = document.documentElement;
+      if (window.scrollY + window.innerHeight >= root.scrollHeight - 4) {
+        current = ITEMS.length - 1;
+      }
+
+      if (current !== selectedRef.current) select(current);
+    }
+
+    function onScroll() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+    // select فقط با ref و setState کار می‌کند؛ یک بار نصب کافی است
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -211,10 +253,6 @@ export default function FloatingDock() {
   href={item.href}
   className="dock-tab"
   aria-current={i === selected ? "true" : undefined}
-    onClick={(event) => {
-    event.preventDefault();
-    select(i);
-  }}
 >
   <svg viewBox="0 0 24 24" aria-hidden="true">
     {item.icon}
