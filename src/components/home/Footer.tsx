@@ -1,13 +1,57 @@
+function MoonLogo() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+function TelegramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M21 4L3.8 10.7C2.7 11.1 2.7 12.6 3.8 13L8 14.4L9.5 19.1C9.8 20 11 20.2 11.6 19.5L14.1 16.8L18.3 20C19.1 20.6 20.2 20.2 20.4 19.2L22 5.3C22.2 4.3 21.9 3.7 21 4Z"
+        fill="currentColor"
+      />
+      <path
+        d="M8 14.4L18.1 7.7L11.6 19.5"
+        stroke="rgba(35,25,48,.65)"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function ArrowIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M5 12H19M13 6L19 12L13 18"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export default function Footer() {
   return (
-    <footer className="site-footer nmf-footer" id="contact">
-      <div className="nmf-shell">
-        {/* پایان روایت */}
-        <section className="nmf-intro" aria-label="پایان نیلوا‌مون">
-          <div className="nmf-intro-copy">
-            <span className="nmf-eyebrow">
-              <span className="nmf-eyebrow-star">✦</span>
-              تا دیداری دیگر، در دنیای نیلوا‌مون
+    <footer className="site-footer nmf-v2" id="contact">
+      <div className="nmf2-shell">
+
+        {/* پایان تجربه */}
+        <section className="nmf2-opening">
+          <div className="nmf2-opening-copy">
+            <span className="nmf2-eyebrow">
+              <span className="nmf2-eyebrow-line" />
+              پایان این مسیر، آغاز کشفی دیگر
             </span>
 
             <h2>
@@ -16,233 +60,260 @@ export default function Footer() {
 
             <p>
               از نشانه‌های یک کارت تا قصه‌ی یک خواب، از شناخت خود تا لذت
-              ساختن چیزی تازه؛ اینجا همیشه راهی برای کشف کردن هست.
+              ساختن چیزی تازه؛ در نیلوا‌مون همیشه دریچه‌ای برای کشف وجود دارد.
             </p>
+
+            <a href="#home" className="nmf2-back-home">
+              بازگشت به آغاز
+              <span className="nmf2-back-icon">
+                <ArrowIcon />
+              </span>
+            </a>
           </div>
 
-          <a className="nmf-back-top" href="#home" aria-label="بازگشت به بالای صفحه">
-            <span className="nmf-back-top-icon" aria-hidden="true">
-              ↑
+          <div className="nmf2-opening-art" aria-hidden="true">
+            <span className="nmf2-opening-orbit nmf2-opening-orbit-a" />
+            <span className="nmf2-opening-orbit nmf2-opening-orbit-b" />
+            <span className="nmf2-opening-moon">
+              <MoonLogo />
             </span>
-            <span>بازگشت به آغاز</span>
-          </a>
-
-          <div className="nmf-intro-orbit" aria-hidden="true">
-            <span className="nmf-orbit nmf-orbit-one" />
-            <span className="nmf-orbit nmf-orbit-two" />
-            <span className="nmf-orbit-dot nmf-orbit-dot-one" />
-            <span className="nmf-orbit-dot nmf-orbit-dot-two" />
-            <span className="nmf-orbit-star">✦</span>
+            <span className="nmf2-opening-star nmf2-opening-star-a" />
+            <span className="nmf2-opening-star nmf2-opening-star-b" />
           </div>
         </section>
 
-        {/* چهار دنیای نیلوا‌مون */}
-        <section className="nmf-worlds" aria-labelledby="nmf-worlds-title">
-          <div className="nmf-section-heading">
+        {/* دنیای نیلوا‌مون */}
+        <section className="nmf2-worlds" aria-labelledby="nmf2-world-title">
+          <div className="nmf2-heading">
             <div>
-              <span className="nmf-section-kicker">چهار مسیر، یک جهان</span>
-              <h3 id="nmf-worlds-title">دنیای نیلوا‌مون</h3>
+              <span className="nmf2-heading-overline">دنیایی برای کشف کردن</span>
+              <h3 id="nmf2-world-title">چهار گوشه‌ی نیلوا‌مون</h3>
             </div>
-            <span className="nmf-section-note">
-              هر بار، از دریچه‌ای تازه نگاه کن
-            </span>
+            <p>هر علاقه، دریچه‌ای به یک دنیای تازه است.</p>
           </div>
 
-          <div className="nmf-grid">
+          <div className="nmf2-grid">
+
             {/* تاروت */}
-            <a href="#tarot" className="nmf-world nmf-world--tarot">
-              <div className="nmf-world-content">
-                <span className="nmf-world-number">01 / SYMBOLS</span>
-                <span className="nmf-world-label">فال و نشانه‌ها</span>
+            <a href="#tarot" className="nmf2-card nmf2-tarot">
+              <div className="nmf2-card-copy">
+                <span className="nmf2-card-kicker">فال و نشانه‌ها</span>
                 <h4>گاهی یک نماد، هزار حرف دارد.</h4>
                 <p>
-                  از تاروت و حافظ تا نقش‌های فنجان؛ جهان نشانه‌ها را از زاویه‌ای
-                  تازه ببین.
+                  از تاروت و حافظ تا نقش‌های فنجان؛ جهان نشانه‌ها را از
+                  زاویه‌ای تازه ببین.
                 </p>
-                <span className="nmf-world-link">
-                  ورود به دنیای فال <span aria-hidden="true">←</span>
+                <span className="nmf2-card-link">
+                  ورود به دنیای فال <ArrowIcon />
                 </span>
               </div>
 
-              <div className="nmf-tarot-scene" aria-hidden="true">
-                <span className="nmf-tarot-halo" />
-                <span className="nmf-tarot-star nmf-tarot-star-one">✦</span>
-                <span className="nmf-tarot-star nmf-tarot-star-two">✧</span>
+              <div className="nmf2-tarot-art" aria-hidden="true">
+                <span className="nmf2-tarot-light" />
 
-                <div className="nmf-tarot-card nmf-tarot-card--left">
-                  <span className="nmf-card-frame">
-                    <span className="nmf-card-number">XVII</span>
+                <div className="nmf2-tarot-card nmf2-tarot-left">
+                  <div className="nmf2-tarot-inner">
                     <svg viewBox="0 0 100 150" fill="none">
-                      <path d="M50 23V127M22 75H78" />
-                      <circle cx="50" cy="75" r="25" />
-                      <path d="M50 42L57 67L82 75L57 83L50 108L43 83L18 75L43 67Z" />
-                      <path d="M31 34L36 44M69 34L64 44M31 116L36 106M69 116L64 106" />
+                      <circle cx="50" cy="73" r="27" />
+                      <path d="M50 24V122M18 73H82M28 42L72 104M72 42L28 104" />
+                      <path d="M50 8L56 25L74 31L56 37L50 54L44 37L26 31L44 25Z" />
+                      <circle cx="50" cy="73" r="8" />
                     </svg>
-                    <span className="nmf-card-caption">THE STAR</span>
-                  </span>
+                  </div>
                 </div>
 
-                <div className="nmf-tarot-card nmf-tarot-card--right">
-                  <span className="nmf-card-frame">
-                    <span className="nmf-card-number">XVIII</span>
+                <div className="nmf2-tarot-card nmf2-tarot-right">
+                  <div className="nmf2-tarot-inner">
                     <svg viewBox="0 0 100 150" fill="none">
-                      <path d="M50 30C34 48 34 71 50 86C66 71 66 48 50 30Z" />
-                      <path d="M50 85V122M34 122H66" />
-                      <path d="M23 47L31 54M77 47L69 54M20 88L31 88M80 88L69 88" />
-                      <circle cx="50" cy="75" r="34" />
-                      <path d="M50 8V18M12 75H20M80 75H88" />
+                      <path d="M50 24C30 46 32 68 50 83C68 68 70 46 50 24Z" />
+                      <path d="M50 83V122M35 122H65" />
+                      <circle cx="50" cy="73" r="38" />
+                      <path d="M50 8V17M50 129V138M5 73H14M86 73H95" />
+                      <path d="M25 35L32 42M75 35L68 42M25 111L32 104M75 111L68 104" />
                     </svg>
-                    <span className="nmf-card-caption">THE MOON</span>
-                  </span>
+                  </div>
                 </div>
 
-                <div className="nmf-tarot-card nmf-tarot-card--main">
-                  <span className="nmf-card-frame">
-                    <span className="nmf-card-number">XIX</span>
+                <div className="nmf2-tarot-card nmf2-tarot-main">
+                  <div className="nmf2-tarot-inner">
                     <svg viewBox="0 0 100 150" fill="none">
-                      <circle cx="50" cy="62" r="24" />
-                      <path d="M50 13V27M50 97V111M1 62H15M85 62H99M15 27L25 37M75 87L85 97M85 27L75 37M25 87L15 97" />
-                      <path d="M50 38L56 56L74 62L56 68L50 86L44 68L26 62L44 56Z" />
-                      <path d="M31 116H69M38 124H62" />
+                      <circle cx="50" cy="62" r="23" />
+                      <path d="M50 11V27M50 97V113M5 62H20M80 62H95M18 30L29 41M71 83L82 94M82 30L71 41M29 83L18 94" />
+                      <path d="M50 37L56 56L75 62L56 68L50 87L44 68L25 62L44 56Z" />
+                      <path d="M31 122H69M38 130H62" />
                     </svg>
-                    <span className="nmf-card-caption">THE SUN</span>
-                  </span>
+                  </div>
                 </div>
+
+                <span className="nmf2-tarot-spark nmf2-spark-a" />
+                <span className="nmf2-tarot-spark nmf2-spark-b" />
               </div>
-
-              <span className="nmf-world-corner" aria-hidden="true">✧</span>
             </a>
 
             {/* هوش مصنوعی */}
-            <a href="#nilva-ai" className="nmf-world nmf-world--ai">
-              <div className="nmf-world-content">
-                <span className="nmf-world-number">02 / INTELLIGENCE</span>
-                <span className="nmf-world-label">فناوری و خلاقیت</span>
-                <h4>یک همراه برای پرسش‌های تازه.</h4>
+            <a href="#nilva-ai" className="nmf2-card nmf2-ai">
+              <div className="nmf2-card-copy">
+                <span className="nmf2-card-kicker">هوش مصنوعی</span>
+                <h4>پرسش‌های تازه، پاسخ‌های تازه.</h4>
                 <p>
-                  با هوش مصنوعی نیلوا‌مون، ایده‌ها و پرسش‌هایت را به مسیرهای
-                  تازه‌ای برای کشف تبدیل کن.
+                  همراهی هوشمند برای فکر کردن، پرسیدن و کشف مسیرهای جدید.
                 </p>
-                <span className="nmf-world-link">
-                  کشف Nilva AI <span aria-hidden="true">←</span>
+                <span className="nmf2-card-link">
+                  کشف دنیای هوشمند <ArrowIcon />
                 </span>
               </div>
 
-              <div className="nmf-ai-scene" aria-hidden="true">
-                <span className="nmf-ai-glow" />
-                <span className="nmf-ai-ring nmf-ai-ring-one" />
-                <span className="nmf-ai-ring nmf-ai-ring-two" />
-                <span className="nmf-ai-ring nmf-ai-ring-three" />
-                <span className="nmf-ai-core">
-                  <span>✳</span>
+              <div className="nmf2-ai-art" aria-hidden="true">
+                <span className="nmf2-ai-aura" />
+                <span className="nmf2-ai-orbit nmf2-ai-orbit-a" />
+                <span className="nmf2-ai-orbit nmf2-ai-orbit-b" />
+                <span className="nmf2-ai-orbit nmf2-ai-orbit-c" />
+                <span className="nmf2-ai-core">
+                  <span className="nmf2-ai-core-inner" />
                 </span>
-                <i className="nmf-ai-node nmf-ai-node-one" />
-                <i className="nmf-ai-node nmf-ai-node-two" />
-                <i className="nmf-ai-node nmf-ai-node-three" />
-                <i className="nmf-ai-node nmf-ai-node-four" />
+                <i className="nmf2-ai-point nmf2-point-a" />
+                <i className="nmf2-ai-point nmf2-point-b" />
+                <i className="nmf2-ai-point nmf2-point-c" />
               </div>
-              <span className="nmf-world-corner" aria-hidden="true">✧</span>
             </a>
 
             {/* روان‌شناسی */}
-            <a href="#psychology" className="nmf-world nmf-world--mind">
-              <div className="nmf-world-content">
-                <span className="nmf-world-number">03 / MIND</span>
-                <span className="nmf-world-label">ذهن و خودشناسی</span>
-                <h4>کمی نزدیک‌تر به دنیای درون.</h4>
+            <a href="#psychology" className="nmf2-card nmf2-mind">
+              <div className="nmf2-card-copy">
+                <span className="nmf2-card-kicker">روان‌شناسی و خودشناسی</span>
+                <h4>نزدیک‌تر به دنیای درون.</h4>
                 <p>
-                  درباره‌ی احساسات، رابطه‌ها و شناخت بهتر خودت بخوان و با
-                  پرسش‌های تازه آشنا شو.
+                  درباره‌ی احساسات، رابطه‌ها و شناخت بهتر خودت بخوان.
                 </p>
-                <span className="nmf-world-link">
-                  گشت‌وگذار در روان‌شناسی <span aria-hidden="true">←</span>
+                <span className="nmf2-card-link">
+                  کشف دنیای ذهن <ArrowIcon />
                 </span>
               </div>
 
-              <div className="nmf-mind-scene" aria-hidden="true">
-                <span className="nmf-mind-backdrop" />
+              <div className="nmf2-mind-art" aria-hidden="true">
+                <span className="nmf2-mind-halo" />
                 <svg viewBox="0 0 220 190" fill="none">
-                  <defs>
-                    <linearGradient id="nmf-mind-gradient" x1="30" y1="20" x2="180" y2="170">
-                      <stop offset="0" stopColor="#F4C7B5" />
-                      <stop offset="1" stopColor="#A96D86" />
-                    </linearGradient>
-                  </defs>
                   <path
-                    className="nmf-mind-profile"
                     d="M111 22C79 22 56 45 56 76C56 91 61 103 70 114L65 139C64 145 70 150 77 148L95 143C103 148 113 151 124 151C157 151 181 127 181 95C181 55 151 22 111 22Z"
-                    fill="url(#nmf-mind-gradient)"
+                    fill="url(#nmf2-mind-fill)"
                     fillOpacity=".2"
                     stroke="currentColor"
-                    strokeWidth="1.5"
+                    strokeWidth="1.6"
                   />
                   <path
                     d="M111 45C91 45 79 60 79 78C79 91 86 99 97 103C105 106 108 114 105 124M112 48C129 54 133 68 125 80C119 89 123 99 137 103M145 66C157 79 151 92 141 97M91 67C99 58 110 58 116 66M84 91C92 86 101 88 105 97"
                     stroke="currentColor"
-                    strokeWidth="1.5"
+                    strokeWidth="1.6"
                     strokeLinecap="round"
                   />
-                  <path d="M110 12V3M183 45L192 39M45 51L35 45" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-                  <circle cx="110" cy="12" r="3" fill="currentColor" />
-                  <circle cx="192" cy="39" r="3" fill="currentColor" />
+                  <defs>
+                    <linearGradient id="nmf2-mind-fill" x1="30" y1="20" x2="180" y2="170">
+                      <stop stopColor="#F4C7B5" />
+                      <stop offset="1" stopColor="#A96D86" />
+                    </linearGradient>
+                  </defs>
                 </svg>
-                <span className="nmf-mind-orbit">شناخت · احساس · آگاهی</span>
+                <span className="nmf2-mind-ring" />
               </div>
-              <span className="nmf-world-corner" aria-hidden="true">✧</span>
             </a>
 
             {/* آشپزی */}
-            <a href="#cooking" className="nmf-world nmf-world--kitchen">
-              <div className="nmf-world-content">
-                <span className="nmf-world-number">04 / LIFESTYLE</span>
-                <span className="nmf-world-label">زندگی و آشپزی</span>
-                <h4>طعمِ لحظه‌های ساده.</h4>
+            <a href="#cooking" className="nmf2-card nmf2-kitchen">
+              <div className="nmf2-card-copy">
+                <span className="nmf2-card-kicker">سبک زندگی و آشپزی</span>
+                <h4>طعم لحظه‌های ساده.</h4>
                 <p>
-                  از ایده‌های آشپزی تا جزئیات کوچک زندگی؛ برای روزهایی که
-                  می‌خواهی چیزی خوش‌طعم بسازی.
+                  ایده‌های خوش‌حال‌وهوا برای خانه، آشپزخانه و روزمرگی.
                 </p>
-                <span className="nmf-world-link">
-                  ورود به دنیای زندگی <span aria-hidden="true">←</span>
+                <span className="nmf2-card-link">
+                  ورود به دنیای زندگی <ArrowIcon />
                 </span>
               </div>
 
-              <div className="nmf-kitchen-scene" aria-hidden="true">
-                <span className="nmf-kitchen-sun" />
+              <div className="nmf2-kitchen-art" aria-hidden="true">
+                <span className="nmf2-kitchen-glow" />
                 <svg viewBox="0 0 220 170" fill="none">
-                  <path className="nmf-steam nmf-steam-one" d="M77 67C62 52 83 43 73 26" />
-                  <path className="nmf-steam nmf-steam-two" d="M108 62C95 47 116 38 105 18" />
-                  <path className="nmf-steam nmf-steam-three" d="M138 67C123 52 145 43 134 26" />
-                  <path d="M43 75H165L153 119C149 132 137 139 124 139H83C69 139 57 131 54 118L43 75Z" fill="#A66D55" fillOpacity=".18" stroke="currentColor" strokeWidth="2" />
+                  <path className="nmf2-steam nmf2-steam-a" d="M77 67C62 52 83 43 73 26" />
+                  <path className="nmf2-steam nmf2-steam-b" d="M108 62C95 47 116 38 105 18" />
+                  <path className="nmf2-steam nmf2-steam-c" d="M138 67C123 52 145 43 134 26" />
+                  <path
+                    d="M43 75H165L153 119C149 132 137 139 124 139H83C69 139 57 131 54 118L43 75Z"
+                    fill="#A66D55"
+                    fillOpacity=".18"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  />
                   <path d="M165 84H178C191 84 193 105 181 111L158 119" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                   <path d="M58 93C81 104 126 104 151 93" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                   <path d="M82 75C76 63 89 57 98 68C107 55 120 62 115 75M126 75C121 62 135 57 143 68" stroke="#718A5D" strokeWidth="2" strokeLinecap="round" />
-                  <path d="M99 69C91 58 93 47 104 42C111 53 109 62 99 69Z" fill="#718A5D" fillOpacity=".55" />
-                  <path d="M120 69C128 58 126 47 115 42C108 53 110 62 120 69Z" fill="#718A5D" fillOpacity=".55" />
+                  <path d="M99 69C91 58 93 47 104 42C111 53 109 62 99 69Z" fill="#718A5D" fillOpacity=".65" />
+                  <path d="M120 69C128 58 126 47 115 42C108 53 110 62 120 69Z" fill="#718A5D" fillOpacity=".65" />
                   <path d="M68 146H147" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity=".45" />
-                  <circle cx="42" cy="48" r="3" fill="#B77B56" />
-                  <circle cx="176" cy="46" r="4" fill="#B77B56" />
                 </svg>
-                <span className="nmf-kitchen-herb">✳</span>
               </div>
-              <span className="nmf-world-corner" aria-hidden="true">✧</span>
             </a>
           </div>
         </section>
 
-        {/* امضای پایانی */}
-        <section className="nmf-signoff">
-          <div className="nmf-signoff-brand">
-            <a href="#home" className="nmf-brand" aria-label="NilvaMoon - بازگشت به خانه">
-              <svg className="nmf-brand-symbol" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z" fill="currentColor" />
-              </svg>
-              <span className="nmf-brand-name">NilvaMoon</span>
-              <span className="nmf-brand-caption">A LITTLE MAGIC WITHIN</span>
+        {/* ارتباط با تلگرام */}
+        <section className="nmf2-telegram" aria-labelledby="nmf2-telegram-title">
+          <div className="nmf2-telegram-heading">
+            <span className="nmf2-heading-overline">همراه نیلوا‌مون بمان</span>
+            <h3 id="nmf2-telegram-title">ارتباط در تلگرام</h3>
+            <p>برای دنبال کردن تازه‌ها و تجربه‌ی مستقیم خدمات نیلوا‌مون.</p>
+          </div>
+
+          <div className="nmf2-telegram-cards">
+            <a
+              href="https://t.me/Nilvamoon"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nmf2-telegram-card"
+            >
+              <span className="nmf2-telegram-icon">
+                <TelegramIcon />
+              </span>
+              <span className="nmf2-telegram-copy">
+                <strong>کانال نیلوا‌مون</strong>
+                <small>خبرها، مطالب و تازه‌های نیلوا‌مون</small>
+              </span>
+              <span className="nmf2-telegram-arrow">
+                <ArrowIcon />
+              </span>
+            </a>
+
+            <a
+              href="https://t.me/nilvamoonBot"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nmf2-telegram-card nmf2-telegram-bot"
+            >
+              <span className="nmf2-telegram-icon">
+                <TelegramIcon />
+              </span>
+              <span className="nmf2-telegram-copy">
+                <strong>ربات نیلوا‌مون</strong>
+                <small>ورود به تجربه‌های فال در تلگرام</small>
+              </span>
+              <span className="nmf2-telegram-arrow">
+                <ArrowIcon />
+              </span>
+            </a>
+          </div>
+        </section>
+
+        {/* امضای نهایی */}
+        <section className="nmf2-signoff">
+          <div className="nmf2-brand-area">
+            <a href="#home" className="nmf2-brand" aria-label="NilvaMoon - خانه">
+              <MoonLogo />
+              <span className="nmf2-brand-name">NilvaMoon</span>
+              <span className="nmf2-brand-caption">A LITTLE MAGIC WITHIN</span>
             </a>
             <p>کمی جادو، کمی معنا، و جهانی برای کشف کردن.</p>
           </div>
 
-          <nav className="nmf-nav" aria-label="پیوندهای پایانی">
+          <nav className="nmf2-nav" aria-label="پیوندهای پایانی">
             <a href="#home">خانه</a>
             <a href="#experiences">تجربه‌ها</a>
             <a href="#journal">مجله</a>
@@ -250,14 +321,9 @@ export default function Footer() {
           </nav>
         </section>
 
-        <div className="nmf-bottom">
+        <div className="nmf2-bottom">
           <span>© ۲۰۲۶ NilvaMoon · تمامی حقوق محفوظ است.</span>
-          <span className="nmf-bottom-note">
-            ساخته‌شده با <i aria-label="عشق">♥</i> برای لحظه‌های کشف
-          </span>
-          <a href="#home" className="nmf-bottom-top">
-            بازگشت به بالا ↑
-          </a>
+          <a href="#home">بازگشت به بالای صفحه ↑</a>
         </div>
       </div>
     </footer>

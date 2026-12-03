@@ -8871,592 +8871,512 @@ bottom: calc(16px + env(safe-area-inset-bottom, 0px));  z-index: 150;
     animation-duration: 0.01ms !important;
   }
 }
-/* =========================================================
-   NILVAMOON — SIGNATURE FOOTER
-   Footer اختصاصی نیلوا‌مون
-========================================================= */
+/* =====================================================
+   NILVAMOON FOOTER V2 — CLEAN EDITORIAL + ILLUSTRATION
+===================================================== */
 
-.site-footer.nmf-footer {
-  --nmf-bg: #211827;
-  --nmf-bg-deep: #181321;
-  --nmf-text: #f8f0f3;
-  --nmf-muted: #c4b5c3;
-  --nmf-soft: #938294;
-  --nmf-gold: #e0c18c;
-  --nmf-line: rgba(255, 255, 255, 0.13);
+.site-footer.nmf-v2 {
+  --nmf2-text: #f8f0f3;
+  --nmf2-muted: #c5b7c5;
+  --nmf2-gold: #e4c28f;
 
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: 0 7% 178px;
-  color: var(--nmf-text);
+  direction: rtl;
+  text-align: right;
+  padding: 0 7% 175px;
+  color: var(--nmf2-text);
   background:
-    radial-gradient(ellipse at 12% 18%, rgba(132, 72, 111, 0.25), transparent 38%),
-    radial-gradient(ellipse at 88% 8%, rgba(93, 73, 139, 0.22), transparent 35%),
-    radial-gradient(ellipse at 50% 100%, rgba(177, 115, 91, 0.12), transparent 42%),
-    linear-gradient(145deg, #2a1e31 0%, #211827 48%, #191421 100%);
+    radial-gradient(ellipse at 12% 18%, rgba(132,72,111,.23), transparent 38%),
+    radial-gradient(ellipse at 88% 8%, rgba(93,73,139,.2), transparent 35%),
+    linear-gradient(145deg,#2a1e31 0%,#211827 48%,#191421 100%);
 }
 
-.site-footer.nmf-footer::before {
+.site-footer.nmf-v2::before {
   content: "";
   position: absolute;
   z-index: -1;
   inset: 0;
   pointer-events: none;
-  opacity: 0.34;
+  opacity: .24;
   background-image:
-    radial-gradient(circle at 8% 12%, rgba(255,255,255,.8) 0 1px, transparent 1.8px),
-    radial-gradient(circle at 82% 24%, rgba(255,255,255,.7) 0 1px, transparent 1.8px),
-    radial-gradient(circle at 68% 7%, rgba(255,255,255,.6) 0 1px, transparent 1.8px),
-    radial-gradient(circle at 28% 42%, rgba(255,255,255,.5) 0 1px, transparent 1.8px),
-    radial-gradient(circle at 94% 58%, rgba(255,255,255,.6) 0 1px, transparent 1.8px);
-  background-size: 190px 190px, 240px 240px, 170px 170px, 220px 220px, 260px 260px;
+    radial-gradient(circle,rgba(255,255,255,.7) 0 1px,transparent 1.8px),
+    radial-gradient(circle,rgba(255,255,255,.45) 0 1px,transparent 1.8px);
+  background-size: 190px 190px,260px 260px;
+  background-position: 20px 30px,110px 90px;
 }
 
-.site-footer.nmf-footer::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  left: 7%;
-  right: 7%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(237, 199, 205, .42), transparent);
-}
-
-.nmf-shell {
-  width: min(1180px, 100%);
+.nmf2-shell {
+  width: min(1180px,100%);
   margin: 0 auto;
+  position: relative;
 }
 
-/* ---------- Intro / Closing statement ---------- */
+/* شروع و پایان روایت */
 
-.nmf-intro {
+.nmf2-opening {
   position: relative;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 30px;
-  min-height: 300px;
-  padding: 78px 0 65px;
-  border-bottom: 1px solid var(--nmf-line);
+  min-height: 310px;
+  padding: 68px 0;
+  border-bottom: 1px solid rgba(255,255,255,.12);
 }
 
-.nmf-intro-copy {
+.nmf2-opening-copy {
   position: relative;
-  z-index: 2;
+  z-index: 4;
   max-width: 720px;
 }
 
-.nmf-eyebrow {
+.nmf2-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  color: var(--nmf-gold);
+  gap: 10px;
+  color: var(--nmf2-gold);
   font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .1px;
+  font-weight: 650;
 }
 
-.nmf-eyebrow-star {
-  font-size: 15px;
-  animation: nmf-star-pulse 3s ease-in-out infinite;
+.nmf2-eyebrow-line {
+  width: 25px;
+  height: 1px;
+  background: var(--nmf2-gold);
 }
 
-.nmf-intro h2 {
-  max-width: 720px;
-  margin: 20px 0 13px;
-  color: var(--nmf-text);
-  font-size: clamp(29px, 4.2vw, 48px);
+.nmf2-opening h2 {
+  margin: 17px 0 12px;
+  color: var(--nmf2-text);
+  font-size: clamp(29px,4vw,47px);
   font-weight: 800;
   line-height: 1.65;
-  letter-spacing: -1.2px;
+  letter-spacing: -.8px;
 }
 
-.nmf-intro h2 span {
+.nmf2-opening h2 span {
   color: #e8b8c8;
-  text-shadow: 0 0 30px rgba(214, 148, 176, .17);
 }
 
-.nmf-intro-copy > p {
-  max-width: 610px;
+.nmf2-opening-copy > p {
+  max-width: 600px;
   margin: 0;
-  color: var(--nmf-muted);
-  font-size: 14px;
-  line-height: 2.25;
+  color: var(--nmf2-muted);
+  font-size: 13px;
+  line-height: 2.3;
 }
 
-.nmf-back-top {
-  position: relative;
-  z-index: 2;
+.nmf2-back-home {
   display: inline-flex;
-  flex: 0 0 auto;
   align-items: center;
-  gap: 11px;
-  padding: 11px 15px 11px 17px;
-  border: 1px solid rgba(255,255,255,.2);
+  gap: 12px;
+  margin-top: 23px;
+  padding: 8px 10px 8px 17px;
+  border: 1px solid rgba(255,255,255,.19);
   border-radius: 999px;
-  color: var(--nmf-text);
+  color: #f8edf1;
   background: rgba(255,255,255,.045);
-  font-size: 12px;
+  font-size: 11px;
   text-decoration: none;
-  transition: background .3s ease, border-color .3s ease, transform .3s ease;
+  transition: .3s ease;
 }
 
-.nmf-back-top:hover {
-  transform: translateY(-4px);
-  border-color: rgba(224,193,140,.55);
-  background: rgba(255,255,255,.09);
+.nmf2-back-home:hover {
+  border-color: rgba(228,194,143,.55);
+  background: rgba(255,255,255,.1);
+  transform: translateY(-3px);
 }
 
-.nmf-back-top-icon {
+.nmf2-back-icon,
+.nmf2-back-icon svg {
   display: grid;
-  width: 27px;
-  height: 27px;
+  width: 29px;
+  height: 29px;
   place-items: center;
+}
+
+.nmf2-back-icon {
   border-radius: 50%;
-  color: #251b2c;
-  background: var(--nmf-gold);
-  font-size: 17px;
-  transition: transform .3s ease;
+  color: #281e2d;
+  background: var(--nmf2-gold);
 }
 
-.nmf-back-top:hover .nmf-back-top-icon {
-  transform: translateY(-2px);
+.nmf2-back-icon svg {
+  width: 15px;
+  height: 15px;
+  transform: rotate(180deg);
 }
 
-.nmf-intro-orbit {
+.nmf2-opening-art {
   position: absolute;
-  top: 22px;
-  right: 40%;
+  left: 4%;
+  top: 50%;
   width: 260px;
   height: 260px;
+  transform: translateY(-50%);
   pointer-events: none;
-  opacity: .46;
+  opacity: .75;
 }
 
-.nmf-orbit {
+.nmf2-opening-orbit {
   position: absolute;
   top: 50%;
   left: 50%;
-  border: 1px solid rgba(220,183,199,.23);
+  border: 1px solid rgba(221,185,203,.2);
   border-radius: 50%;
   transform: translate(-50%,-50%);
 }
 
-.nmf-orbit-one {
-  width: 180px;
-  height: 180px;
+.nmf2-opening-orbit-a {
+  width: 170px;
+  height: 170px;
 }
 
-.nmf-orbit-two {
+.nmf2-opening-orbit-b {
   width: 245px;
   height: 245px;
   border-style: dashed;
-  animation: nmf-orbit-turn 38s linear infinite;
+  animation: nmf2-rotate 45s linear infinite;
 }
 
-.nmf-orbit-dot {
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #e8c5a1;
-  box-shadow: 0 0 15px rgba(232,197,161,.65);
-}
-
-.nmf-orbit-dot-one {
-  top: 24px;
-  left: 76px;
-}
-
-.nmf-orbit-dot-two {
-  right: 15px;
-  bottom: 60px;
-  width: 4px;
-  height: 4px;
-}
-
-.nmf-orbit-star {
+.nmf2-opening-moon {
   position: absolute;
   top: 50%;
   left: 50%;
-  color: #e6c6d3;
-  font-size: 32px;
+  display: grid;
+  width: 76px;
+  height: 76px;
+  place-items: center;
+  border-radius: 50%;
+  color: #e6c594;
+  background: radial-gradient(circle at 30% 25%,rgba(255,255,255,.13),rgba(255,255,255,.015) 70%);
+  box-shadow: 0 0 50px rgba(216,170,194,.13);
   transform: translate(-50%,-50%);
-  animation: nmf-star-pulse 4s ease-in-out infinite;
 }
 
-/* ---------- Section heading ---------- */
-
-.nmf-worlds {
-  padding: 55px 0 65px;
+.nmf2-opening-moon svg {
+  width: 38px;
+  height: 38px;
+  filter: drop-shadow(0 0 13px rgba(228,194,143,.35));
 }
 
-.nmf-section-heading {
+.nmf2-opening-star {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e4c28f;
+  box-shadow: 0 0 15px #e4c28f;
+  animation: nmf2-pulse 4s ease-in-out infinite;
+}
+
+.nmf2-opening-star-a {
+  top: 24px;
+  left: 75px;
+}
+
+.nmf2-opening-star-b {
+  right: 12px;
+  bottom: 56px;
+  width: 4px;
+  height: 4px;
+  animation-delay: 1.5s;
+}
+
+/* عنوان بخش‌ها */
+
+.nmf2-worlds {
+  padding: 53px 0 58px;
+}
+
+.nmf2-heading {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
-.nmf-section-kicker {
+.nmf2-heading-overline {
   display: block;
   margin-bottom: 7px;
-  color: var(--nmf-gold);
+  color: var(--nmf2-gold);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 650;
 }
 
-.nmf-section-heading h3 {
+.nmf2-heading h3,
+.nmf2-telegram-heading h3 {
   margin: 0;
-  color: var(--nmf-text);
-  font-size: clamp(23px, 3vw, 30px);
+  color: var(--nmf2-text);
+  font-size: clamp(23px,3vw,30px);
   font-weight: 800;
 }
 
-.nmf-section-note {
-  padding-bottom: 5px;
-  color: var(--nmf-soft);
-  font-size: 12px;
+.nmf2-heading > p {
+  margin: 0 0 5px;
+  color: #a99aab;
+  font-size: 11px;
 }
 
-/* ---------- World grid ---------- */
+/* شبکه باکس‌ها */
 
-.nmf-grid {
+.nmf2-grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: repeat(12,minmax(0,1fr));
   grid-template-rows: 245px 245px;
   gap: 15px;
 }
 
-.nmf-world {
+.nmf2-card {
   position: relative;
   display: block;
   min-width: 0;
   overflow: hidden;
   isolation: isolate;
   border: 1px solid rgba(255,255,255,.13);
-  border-radius: 25px;
+  border-radius: 23px;
   color: inherit;
   text-decoration: none;
-  box-shadow:
-    0 15px 35px rgba(0,0,0,.13),
-    inset 0 1px 0 rgba(255,255,255,.12);
-  transition:
-    transform .45s cubic-bezier(.2,.8,.2,1),
-    border-color .35s ease,
-    box-shadow .4s ease;
+  box-shadow: 0 16px 36px rgba(0,0,0,.15),inset 0 1px 0 rgba(255,255,255,.1);
+  transition: transform .4s ease,border-color .4s ease,box-shadow .4s ease;
 }
 
-.nmf-world:hover {
-  transform: translateY(-6px);
-  border-color: rgba(255,255,255,.34);
-  box-shadow:
-    0 24px 48px rgba(0,0,0,.22),
-    inset 0 1px 0 rgba(255,255,255,.2);
+.nmf2-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255,255,255,.3);
+  box-shadow: 0 23px 42px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.16);
 }
 
-.nmf-world::before {
+.nmf2-card::before {
   content: "";
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   inset: 0;
   pointer-events: none;
-  opacity: .65;
-  background: linear-gradient(125deg, rgba(255,255,255,.12), transparent 48%);
+  background: linear-gradient(130deg,rgba(255,255,255,.1),transparent 52%);
 }
 
-.nmf-world::after {
-  content: "";
+.nmf2-card-copy {
   position: absolute;
-  z-index: 1;
+  z-index: 4;
   top: 0;
-  left: -70%;
-  width: 45%;
+  right: 0;
+  display: flex;
+  width: 61%;
   height: 100%;
-  pointer-events: none;
-  opacity: 0;
-  background: linear-gradient(100deg, transparent, rgba(255,255,255,.12), transparent);
-  transform: skewX(-15deg);
-  transition: left .8s ease, opacity .4s ease;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 25px;
+  text-align: right;
 }
 
-.nmf-world:hover::after {
-  left: 130%;
-  opacity: 1;
-}
-
-.nmf-world--tarot {
+.nmf2-tarot {
   grid-column: span 7;
   grid-row: span 2;
   background:
-    radial-gradient(ellipse at 78% 45%, rgba(174,132,177,.29), transparent 45%),
-    linear-gradient(145deg, #3b2a49, #261c36 72%, #211a2d);
+    radial-gradient(ellipse at 22% 48%,rgba(163,120,177,.29),transparent 47%),
+    linear-gradient(145deg,#3b2a49,#261c36 72%,#211a2d);
 }
 
-.nmf-world--ai {
+.nmf2-ai {
   grid-column: span 5;
   background:
-    radial-gradient(ellipse at 80% 50%, rgba(110,145,194,.24), transparent 45%),
-    linear-gradient(135deg, #27324a, #202238);
+    radial-gradient(ellipse at 20% 50%,rgba(110,145,194,.28),transparent 47%),
+    linear-gradient(135deg,#27324a,#202238);
 }
 
-.nmf-world--mind {
+.nmf2-mind {
   grid-column: span 5;
   background:
-    radial-gradient(ellipse at 83% 50%, rgba(205,151,143,.3), transparent 45%),
-    linear-gradient(135deg, #45313d, #332638);
+    radial-gradient(ellipse at 20% 50%,rgba(205,151,143,.3),transparent 47%),
+    linear-gradient(135deg,#45313d,#332638);
 }
 
-.nmf-world--kitchen {
+.nmf2-kitchen {
   grid-column: span 7;
   background:
-    radial-gradient(ellipse at 82% 50%, rgba(186,159,111,.25), transparent 45%),
-    linear-gradient(135deg, #3c3b31, #292b28);
+    radial-gradient(ellipse at 20% 50%,rgba(186,159,111,.26),transparent 47%),
+    linear-gradient(135deg,#3c3b31,#292b28);
 }
 
-.nmf-world-content {
-  position: relative;
-  z-index: 3;
-  width: 58%;
-  padding: 27px 28px;
-}
-
-.nmf-world--tarot .nmf-world-content {
-  width: 57%;
-  padding-top: 37px;
-}
-
-.nmf-world-number {
+.nmf2-card-kicker {
   display: block;
-  margin-bottom: 18px;
-  color: rgba(255,255,255,.48);
-  font-family: Georgia, serif;
-  font-size: 9px;
-  letter-spacing: 2px;
-}
-
-.nmf-world-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin-bottom: 7px;
-  color: var(--nmf-gold);
+  margin-bottom: 9px;
+  color: var(--nmf2-gold);
   font-size: 11px;
-  font-weight: 650;
+  font-weight: 700;
 }
 
-.nmf-world-label::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: currentColor;
-  box-shadow: 0 0 9px currentColor;
-}
-
-.nmf-world h4 {
-  margin: 3px 0 8px;
+.nmf2-card h4 {
+  margin: 0 0 8px;
   color: #fff6f5;
-  font-size: clamp(17px, 2vw, 22px);
+  font-size: clamp(16px,1.8vw,21px);
   font-weight: 800;
-  line-height: 1.7;
+  line-height: 1.8;
 }
 
-.nmf-world p {
-  max-width: 340px;
+.nmf2-card p {
+  max-width: 320px;
   margin: 0;
-  color: rgba(255,255,255,.69);
-  font-size: 11.5px;
-  line-height: 2.1;
+  color: rgba(255,255,255,.72);
+  font-size: 11px;
+  line-height: 2.15;
 }
 
-.nmf-world-link {
+.nmf2-card-link {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 18px;
+  gap: 9px;
+  margin-top: 17px;
   color: #f0d7c5;
   font-size: 11px;
   font-weight: 700;
-  transition: gap .3s ease, color .3s ease;
+  transition: gap .3s ease;
 }
 
-.nmf-world:hover .nmf-world-link {
-  gap: 15px;
-  color: #fff;
+.nmf2-card-link svg {
+  width: 16px;
+  height: 16px;
+  transform: rotate(180deg);
 }
 
-.nmf-world-corner {
+.nmf2-card:hover .nmf2-card-link {
+  gap: 14px;
+}
+
+/* تصویرسازی‌ها: همیشه در نیمه چپ باکس */
+
+.nmf2-tarot-art,
+.nmf2-ai-art,
+.nmf2-mind-art,
+.nmf2-kitchen-art {
   position: absolute;
-  z-index: 3;
-  right: 18px;
-  bottom: 15px;
-  color: rgba(255,255,255,.35);
-  font-size: 19px;
-  transition: transform .4s ease, color .4s ease;
-}
-
-.nmf-world:hover .nmf-world-corner {
-  color: var(--nmf-gold);
-  transform: rotate(45deg) scale(1.2);
-}
-
-/* ---------- Tarot scene ---------- */
-
-.nmf-tarot-scene {
-  position: absolute;
+  z-index: 1;
   top: 50%;
-  right: -1%;
-  width: 51%;
-  height: 90%;
+  left: 0;
+  width: 41%;
+  height: 100%;
   transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.nmf2-tarot-art {
+  width: 43%;
+  height: 88%;
   perspective: 900px;
 }
 
-.nmf-tarot-halo {
+.nmf2-tarot-light {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 250px;
-  height: 250px;
+  width: 230px;
+  height: 230px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(205,167,196,.23), transparent 68%);
+  background: radial-gradient(circle,rgba(205,167,196,.24),transparent 68%);
   transform: translate(-50%,-50%);
-  animation: nmf-halo-breathe 6s ease-in-out infinite;
+  animation: nmf2-breathe 6s ease-in-out infinite;
 }
 
-.nmf-tarot-card {
+.nmf2-tarot-card {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 112px;
-  height: 184px;
-  padding: 7px;
+  width: 100px;
+  height: 166px;
+  padding: 6px;
   border: 1px solid rgba(230,205,170,.8);
   border-radius: 9px;
-  background: linear-gradient(145deg, #d7bd98, #9c7d79);
-  box-shadow:
-    0 18px 38px rgba(0,0,0,.38),
-    inset 0 1px 2px rgba(255,255,255,.8);
-  transform-style: preserve-3d;
+  background: linear-gradient(145deg,#e1cba9,#a98a88);
+  box-shadow: 0 18px 38px rgba(0,0,0,.38),inset 0 1px 2px rgba(255,255,255,.8);
   transition: transform .55s cubic-bezier(.2,.8,.2,1);
 }
 
-.nmf-card-frame {
-  display: flex;
+.nmf2-tarot-inner {
+  display: grid;
+  width: 100%;
   height: 100%;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 5px;
+  place-items: center;
   border: 1px solid rgba(70,47,63,.7);
   border-radius: 4px;
-  color: #4a3447;
-  background:
-    radial-gradient(circle at 50% 40%, rgba(255,255,255,.48), transparent 45%),
-    linear-gradient(145deg, #ead9bd, #c8a9a0);
+  background: radial-gradient(circle at 50% 40%,rgba(255,255,255,.48),transparent 45%),linear-gradient(145deg,#ead9bd,#c8a9a0);
 }
 
-.nmf-card-number {
-  font-family: Georgia, serif;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-.nmf-card-frame svg {
-  width: 72px;
-  height: 112px;
-  overflow: visible;
+.nmf2-tarot-inner svg {
+  width: 75%;
+  height: 82%;
   stroke: #76546b;
-  stroke-width: 1.2;
+  stroke-width: 1.25;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.nmf-card-caption {
-  font-family: Georgia, serif;
-  font-size: 8px;
-  letter-spacing: 1.3px;
-}
-
-.nmf-tarot-card--main {
+.nmf2-tarot-main {
   z-index: 3;
   transform: translate(-50%,-50%) rotateY(-7deg) rotateZ(-3deg);
-  animation: nmf-card-float 5.5s ease-in-out infinite;
+  animation: nmf2-card-float 5.5s ease-in-out infinite;
 }
 
-.nmf-tarot-card--left {
+.nmf2-tarot-left {
   z-index: 2;
-  transform: translate(-92%,-46%) rotateY(18deg) rotateZ(-17deg) scale(.91);
-  animation: nmf-card-left 7s ease-in-out infinite;
+  transform: translate(-88%,-46%) rotateY(18deg) rotateZ(-16deg) scale(.91);
+  animation: nmf2-card-left 7s ease-in-out infinite;
 }
 
-.nmf-tarot-card--right {
+.nmf2-tarot-right {
   z-index: 1;
-  transform: translate(-8%,-54%) rotateY(-18deg) rotateZ(16deg) scale(.91);
-  animation: nmf-card-right 7s ease-in-out infinite;
+  transform: translate(-12%,-54%) rotateY(-18deg) rotateZ(16deg) scale(.91);
+  animation: nmf2-card-right 7s ease-in-out infinite;
 }
 
-.nmf-world--tarot:hover .nmf-tarot-card--main {
-  transform: translate(-50%,-55%) rotateY(-10deg) rotateZ(0deg) scale(1.04);
+.nmf2-tarot:hover .nmf2-tarot-main {
+  transform: translate(-50%,-55%) rotateY(-10deg) scale(1.04);
 }
 
-.nmf-world--tarot:hover .nmf-tarot-card--left {
-  transform: translate(-112%,-47%) rotateY(18deg) rotateZ(-22deg) scale(.94);
+.nmf2-tarot:hover .nmf2-tarot-left {
+  transform: translate(-108%,-47%) rotateY(18deg) rotateZ(-22deg) scale(.94);
 }
 
-.nmf-world--tarot:hover .nmf-tarot-card--right {
-  transform: translate(12%,-53%) rotateY(-18deg) rotateZ(21deg) scale(.94);
+.nmf2-tarot:hover .nmf2-tarot-right {
+  transform: translate(8%,-53%) rotateY(-18deg) rotateZ(21deg) scale(.94);
 }
 
-.nmf-tarot-star {
+.nmf2-tarot-spark {
   position: absolute;
   z-index: 4;
-  color: #f0d9a8;
-  text-shadow: 0 0 16px rgba(240,217,168,.8);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f0d9a8;
+  box-shadow: 0 0 14px rgba(240,217,168,.85);
+  animation: nmf2-pulse 3.5s ease-in-out infinite;
 }
 
-.nmf-tarot-star-one {
-  top: 15%;
-  right: 15%;
-  font-size: 23px;
-  animation: nmf-star-pulse 3.5s ease-in-out infinite;
+.nmf2-spark-a { top: 18%; left: 15%; }
+.nmf2-spark-b { bottom: 17%; right: 10%; animation-delay: 1.4s; }
+
+/* هوش مصنوعی */
+
+.nmf2-ai-art {
+  width: 38%;
 }
 
-.nmf-tarot-star-two {
-  bottom: 17%;
-  left: 12%;
-  font-size: 18px;
-  animation: nmf-star-pulse 4.5s ease-in-out infinite reverse;
-}
-
-/* ---------- AI scene ---------- */
-
-.nmf-ai-scene {
-  position: absolute;
-  top: 50%;
-  right: -3%;
-  width: 48%;
-  height: 100%;
-  transform: translateY(-50%);
-}
-
-.nmf-ai-glow {
+.nmf2-ai-aura {
   position: absolute;
   top: 50%;
   left: 50%;
   width: 170px;
   height: 170px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(155,173,225,.34), transparent 68%);
+  background: radial-gradient(circle,rgba(155,173,225,.34),transparent 68%);
   transform: translate(-50%,-50%);
-  animation: nmf-halo-breathe 5s ease-in-out infinite;
+  animation: nmf2-breathe 5s ease-in-out infinite;
 }
 
-.nmf-ai-ring {
+.nmf2-ai-orbit {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -9465,80 +9385,56 @@ bottom: calc(16px + env(safe-area-inset-bottom, 0px));  z-index: 150;
   transform: translate(-50%,-50%);
 }
 
-.nmf-ai-ring-one {
-  width: 105px;
-  height: 105px;
-  animation: nmf-orbit-turn 18s linear infinite;
-}
+.nmf2-ai-orbit-a { width: 90px; height: 90px; animation: nmf2-rotate 20s linear infinite; }
+.nmf2-ai-orbit-b { width: 135px; height: 135px; border-style: dashed; animation: nmf2-rotate 28s linear infinite reverse; }
+.nmf2-ai-orbit-c { width: 175px; height: 175px; border-color: rgba(185,196,231,.17); }
 
-.nmf-ai-ring-two {
-  width: 145px;
-  height: 145px;
-  border-style: dashed;
-  animation: nmf-orbit-turn 25s linear infinite reverse;
-}
-
-.nmf-ai-ring-three {
-  width: 185px;
-  height: 185px;
-  border-color: rgba(185,196,231,.16);
-  animation: nmf-orbit-turn 35s linear infinite;
-}
-
-.nmf-ai-core {
+.nmf2-ai-core {
   position: absolute;
   top: 50%;
   left: 50%;
   display: grid;
-  width: 72px;
-  height: 72px;
+  width: 64px;
+  height: 64px;
   place-items: center;
-  border: 1px solid rgba(255,255,255,.65);
+  border: 1px solid rgba(255,255,255,.6);
   border-radius: 50%;
-  color: #f4e7f2;
-  background:
-    radial-gradient(circle at 30% 25%, #f8e6e5, #b9a6d8 38%, #626b9c 75%, #313653);
-  box-shadow:
-    inset 0 2px 8px rgba(255,255,255,.55),
-    0 0 30px rgba(168,173,224,.43),
-    0 12px 30px rgba(0,0,0,.28);
+  background: radial-gradient(circle at 30% 25%,#f8e6e5,#b9a6d8 38%,#626b9c 75%,#313653);
+  box-shadow: inset 0 2px 8px rgba(255,255,255,.55),0 0 32px rgba(168,173,224,.45);
   transform: translate(-50%,-50%);
-  animation: nmf-ai-core-pulse 4s ease-in-out infinite;
+  animation: nmf2-core-pulse 4s ease-in-out infinite;
 }
 
-.nmf-ai-core span {
-  font-size: 31px;
-  text-shadow: 0 0 15px rgba(255,255,255,.8);
+.nmf2-ai-core-inner {
+  width: 19px;
+  height: 19px;
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 6px 50% 6px 50%;
+  transform: rotate(45deg);
+  box-shadow: 0 0 15px rgba(255,255,255,.8);
 }
 
-.nmf-ai-node {
+.nmf2-ai-point {
   position: absolute;
   z-index: 2;
-  width: 7px;
-  height: 7px;
-  border: 1px solid rgba(255,255,255,.7);
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: #c8c8ee;
-  box-shadow: 0 0 13px rgba(180,190,255,.8);
+  background: #d7d8f6;
+  box-shadow: 0 0 12px rgba(180,190,255,.9);
 }
 
-.nmf-ai-node-one { top: 23%; left: 48%; }
-.nmf-ai-node-two { top: 49%; right: 8%; }
-.nmf-ai-node-three { bottom: 17%; left: 30%; }
-.nmf-ai-node-four { top: 30%; right: 20%; width: 4px; height: 4px; }
+.nmf2-point-a { top: 22%; left: 48%; }
+.nmf2-point-b { top: 48%; right: 4%; }
+.nmf2-point-c { bottom: 18%; left: 24%; }
 
-/* ---------- Psychology scene ---------- */
+/* روان‌شناسی */
 
-.nmf-mind-scene {
-  position: absolute;
-  top: 50%;
-  right: -1%;
-  width: 43%;
-  height: 100%;
-  transform: translateY(-50%);
+.nmf2-mind-art {
+  width: 39%;
 }
 
-.nmf-mind-backdrop {
+.nmf2-mind-halo {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -9546,115 +9442,209 @@ bottom: calc(16px + env(safe-area-inset-bottom, 0px));  z-index: 150;
   height: 155px;
   border: 1px solid rgba(244,199,181,.24);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(226,175,169,.22), transparent 70%);
+  background: radial-gradient(circle,rgba(226,175,169,.22),transparent 70%);
   transform: translate(-50%,-50%);
-  animation: nmf-halo-breathe 7s ease-in-out infinite;
+  animation: nmf2-breathe 7s ease-in-out infinite;
 }
 
-.nmf-mind-scene svg {
+.nmf2-mind-art svg {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(100%, 220px);
-  max-height: 180px;
-  overflow: visible;
-  color: #e8c0b5;
+  width: 190px;
+  max-width: 100%;
   transform: translate(-50%,-50%);
+  color: #e8c0b5;
   filter: drop-shadow(0 10px 20px rgba(0,0,0,.2));
   transition: transform .5s ease;
 }
 
-.nmf-world--mind:hover .nmf-mind-scene svg {
-  transform: translate(-50%,-53%) scale(1.06);
+.nmf2-mind:hover .nmf2-mind-art svg {
+  transform: translate(-50%,-53%) scale(1.05);
 }
 
-.nmf-mind-orbit {
-  position: absolute;
-  right: 0;
-  bottom: 16%;
-  color: rgba(255,226,216,.62);
-  font-size: 9px;
-  letter-spacing: 1px;
-}
-
-/* ---------- Kitchen scene ---------- */
-
-.nmf-kitchen-scene {
+.nmf2-mind-ring {
   position: absolute;
   top: 50%;
-  right: 0;
-  width: 42%;
-  height: 100%;
-  transform: translateY(-50%);
+  left: 50%;
+  width: 180px;
+  height: 180px;
+  border: 1px dashed rgba(244,199,181,.18);
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
 }
 
-.nmf-kitchen-sun {
+/* آشپزی */
+
+.nmf2-kitchen-art {
+  width: 40%;
+}
+
+.nmf2-kitchen-glow {
   position: absolute;
   top: 50%;
   left: 50%;
   width: 150px;
   height: 150px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(220,181,125,.25), transparent 70%);
+  background: radial-gradient(circle,rgba(220,181,125,.25),transparent 70%);
   transform: translate(-50%,-50%);
 }
 
-.nmf-kitchen-scene svg {
+.nmf2-kitchen-art svg {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(100%, 220px);
-  max-height: 170px;
-  overflow: visible;
-  color: #e4c69c;
+  width: 190px;
+  max-width: 100%;
   transform: translate(-50%,-45%);
+  color: #e4c69c;
   filter: drop-shadow(0 10px 18px rgba(0,0,0,.2));
   transition: transform .5s ease;
 }
 
-.nmf-world--kitchen:hover .nmf-kitchen-scene svg {
+.nmf2-kitchen:hover .nmf2-kitchen-art svg {
   transform: translate(-50%,-49%) scale(1.05);
 }
 
-.nmf-steam {
+.nmf2-steam {
   stroke: #f0d8b7;
   stroke-width: 2;
   stroke-linecap: round;
-  opacity: .75;
-  animation: nmf-steam-rise 3.4s ease-in-out infinite;
+  opacity: .7;
+  animation: nmf2-steam-rise 3.4s ease-in-out infinite;
 }
 
-.nmf-steam-two { animation-delay: .7s; }
-.nmf-steam-three { animation-delay: 1.4s; }
+.nmf2-steam-b { animation-delay: .7s; }
+.nmf2-steam-c { animation-delay: 1.4s; }
 
-.nmf-kitchen-herb {
-  position: absolute;
-  right: 13%;
-  bottom: 20%;
-  color: #a7b58b;
-  font-size: 20px;
-  animation: nmf-herb-turn 12s linear infinite;
+/* تلگرام */
+
+.nmf2-telegram {
+  display: grid;
+  grid-template-columns: .8fr 1.5fr;
+  align-items: center;
+  gap: 35px;
+  padding: 35px 0 42px;
+  border-top: 1px solid rgba(255,255,255,.12);
+  border-bottom: 1px solid rgba(255,255,255,.12);
 }
 
-/* ---------- Signoff ---------- */
+.nmf2-telegram-heading h3 {
+  margin: 7px 0 7px;
+  font-size: 23px;
+}
 
-.nmf-signoff {
+.nmf2-telegram-heading p {
+  margin: 0;
+  color: var(--nmf2-muted);
+  font-size: 11px;
+  line-height: 2;
+}
+
+.nmf2-telegram-cards {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+
+.nmf2-telegram-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px 14px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 16px;
+  color: #fff;
+  background: linear-gradient(135deg,rgba(255,255,255,.085),rgba(255,255,255,.025));
+  text-decoration: none;
+  transition: transform .3s ease,border-color .3s ease,background .3s ease;
+}
+
+.nmf2-telegram-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(111,174,218,.55);
+  background: linear-gradient(135deg,rgba(62,151,207,.17),rgba(255,255,255,.04));
+}
+
+.nmf2-telegram-icon {
+  display: grid;
+  flex: 0 0 43px;
+  width: 43px;
+  height: 43px;
+  place-items: center;
+  border: 1px solid rgba(125,190,230,.35);
+  border-radius: 13px;
+  color: #8bc9ed;
+  background: rgba(52,142,194,.14);
+}
+
+.nmf2-telegram-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.nmf2-telegram-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nmf2-telegram-copy strong {
+  color: #f8f0f3;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.nmf2-telegram-copy small {
+  color: #b7aabd;
+  font-size: 9px;
+  line-height: 1.8;
+}
+
+.nmf2-telegram-arrow {
+  display: grid;
+  flex: 0 0 27px;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border-radius: 50%;
+  color: #b9d8eb;
+  background: rgba(255,255,255,.07);
+  transition: transform .3s ease;
+}
+
+.nmf2-telegram-arrow svg {
+  width: 14px;
+  height: 14px;
+  transform: rotate(180deg);
+}
+
+.nmf2-telegram-card:hover .nmf2-telegram-arrow {
+  transform: translateX(-3px);
+}
+
+/* امضای برند */
+
+.nmf2-signoff {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 30px;
-  padding: 35px 0 27px;
-  border-top: 1px solid var(--nmf-line);
+  gap: 25px;
+  padding: 32px 0 25px;
 }
 
-.nmf-signoff-brand {
+.nmf2-brand-area {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 11px;
+  gap: 10px;
 }
 
-.nmf-brand {
+.nmf2-brand {
   display: grid;
   grid-template-columns: 25px auto;
   grid-template-rows: auto auto;
@@ -9665,7 +9655,7 @@ bottom: calc(16px + env(safe-area-inset-bottom, 0px));  z-index: 150;
   text-decoration: none;
 }
 
-.nmf-brand-symbol {
+.nmf2-brand > svg {
   grid-column: 1;
   grid-row: 1;
   width: 24px;
@@ -9674,377 +9664,306 @@ bottom: calc(16px + env(safe-area-inset-bottom, 0px));  z-index: 150;
   filter: drop-shadow(0 0 8px rgba(227,189,131,.3));
 }
 
-.nmf-brand-name {
+.nmf2-brand-name {
   grid-column: 2;
   grid-row: 1;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Georgia,"Times New Roman",serif;
   font-size: 22px;
   font-weight: 700;
   letter-spacing: -.5px;
   line-height: 1.1;
 }
 
-.nmf-brand-caption {
+.nmf2-brand-caption {
   grid-column: 2;
   grid-row: 2;
   margin-top: 4px;
   color: rgba(255,255,255,.5);
-  font-family: Arial, sans-serif;
+  font-family: Arial,sans-serif;
   font-size: 7px;
   letter-spacing: 2.2px;
 }
 
-.nmf-signoff-brand > p {
+.nmf2-brand-area > p {
   margin: 0;
-  color: var(--nmf-soft);
-  font-size: 11px;
-  line-height: 1.9;
+  color: #a99aab;
+  font-size: 10px;
 }
 
-.nmf-nav {
+.nmf2-nav {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
   gap: 22px;
 }
 
-.nmf-nav a,
-.nmf-bottom-top {
-  color: var(--nmf-muted);
+.nmf2-nav a,
+.nmf2-bottom a {
+  color: #c5b7c5;
   font-size: 11px;
   text-decoration: none;
   transition: color .25s ease;
 }
 
-.nmf-nav a:hover,
-.nmf-bottom-top:hover {
-  color: var(--nmf-gold);
+.nmf2-nav a:hover,
+.nmf2-bottom a:hover {
+  color: var(--nmf2-gold);
 }
 
-.nmf-bottom {
+.nmf2-bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 15px;
-  padding-top: 17px;
+  padding-top: 16px;
   border-top: 1px solid rgba(255,255,255,.09);
   color: rgba(255,255,255,.42);
   font-size: 10px;
 }
 
-.nmf-bottom-note i {
-  color: #d997ae;
-  font-style: normal;
-}
+/* انیمیشن‌ها */
 
-.nmf-bottom-top {
-  white-space: nowrap;
-}
-
-/* ---------- Animations ---------- */
-
-@keyframes nmf-orbit-turn {
+@keyframes nmf2-rotate {
   to { transform: translate(-50%,-50%) rotate(360deg); }
 }
 
-@keyframes nmf-star-pulse {
-  0%, 100% { opacity: .55; transform: scale(.88); }
-  50% { opacity: 1; transform: scale(1.12); }
+@keyframes nmf2-pulse {
+  0%,100% { opacity: .45; transform: scale(.85); }
+  50% { opacity: 1; transform: scale(1.15); }
 }
 
-@keyframes nmf-halo-breathe {
-  0%, 100% { opacity: .55; transform: translate(-50%,-50%) scale(.92); }
-  50% { opacity: 1; transform: translate(-50%,-50%) scale(1.08); }
+@keyframes nmf2-breathe {
+  0%,100% { opacity: .55; }
+  50% { opacity: 1; }
 }
 
-@keyframes nmf-card-float {
-  0%, 100% { margin-top: 0; }
-  50% { margin-top: -9px; }
+@keyframes nmf2-card-float {
+  0%,100% { margin-top: 0; }
+  50% { margin-top: -8px; }
 }
 
-@keyframes nmf-card-left {
-  0%, 100% { margin-top: 0; }
-  50% { margin-top: 7px; }
+@keyframes nmf2-card-left {
+  0%,100% { margin-top: 0; }
+  50% { margin-top: 6px; }
 }
 
-@keyframes nmf-card-right {
-  0%, 100% { margin-top: 0; }
-  50% { margin-top: -6px; }
+@keyframes nmf2-card-right {
+  0%,100% { margin-top: 0; }
+  50% { margin-top: -5px; }
 }
 
-@keyframes nmf-ai-core-pulse {
-  0%, 100% {
-    box-shadow: inset 0 2px 8px rgba(255,255,255,.55), 0 0 24px rgba(168,173,224,.3), 0 12px 30px rgba(0,0,0,.28);
-  }
-  50% {
-    box-shadow: inset 0 2px 10px rgba(255,255,255,.7), 0 0 42px rgba(168,173,224,.58), 0 12px 30px rgba(0,0,0,.28);
-  }
+@keyframes nmf2-core-pulse {
+  0%,100% { box-shadow: inset 0 2px 8px rgba(255,255,255,.55),0 0 24px rgba(168,173,224,.3); }
+  50% { box-shadow: inset 0 2px 10px rgba(255,255,255,.7),0 0 42px rgba(168,173,224,.58); }
 }
 
-@keyframes nmf-steam-rise {
-  0%, 100% { opacity: .25; transform: translateY(5px); }
+@keyframes nmf2-steam-rise {
+  0%,100% { opacity: .25; transform: translateY(5px); }
   50% { opacity: .9; transform: translateY(-7px); }
 }
 
-@keyframes nmf-herb-turn {
-  to { transform: rotate(360deg); }
-}
-
-/* ---------- Responsive ---------- */
+/* تبلت */
 
 @media (max-width: 900px) {
-  .site-footer.nmf-footer {
+  .site-footer.nmf-v2 {
     padding-right: 5%;
     padding-left: 5%;
   }
 
-  .nmf-intro {
-    min-height: 270px;
+  .nmf2-opening-art {
+    left: 0;
+    opacity: .45;
   }
 
-  .nmf-intro-orbit {
-    right: 28%;
-    opacity: .28;
-  }
-
-  .nmf-grid {
+  .nmf2-grid {
     grid-template-rows: 235px 235px;
     gap: 12px;
   }
 
-  .nmf-world-content {
-    width: 65%;
-    padding: 23px 20px;
+  .nmf2-card-copy {
+    width: 64%;
+    padding: 20px;
   }
 
-  .nmf-world--tarot .nmf-world-content {
-    width: 62%;
+  .nmf2-card h4 {
+    font-size: 17px;
   }
 
-  .nmf-world h4 {
-    font-size: 18px;
+  .nmf2-card p {
+    font-size: 10px;
   }
 
-  .nmf-world p {
-    font-size: 10.5px;
+  .nmf2-tarot-art {
+    width: 40%;
   }
 
-  .nmf-tarot-scene {
-    right: -8%;
-    width: 52%;
+  .nmf2-tarot-card {
+    width: 88px;
+    height: 150px;
   }
 
-  .nmf-tarot-card {
-    width: 94px;
-    height: 158px;
-  }
-
-  .nmf-card-frame svg {
-    width: 62px;
-    height: 94px;
-  }
-
-  .nmf-ai-scene {
-    right: -10%;
-    width: 45%;
-  }
-
-  .nmf-mind-scene,
-  .nmf-kitchen-scene {
-    right: -7%;
-    width: 42%;
-  }
-
-  .nmf-nav {
-    gap: 15px;
+  .nmf2-telegram {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
 }
 
+/* موبایل */
+
 @media (max-width: 600px) {
-  .site-footer.nmf-footer {
+  .site-footer.nmf-v2 {
     padding: 0 5% 150px;
   }
 
-  .nmf-intro {
-    display: block;
+  .nmf2-opening {
     min-height: auto;
-    padding: 65px 0 35px;
+    padding: 55px 0 38px;
   }
 
-  .nmf-intro h2 {
-    margin-top: 15px;
-    font-size: clamp(27px, 8vw, 35px);
+  .nmf2-opening-copy {
+    max-width: 100%;
+  }
+
+  .nmf2-opening h2 {
+    font-size: clamp(27px,8vw,35px);
     line-height: 1.75;
-    letter-spacing: -.7px;
   }
 
-  .nmf-intro-copy > p {
-    font-size: 12px;
-    line-height: 2.2;
+  .nmf2-opening-copy > p {
+    font-size: 11px;
   }
 
-  .nmf-back-top {
-    margin-top: 22px;
+  .nmf2-opening-art {
+    left: -100px;
+    opacity: .19;
   }
 
-  .nmf-intro-orbit {
-    top: 0;
-    right: auto;
-    left: -105px;
-    width: 210px;
-    height: 210px;
-    opacity: .2;
-  }
-
-  .nmf-orbit-one { width: 145px; height: 145px; }
-  .nmf-orbit-two { width: 195px; height: 195px; }
-
-  .nmf-worlds {
-    padding: 39px 0 42px;
-  }
-
-  .nmf-section-heading {
+  .nmf2-heading {
     align-items: flex-start;
     flex-direction: column;
-    gap: 7px;
-    margin-bottom: 18px;
+    gap: 8px;
   }
 
-  .nmf-section-heading h3 {
-    font-size: 25px;
-  }
-
-  .nmf-section-note {
+  .nmf2-heading > p {
     font-size: 10px;
   }
 
-  .nmf-grid {
+  .nmf2-worlds {
+    padding: 38px 0;
+  }
+
+  .nmf2-grid {
     grid-template-columns: 1fr;
-    grid-template-rows: 320px 235px 235px 235px;
+    grid-template-rows: 300px 225px 225px 225px;
     gap: 12px;
   }
 
-  .nmf-world--tarot,
-  .nmf-world--ai,
-  .nmf-world--mind,
-  .nmf-world--kitchen {
+  .nmf2-tarot,
+  .nmf2-ai,
+  .nmf2-mind,
+  .nmf2-kitchen {
     grid-column: auto;
     grid-row: auto;
-    border-radius: 21px;
+    border-radius: 20px;
   }
 
-  .nmf-world--tarot .nmf-world-content {
-    width: 60%;
-    padding: 25px 20px;
-  }
-
-  .nmf-world-content {
+  .nmf2-card-copy {
     width: 62%;
-    padding: 21px 19px;
+    padding: 19px 16px;
   }
 
-  .nmf-world-number {
-    margin-bottom: 12px;
-    font-size: 8px;
+  .nmf2-card h4 {
+    font-size: 16px;
+    line-height: 1.75;
   }
 
-  .nmf-world h4 {
-    font-size: 17px;
-    line-height: 1.65;
+  .nmf2-card p {
+    font-size: 9.5px;
+    line-height: 2;
   }
 
-  .nmf-world p {
-    font-size: 10px;
-    line-height: 1.95;
-  }
-
-  .nmf-world-link {
+  .nmf2-card-link {
     margin-top: 13px;
     font-size: 10px;
   }
 
-  .nmf-tarot-scene {
-    right: -5%;
-    width: 53%;
-    height: 100%;
+  .nmf2-tarot-art {
+    left: -2%;
+    width: 43%;
+    height: 90%;
   }
 
-  .nmf-tarot-card {
-    width: 83px;
-    height: 142px;
+  .nmf2-tarot-card {
+    width: 78px;
+    height: 135px;
     padding: 5px;
   }
 
-  .nmf-card-frame {
-    padding: 6px 3px;
+  .nmf2-ai-art,
+  .nmf2-mind-art,
+  .nmf2-kitchen-art {
+    left: -3%;
+    width: 40%;
   }
 
-  .nmf-card-frame svg {
-    width: 55px;
-    height: 86px;
+  .nmf2-ai-orbit-a { width: 75px; height: 75px; }
+  .nmf2-ai-orbit-b { width: 110px; height: 110px; }
+  .nmf2-ai-orbit-c { width: 140px; height: 140px; }
+
+  .nmf2-ai-core {
+    width: 53px;
+    height: 53px;
   }
 
-  .nmf-card-number { font-size: 8px; }
-  .nmf-card-caption { font-size: 6px; }
-
-  .nmf-tarot-halo {
-    width: 180px;
-    height: 180px;
+  .nmf2-mind-art svg,
+  .nmf2-kitchen-art svg {
+    width: 155px;
   }
 
-  .nmf-ai-scene {
-    right: -8%;
-    width: 43%;
+  .nmf2-mind-halo,
+  .nmf2-kitchen-glow {
+    width: 115px;
+    height: 115px;
   }
 
-  .nmf-ai-ring-one { width: 78px; height: 78px; }
-  .nmf-ai-ring-two { width: 112px; height: 112px; }
-  .nmf-ai-ring-three { width: 145px; height: 145px; }
-
-  .nmf-ai-core {
-    width: 58px;
-    height: 58px;
+  .nmf2-mind-ring {
+    width: 145px;
+    height: 145px;
   }
 
-  .nmf-ai-core span { font-size: 25px; }
-
-  .nmf-mind-scene,
-  .nmf-kitchen-scene {
-    right: -4%;
-    width: 43%;
+  .nmf2-telegram {
+    padding: 30px 0;
   }
 
-  .nmf-mind-scene svg {
-    width: 175px;
+  .nmf2-telegram-heading h3 {
+    font-size: 21px;
   }
 
-  .nmf-mind-backdrop,
-  .nmf-kitchen-sun {
-    width: 120px;
-    height: 120px;
+  .nmf2-telegram-cards {
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 
-  .nmf-kitchen-scene svg {
-    width: 175px;
+  .nmf2-telegram-card {
+    padding: 13px;
   }
 
-  .nmf-signoff {
+  .nmf2-signoff {
     align-items: flex-start;
     flex-direction: column;
-    gap: 25px;
-    padding: 28px 0 22px;
+    gap: 23px;
+    padding: 27px 0 22px;
   }
 
-  .nmf-nav {
+  .nmf2-nav {
     justify-content: flex-start;
-    gap: 13px 20px;
+    gap: 14px 19px;
   }
 
-  .nmf-nav a {
+  .nmf2-nav a {
     font-size: 10px;
   }
 
-  .nmf-bottom {
+  .nmf2-bottom {
     align-items: flex-start;
     flex-direction: column;
     gap: 10px;
@@ -10052,44 +9971,37 @@ bottom: calc(16px + env(safe-area-inset-bottom, 0px));  z-index: 150;
   }
 }
 
+/* گوشی‌های کوچک */
+
 @media (max-width: 370px) {
-  .nmf-world--tarot .nmf-world-content,
-  .nmf-world-content {
+  .nmf2-card-copy {
     width: 65%;
+    padding-right: 13px;
+    padding-left: 10px;
   }
 
-  .nmf-tarot-scene {
-    right: -12%;
-    width: 55%;
+  .nmf2-card h4 {
+    font-size: 14px;
   }
 
-  .nmf-tarot-card {
-    width: 73px;
-    height: 128px;
-  }
-
-  .nmf-card-frame svg {
-    width: 48px;
-    height: 76px;
-  }
-
-  .nmf-world h4 {
-    font-size: 15px;
-  }
-
-  .nmf-world p {
+  .nmf2-card p {
     font-size: 9px;
+  }
+
+  .nmf2-tarot-card {
+    width: 68px;
+    height: 120px;
   }
 }
 
-/* احترام به تنظیم کاهش حرکت در دستگاه کاربر */
+/* کاهش حرکت برای دسترسی‌پذیری */
+
 @media (prefers-reduced-motion: reduce) {
-  .nmf-footer *,
-  .nmf-footer *::before,
-  .nmf-footer *::after {
+  .nmf-v2 *,
+  .nmf-v2 *::before,
+  .nmf-v2 *::after {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
     transition-duration: .01ms !important;
   }
 }
