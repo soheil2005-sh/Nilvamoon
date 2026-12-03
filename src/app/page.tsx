@@ -54,6 +54,7 @@ const jsonLd = {
       name: SITE_NAME,
       alternateName: SITE_NAME_EN,
       url: SITE_URL,
+      sameAs: ["https://t.me/Nilvamoon"],
     },
   ],
 };
