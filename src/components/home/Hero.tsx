@@ -365,48 +365,48 @@ export default function Hero() {
       <div className="hero-v3__ambient hero-v3__ambient--two" />
 
       <div className="hero-v3__layout">
+  
         {/* TEXT CONTENT */}
 
         <div className="hero-v3__copy">
           <div className="hero-v3__eyebrow">
             <span aria-hidden="true">✦</span>
-            <span>
-              تعبیر خواب، فال حافظ و تاروت، روان‌شناسی و خودشناسی
-            </span>
+            <span>تجربه های تازه، آرامش و کشف معنا</span>
             <span aria-hidden="true">✦</span>
           </div>
 
-          <h1>
-            دنیایی برای
-            <span> کشف رازها،</span>
-            <br />
-            شناخت خود و تجربه‌های تازه
-          </h1>
+         <h1>
+  تعبیر خواب با هوش مصنوعی
+  <br />
+  <span>و فال حافظ آنلاین</span>
+</h1>
 
-          <p className="hero-v3__welcome">به جهان نیلوا‌مون خوش اومدی.</p>
+          <p className="hero-v3__welcome">
+            به نیلوا‌مون خوش اومدی!
+          </p>
 
           <p className="hero-v3__description">
-            از تعبیر خواب با هوش مصنوعی و فال حافظ و تاروت
-            تا شناخت نمادها، روان‌شناسی، خودشناسی و مطالب
-            خواندنی؛ اینجا می‌تونی با دنیایی متنوع از
-            تجربه‌ها و دانستنی‌ها همراه بشی.
+اینجا میتونی خواب‌ هات رو با کمک هوش مصنوعی تعبیر کنی، با نیت دلخواهت فال حافظ بگیری و معنی و تفسیر غزل‌ ها رو بخونی. می‌تونی فال تاروت و پاسور، فال قهوه و چای، استخاره قرآنی و دیگر تجربه های نمادین رو هم تجربه کنی.
+
+نیلوا‌مون فقط به فال محدود نمیشه؛ اینجا می‌تونی مطالب روان‌شناسی و خودشناسی بخونی، در آزمون‌ ها و تست های روانشناسی مختلف شرکت کنی، با نماد و نشانه ها آشنا بشی و چیزهای تازه‌ای در دنیای آشپزی یاد بگیری.
           </p>
 
           <div className="hero-v3__actions">
             <a href="#experiences" className="hero-button">
-              ورود به دنیای نیلوا‌مون
+              شروع تجربه
               <span aria-hidden="true">←</span>
             </a>
           </div>
 
           <div className="hero-v3__trust">
-            <span>تعبیر خواب هوشمند</span>
+            <span>تعبیر خواب با هوش مصنوعی</span>
             <i />
             <span>فال و نمادشناسی</span>
             <i />
-            <span>دانش و خودشناسی</span>
+            <span>روان‌شناسی و خودشناسی</span>
           </div>
         </div>
+
 
         {/* LUNAR UNIVERSE */}
 
