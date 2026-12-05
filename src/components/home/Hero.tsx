@@ -1,12 +1,22 @@
-type FeatureKind = "dream" | "hafez" | "tarot" | "ai" | "coffee" | "symbols";
+type FeatureKind =
+  | "dream"
+  | "hafez"
+  | "tarot"
+  | "ai"
+  | "coffee"
+  | "symbols"
+  | "psychology"
+  | "cooking";
 
-const FEATURES: { kind: FeatureKind; title: string; subtitle: string }[] = [
-  { kind: "dream", title: "تعبیر خواب", subtitle: "کشف معنای رویاها" },
-  { kind: "hafez", title: "فال حافظ", subtitle: "شعر و تفأل" },
-  { kind: "tarot", title: "فال تاروت", subtitle: "پیام کارت‌ها" },
-  { kind: "ai", title: "Nilva AI", subtitle: "همراه هوشمند تو" },
-  { kind: "coffee", title: "فال قهوه", subtitle: "راز نقش‌های فنجان" },
-  { kind: "symbols", title: "دانشنامه نمادها", subtitle: "دنیای نشانه‌ها" },
+const FEATURES: { kind: FeatureKind; title: string; subtitle: string; href: string }[] = [
+  { kind: "dream", title: "تعبیر خواب", subtitle: "کشف معنای رویاها", href: "#dream" },
+  { kind: "hafez", title: "فال حافظ", subtitle: "شعر و تفسیر", href: "#hafez" },
+  { kind: "tarot", title: "فال تاروت", subtitle: "پیام کارت‌ها", href: "#tarot" },
+  { kind: "ai", title: " نیلوا‌مون", subtitle: "هوش مصنوعی هوشمند تو", href: "#nilva-ai" },
+  { kind: "coffee", title: "فال قهوه", subtitle: "راز نقش‌های فنجان", href: "#coffee" },
+  { kind: "symbols", title: "نمادها", subtitle: "دنیای نشانه‌ها", href: "#symbols-atlas" },
+  { kind: "psychology", title: "روانشناسی", subtitle: "سفری به دنیای درون", href: "#psychology" },
+  { kind: "cooking", title: "آشپزی ", subtitle: "طعم‌های کوچک خانه", href: "#cooking" },
 ];
 
 /* ستاره‌های آسمان: x و y بر حسب درصد، اندازه، تأخیر و مدت چشمک */
@@ -349,6 +359,53 @@ function SymbolsArt() {
   );
 }
 
+function PsychologyArt() {
+  return (
+    <svg viewBox="0 0 120 64" aria-hidden="true" focusable="false">
+      <g className="a-spin">
+        <circle cx="60" cy="27" r="23" strokeDasharray="2 5" />
+        <circle className="art-solid" cx="83" cy="27" r="2.2" />
+      </g>
+      <circle className="art-fill" cx="60" cy="26" r="12.5" />
+      <path
+        className="art-fill"
+        d="M44 62c0-9.4 7.2-17 16-17s16 7.6 16 17z"
+      />
+      <path
+        className="art-solid a-heart-beat"
+        d="M60 30.4c-2.4-1.8-4-3.3-4-5a2.4 2.4 0 0 1 4-1.6 2.4 2.4 0 0 1 4 1.6c0 1.7-1.6 3.2-4 5z"
+      />
+      <path
+        className="art-solid a-twinkle"
+        d="M20 16l1.3 3.2 3.2 1.3-3.2 1.3L20 25l-1.3-3.2-3.2-1.3 3.2-1.3z"
+      />
+      <path
+        className="art-solid a-twinkle a-twinkle--2"
+        d="M100 42l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z"
+      />
+    </svg>
+  );
+}
+
+function CookingArt() {
+  return (
+    <svg viewBox="0 0 120 64" aria-hidden="true" focusable="false">
+      <path className="a-steam" d="M50 22c-3.4-3.4 3.4-6 0-10" />
+      <path className="a-steam a-steam--2" d="M60 20c-3.4-3.4 3.4-6 0-10" />
+      <path className="a-steam a-steam--3" d="M70 22c-3.4-3.4 3.4-6 0-10" />
+      <path className="art-fill" d="M36 32h48v9a22 22 0 0 1-22 20 22 22 0 0 1-22-20z" />
+      <path d="M32 32h56" />
+      <path d="M36 35h-5m53 0h5" />
+      <path d="M48 39q5 3.4 10 0t10 0 8 0" opacity=".6" />
+      <ellipse cx="60" cy="61" rx="25" ry="3.2" />
+      <path
+        className="art-solid a-twinkle"
+        d="M98 12l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z"
+      />
+    </svg>
+  );
+}
+
 const ART = {
   dream: DreamArt,
   hafez: HafezArt,
@@ -356,6 +413,8 @@ const ART = {
   ai: AiArt,
   coffee: CoffeeArt,
   symbols: SymbolsArt,
+  psychology: PsychologyArt,
+  cooking: CookingArt,
 };
 
 export default function Hero() {
@@ -477,15 +536,19 @@ export default function Hero() {
                       className={`lunar-item lunar-item--${index + 1}`}
                     >
                       <div className="lunar-pos">
-                        <div className={`lunar-card lunar-card--${feature.kind}`}>
-                          <div className="lunar-card-art" aria-hidden="true">
+                        <a
+                          href={feature.href}
+                          className={`lunar-card lunar-card--${feature.kind}`}
+                          aria-label={`${feature.title} — ${feature.subtitle}`}
+                        >
+                          <span className="lunar-card-art" aria-hidden="true">
                             <Art />
-                          </div>
-                          <div className="lunar-card-text">
+                          </span>
+                          <span className="lunar-card-text">
                             <strong>{feature.title}</strong>
                             <small>{feature.subtitle}</small>
-                          </div>
-                        </div>
+                          </span>
+                        </a>
                       </div>
                     </div>
                   );

@@ -557,15 +557,28 @@ export default function Experiences() {
 
             <ul className="exp-dream-points">
               <li>تعبیر خواب با هوش مصنوعی به فارسی</li>
-              <li>تعبیر خواب توسط معبران معروف، همچون امام صادق(ع) و حضرت یوسف(ع)</li>
+              <li>تعبیر خواب توسط معبران معروف، همچون حضرت یوسف  (ع)</li>
               <li>توجه به احساسات و فضای رؤیا با نگاه روان‌شناسی نوین</li>
               <li>تفسیر خواب‌های تکراری</li>
             </ul>
 
             <a className="exp-cta" href={BOT_URL} target="_blank" rel="noopener noreferrer">
               شروع تعبیر خواب
-              <span aria-hidden="true">←</span>
-            </a>
+<svg
+  viewBox="0 0 24 24"
+  width="17"
+  height="17"
+  fill="none"
+  aria-hidden="true"
+>
+  <path
+    d="M19 12H5M11 18L5 12L11 6"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  />
+</svg>            </a>
           </div>
 
           <div className="exp-dream-visual" style={BOX_DREAM}>
@@ -640,8 +653,21 @@ export default function Experiences() {
 
                     <a className="exp-cta" href={item.href} target="_blank" rel="noopener noreferrer">
                       {item.cta}
-                      <span aria-hidden="true">←</span>
-                    </a>
+<svg
+  viewBox="0 0 24 24"
+  width="17"
+  height="17"
+  fill="none"
+  aria-hidden="true"
+>
+  <path
+    d="M19 12H5M11 18L5 12L11 6"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  />
+</svg>                    </a>
                   </div>
                 </article>
               );
@@ -692,8 +718,21 @@ export default function Experiences() {
                     <p className="exp-desc">{item.description}</p>
                     <a className="exp-cta" href={item.href} target="_blank" rel="noopener noreferrer">
                       {`ورود به ${item.title}`}
-                      <span aria-hidden="true">←</span>
-                    </a>
+<svg
+  viewBox="0 0 24 24"
+  width="17"
+  height="17"
+  fill="none"
+  aria-hidden="true"
+>
+  <path
+    d="M19 12H5M11 18L5 12L11 6"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  />
+</svg>                    </a>
                   </div>
                 </article>
               );

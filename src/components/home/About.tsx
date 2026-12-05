@@ -8,46 +8,48 @@ export default function About() {
     >
       <div className="nm-about-shell">
 
-        {/* Brand story */}
+        {/* معرفی نیلوا‌مون */}
         <div className="nm-about-copy" data-reveal>
           <div className="nm-about-eyebrow">
             <span className="nm-about-eyebrow-line" />
             <span>درباره نیلوا‌مون</span>
-            <span className="nm-about-eyebrow-index">01 / هویت برند</span>
+            <span className="nm-about-eyebrow-index">
+              از فال و پیشگویی تا سبک زندگی
+            </span>
           </div>
 
           <h2 id="nm-about-title">
-            روایت‌ها را بخوان؛
-            <span>معنا را خودت پیدا کن.</span>
+            نیلوا‌مون؛
+            <span>از فال و نماد تا شناخت خود و زندگی</span>
           </h2>
 
           <div className="nm-about-prose">
             <p>
-              نیلوا‌مون فضایی برای همراه شدن با شعر، نمادها و پرسش‌هایی است
-              که گاهی در ذهنمان می‌مانند. اینجا می‌توانی به دنیای غزل‌های
-              حافظ سر بزنی، با کارت‌های تاروت و نقش‌های فال قهوه آشنا شوی
-              یا خوابی را که دیده‌ای از زاویه‌ای تازه بررسی کنی.
+              نیلوا‌مون دنیایی چندبُعدی برای کنجکاوی، کشف و تجربه‌های
+              تازه است؛ جایی که میتونی سراغ فال حافظ با معنی و تفسیر،
+              فال قهوه و تاروت بری و با دنیای نمادها و نشانه‌ها بیشتر
+              آشنا بشی.
             </p>
 
             <p>
-              از فال حافظ با معنی و تفسیر گرفته تا تعبیر خواب با هوش
-              مصنوعی و آشنایی با نمادهای گوناگون، هر تجربه در نیلوا‌مون
-              فرصتی است برای کنجکاوی، خواندن و پیدا کردن برداشتی تازه.
-              در کنار این تجربه‌ها، مجله نیلوا‌مون نیز به موضوعاتی
-              مانند روان‌شناسی، خودشناسی و سبک زندگی می‌پردازد.
+              اینجا فقط به فال و نشانه‌ها محدود نمیشیم. میتونی
+              خواب‌ هات رو با کمک هوش مصنوعی تعبیر و بررسی کنی، درباره
+              روانشناسی و خودشناسی بخونی، در کتابخانه نیلوا‌مون
+              چیزهای تازه کشف کنی یا حتی برای آشپزی و زندگی روزمره
+              ایده بگیری.
             </p>
 
-            <p className="nm-about-note">
-              ما باور داریم معنا همیشه یک پاسخ از پیش آماده نیست.
-              فال‌ها و نمادها را می‌توان بهانه‌ای برای تأمل و نگاه
-              دوباره دانست؛ نه پیش‌بینی قطعی آینده و نه جایگزینی
-              برای تصمیم‌گیری آگاهانه.
+            <p>
+              هدف ما ساختن فضایی متنوع هستش که هر بار با توجه به حال‌و‌هوا
+              و کنجکاوی‌ات، چیزی تازه برای خوندن، یاد گرفتن و تجربه
+              کردن توش پیدا کنی؛ از یک غزل حافظ و یک نماد قدیمی
+              گرفته تا یک مطلب کاربردی یا دستور غذایی تازه.
             </p>
           </div>
 
           <div className="nm-about-actions">
             <a href="#experiences" className="nm-about-primary">
-              <span>کشف تجربه‌های نیلوا‌مون</span>
+              <span>گشت‌وگذار در دنیای نیلوا‌مون</span>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path
                   d="M19 12H5M11 18L5 12L11 6"
@@ -60,63 +62,141 @@ export default function About() {
             </a>
 
             <a href="#journal" className="nm-about-secondary">
-              آشنایی با مجله
-            </a>
+              <span>مطالعه مطالب مجله</span>
+<svg
+  viewBox="0 0 24 24"
+  width="18"
+  height="18"
+  fill="none"
+  aria-hidden="true"
+>
+  <path
+    d="M7 17L17 7M8 7H17V16"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  />
+</svg>            </a>
           </div>
         </div>
 
-        {/* Brand principles */}
+        {/* مسیرهای دنیای نیلوا‌مون */}
         <aside
           className="nm-about-index"
-          aria-label="بخش‌های اصلی نیلوا‌مون"
+          aria-label="بخش‌های مختلف نیلوا‌مون"
           data-reveal
           data-reveal-delay="150"
         >
           <div className="nm-about-index-head">
-            <span>جهان نیلوا‌مون</span>
-            <span>01 — 03</span>
+            <span>در نیلوا‌مون چه پیدا می‌کنی؟</span>
+            <span>01 — 04</span>
           </div>
 
           <div className="nm-about-index-list">
 
-            <a href="#hafez" className="nm-about-index-item">
-              <span className="nm-about-number">01</span>
+            <a href="#experiences" className="nm-about-index-item">
+              <span className="nm-about-number">۰۱</span>
               <span className="nm-about-item-copy">
-                <strong>شعر و روایت</strong>
+                <strong>فال و تجربه‌های نمادین</strong>
                 <span>
-                  از غزل‌های حافظ تا خواندن فال و معنی شعر
+                  فال حافظ، تاروت، قهوه و تجربه‌های متنوع
                 </span>
               </span>
-              <span className="nm-about-arrow" aria-hidden="true">↗</span>
-            </a>
-
-            <a href="#tarot" className="nm-about-index-item">
-              <span className="nm-about-number">02</span>
-              <span className="nm-about-item-copy">
-                <strong>نماد و نشانه</strong>
-                <span>
-                  تاروت، فال قهوه و دنیای نشانه‌های نمادین
-                </span>
-              </span>
-              <span className="nm-about-arrow" aria-hidden="true">↗</span>
-            </a>
+<svg
+  viewBox="0 0 24 24"
+  width="18"
+  height="18"
+  fill="none"
+  aria-hidden="true"
+>
+  <path
+    d="M7 17L17 7M8 7H17V16"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  />
+</svg>            </a>
 
             <a href="#dream" className="nm-about-index-item">
-              <span className="nm-about-number">03</span>
+              <span className="nm-about-number">۰۲</span>
               <span className="nm-about-item-copy">
-                <strong>خواب و شناخت</strong>
+                <strong>تعبیر خواب با هوش مصنوعی</strong>
                 <span>
-                  تعبیر خواب با هوش مصنوعی و نگاهی تازه به نمادها
+                  بررسی خواب‌ها و آشنایی با نمادهای آن‌ها
                 </span>
               </span>
-              <span className="nm-about-arrow" aria-hidden="true">↗</span>
+<svg
+  viewBox="0 0 24 24"
+  width="18"
+  height="18"
+  fill="none"
+  aria-hidden="true"
+>
+  <path
+    d="M7 17L17 7M8 7H17V16"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  />
+</svg>            </a>
+
+            <a href="#symbols-atlas" className="nm-about-index-item">
+              <span className="nm-about-number">۰۳</span>
+              <span className="nm-about-item-copy">
+                <strong>اطلس نمادها و نشانه‌ها</strong>
+                <span>
+                  شناخت ریشه‌ها و معنی نمادهای گوناگون
+                </span>
+              </span>
+<svg
+  viewBox="0 0 24 24"
+  width="18"
+  height="18"
+  fill="none"
+  aria-hidden="true"
+>
+  <path
+    d="M7 17L17 7M8 7H17V16"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  />
+</svg>
             </a>
+
+            <a href="#journal" className="nm-about-index-item">
+              <span className="nm-about-number">۰۴</span>
+              <span className="nm-about-item-copy">
+                <strong>مجله، خودشناسی و سبک زندگی</strong>
+                <span>
+                  روان‌شناسی، رابطه‌ها، یادگیری و آشپزی
+                </span>
+              </span>
+<svg
+  viewBox="0 0 24 24"
+  width="18"
+  height="18"
+  fill="none"
+  aria-hidden="true"
+>
+  <path
+    d="M7 17L17 7M8 7H17V16"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  />
+</svg>            </a>
 
           </div>
 
           <div className="nm-about-index-foot">
             <span className="nm-about-foot-mark">N.</span>
-            <span>هر تجربه، دریچه‌ای به یک نگاه تازه</span>
+            <span>هر بار، چیزی تازه برای کشف کردن</span>
           </div>
         </aside>
 

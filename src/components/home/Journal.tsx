@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 
 const topics = [
@@ -6,35 +7,56 @@ const topics = [
     kind: "psychology",
     number: "۰۱",
     tag: "ذهن و احساس",
-    note: "شناخت خود، قدم‌به‌قدم",
-    title: "روان‌شناسی و خودشناسی",
+    note: "سفری برای شناخت دنیای درون",
+    title: "روانشناسی و خودشناسی",
     description:
-      "نگاهی ساده و کاربردی به احساسات، رابطه‌ها و شناخت بهتر خودمان.",
+      "از شناخت احساسات و عزت‌نفس تا عادت‌ها و رشد فردی؛ با موضوعاتی آشنا شو که کمک میکنند خودت را بهتر بشناسی و آگاهانه‌تر زندگی کنی.",
     image: "/images/journal/psychology.jpg",
-    alt: "تصویر مقاله‌های روان‌شناسی و خودشناسی",
+    alt: "تصویر مفهومی روان‌شناسی، خودشناسی و رشد فردی",
+    action: "برای شناخت عمیق‌تر",
+    status: "ذهن و دنیای درون",
   },
   {
     id: "dreams",
     kind: "dreams",
     number: "۰۲",
     tag: "دنیای خواب",
-    note: "نشانه‌هایی از دل شب",
-    title: "خواب و نمادها",
+    note: "روایت‌هایی از دنیای ناخودآگاه",
+    title: "تعبیر خواب و نمادها",
     description:
-      "آشنایی با نمادهای رایج خواب و راه‌هایی برای فکر کردن به تجربه‌های شخصی.",
+      "از معنی نمادهای رایج خواب مثل آب، آینه و پرواز تا بررسی تصویرهای تکرارشونده؛ با برداشت‌های مختلف از خواب‌ها و نشانه‌ها آشنا شو.",
     image: "/images/journal/dreams.jpg",
-    alt: "تصویر مقاله‌های خواب و نمادها",
+    alt: "تصویر مفهومی خواب، رویا و نمادهای رؤیایی",
+    action: "برای کشف معنای نمادها",
+    status: "خواب و نشانه‌ها",
+  },
+  {
+    id: "relationships",
+    kind: "relationships",
+    number: "۰۳",
+    tag: "دنیای رابطه‌ها",
+    note: "فهم بهتر خودمان و دیگران",
+    title: "رابطه‌ها و هوش هیجانی",
+    description:
+      "از ارتباط سالم و مرزبندی عاطفی تا شناخت نیازها و مدیریت احساسات؛ نگاهی کاربردی به رابطه‌هایی که بخش مهمی از زندگی ما هستند.",
+    image: "/images/journal/relationships.jpg",
+    alt: "تصویر مفهومی ارتباط انسانی، رابطه سالم و گفت‌وگو",
+    action: "برای رابطه‌های آگاهانه‌تر",
+    status: "ارتباط و احساسات",
   },
   {
     id: "cooking",
     kind: "lifestyle",
-    number: "۰۳",
+    number: "۰۴",
     tag: "زندگی روزمره",
-    note: "حال خوبِ خانه",
+    note: "لذت در جزئیات کوچک زندگی",
     title: "سبک زندگی و آشپزی",
-    description: "ایده‌های کوچک و خوش‌حال‌وهوا برای روزمرگی، خانه و آشپزخانه.",
+    description:
+      "از دستورهای ساده و ایده‌های خوشمزه تا نظم خانه و عادت‌های روزانه؛ پیشنهادهایی برای ساختن روزهایی دل‌نشین‌تر و متعادل‌تر.",
     image: "/images/journal/lifestyle.jpg",
-    alt: "تصویر مقاله‌های سبک زندگی و آشپزی",
+    alt: "تصویر سبک زندگی، آشپزی خانگی و فضای گرم خانه",
+    action: "برای روزهای دل‌نشین‌تر",
+    status: "خانه و سبک زندگی",
   },
 ];
 
@@ -47,12 +69,17 @@ export default function Journal() {
     >
       <div className="journal-heading" data-reveal>
         <span className="section-eyebrow">✦ مجله نیلوا‌مون ✦</span>
+
         <h2 id="journal-title">
-          کمی مکث، <span>کمی کشف</span>
+          از دنیای درون، <span>تا زندگی روزمره</span>
         </h2>
+
         <p>
-          اینجا قرار است کنار تجربه‌های نمادین، مطالبی برای شناخت بهتر خودمان و
-          لذت بردن از زندگی هم پیدا کنی.
+          اینجا جایی برای کنجکاوی، یادگیری و کشف چیزهای تازه است؛
+          از روان‌شناسی و خودشناسی تا تعبیر خواب و نمادها،
+          رابطه‌های انسانی، سبک زندگی و آشپزی.
+          هر مطلب فرصتی است برای نگاه کردن به خودمان و جهان اطراف
+          از زاویه‌ای تازه.
         </p>
       </div>
 
@@ -69,7 +96,7 @@ export default function Journal() {
               src={topic.image}
               alt={topic.alt}
               fill
-              sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, 31vw"
+              sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, 42vw"
               className="nova-image"
             />
 
@@ -82,9 +109,10 @@ export default function Journal() {
               <span className="nova-note">{topic.note}</span>
               <h3 className="nova-title">{topic.title}</h3>
               <p className="nova-desc">{topic.description}</p>
+
               <div className="nova-footer">
-                <span className="nova-action">به‌زودی در مجله</span>
-                <span className="nova-status">در حال نگارش</span>
+                <span className="nova-action">{topic.action}</span>
+                <span className="nova-status">{topic.status}</span>
               </div>
             </div>
           </article>

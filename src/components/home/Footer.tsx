@@ -27,6 +27,44 @@ function TelegramIcon() {
   );
 }
 
+function TelegramBotIcon() {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path
+        d="M24 5V10"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+      <circle cx="24" cy="4" r="2" fill="currentColor" />
+      <rect
+        x="9"
+        y="12"
+        width="30"
+        height="25"
+        rx="9"
+        stroke="currentColor"
+        strokeWidth="2.5"
+      />
+      <circle cx="18" cy="23" r="3" fill="currentColor" />
+      <circle cx="30" cy="23" r="3" fill="currentColor" />
+      <path
+        d="M18 31H30"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M9 22H5M39 22H43M17 37V42M31 37V42"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+
 function ArrowIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -49,26 +87,29 @@ export default function Footer() {
         {/* پایان تجربه */}
         <section className="nmf2-opening">
           <div className="nmf2-opening-copy">
-            <span className="nmf2-eyebrow">
-              <span className="nmf2-eyebrow-line" />
-              پایان این مسیر، آغاز کشفی دیگر
-            </span>
+           <span className="nmf2-eyebrow">
+  <span className="nmf2-eyebrow-line" />
+  دنیایی فراتر از یک تجربه
+</span>
 
-            <h2>
-              هر کشف، <span>آغاز یک نگاه تازه</span> است.
-            </h2>
+<h2>
+  هر کشف، <span>آغاز یک نگاه تازه</span> است.
+</h2>
 
-            <p>
-              از نشانه‌های یک کارت تا قصه‌ی یک خواب، از شناخت خود تا لذت
-              ساختن چیزی تازه؛ در نیلوا‌مون همیشه دریچه‌ای برای کشف وجود دارد.
-            </p>
+<p>
+  از فال حافظ، تاروت و فال قهوه تا تعبیر خواب با هوش مصنوعی،
+  شناخت نمادها، روانشناسی و سبک زندگی؛ نیلوا‌مون مجموعه‌ای
+  از تجربه‌ها و مطالب متنوع است برای وقت‌هایی که دلت میخواد
+  چیزی تازه کشف کنی، یاد بگیری یا از زاویه‌ای متفاوت به
+  دنیای اطرافت نگاه کنی.
+</p>
 
-            <a href="#home" className="nmf2-back-home">
-              بازگشت به آغاز
-              <span className="nmf2-back-icon">
-                <ArrowIcon />
-              </span>
-            </a>
+            <a href="#experiences" className="nmf2-back-home">
+   تجربه‌ قابلیت های نیلوا‌مون
+  <span className="nmf2-back-icon">
+    <ArrowIcon />
+  </span>
+</a>
           </div>
 
           <div className="nmf2-opening-art" aria-hidden="true">
@@ -89,22 +130,24 @@ export default function Footer() {
               <span className="nmf2-heading-overline">دنیایی برای کشف کردن</span>
               <h3 id="nmf2-world-title">چهار گوشه‌ی نیلوا‌مون</h3>
             </div>
-            <p>هر علاقه، دریچه‌ای به یک دنیای تازه است.</p>
-          </div>
+<p>
+  از فال حافظ و تاروت تا تعبیر خواب،  روانشناسی و خودشناسی و سبک زندگی؛
+  مسیر مورد علاقه‌ات را انتخاب کن.
+</p>          </div>
 
           <div className="nmf2-grid">
 
             {/* تاروت */}
             <a href="#tarot" className="nmf2-card nmf2-tarot">
               <div className="nmf2-card-copy">
-                <span className="nmf2-card-kicker">فال و نشانه‌ها</span>
-                <h4>گاهی یک نماد، هزار حرف دارد.</h4>
-                <p>
-                  از تاروت و حافظ تا نقش‌های فنجان؛ جهان نشانه‌ها را از
-                  زاویه‌ای تازه ببین.
-                </p>
+                <span className="nmf2-card-kicker">فال آنلاین و نمادشناسی</span>
+<h4>فال حافظ، تاروت و قهوه</h4>
+<p>
+  با فال حافظ همراه با معنی و تفسیر، فال تاروت و فال قهوه
+  آشنا شو و دنیای نشانه‌ها را از زاویه‌ای تازه ببین.
+</p>
                 <span className="nmf2-card-link">
-                  ورود به دنیای فال <ArrowIcon />
+                  ورود و تجربه فال <ArrowIcon />
                 </span>
               </div>
 
@@ -151,15 +194,16 @@ export default function Footer() {
             </a>
 
             {/* هوش مصنوعی */}
-            <a href="#nilva-ai" className="nmf2-card nmf2-ai">
-              <div className="nmf2-card-copy">
-                <span className="nmf2-card-kicker">هوش مصنوعی</span>
-                <h4>پرسش‌های تازه، پاسخ‌های تازه.</h4>
-                <p>
-                  همراهی هوشمند برای فکر کردن، پرسیدن و کشف مسیرهای جدید.
-                </p>
+              <a href="#dream" className="nmf2-card nmf2-ai">
+                <div className="nmf2-card-copy">
+              <span className="nmf2-card-kicker">تعبیر خواب و هوش مصنوعی</span>
+<h4>خوابت را با هوش مصنوعی تعبیر کن</h4>
+<p>
+  درباره خواب‌ها و نمادهایشان بنویس و با کمک هوش مصنوعی،
+  برداشت‌های احتمالی و معنای تصویرهای شبانه را  به صورت معنوی یا روانشناسی بررسی کن.
+</p>
                 <span className="nmf2-card-link">
-                  کشف دنیای هوشمند <ArrowIcon />
+                 بررسی و تعبیر خواب و نشانه ها <ArrowIcon />
                 </span>
               </div>
 
@@ -180,13 +224,14 @@ export default function Footer() {
             {/* روان‌شناسی */}
             <a href="#psychology" className="nmf2-card nmf2-mind">
               <div className="nmf2-card-copy">
-                <span className="nmf2-card-kicker">روان‌شناسی و خودشناسی</span>
-                <h4>نزدیک‌تر به دنیای درون.</h4>
-                <p>
-                  درباره‌ی احساسات، رابطه‌ها و شناخت بهتر خودت بخوان.
-                </p>
+               <span className="nmf2-card-kicker">روانشناسی و خودشناسی</span>
+<h4>دنیای درونت را بهتر بشناس</h4>
+<p>
+  درباره احساسات، عزت‌ نفس، رابطه‌ ها و راه‌ های شناخت بهتر
+  خودت بخوان و با دیدگاه و مطلب های تازه آشنا شو. آزمون بده و نحلیلش را ببین.
+</p>
                 <span className="nmf2-card-link">
-                  کشف دنیای ذهن <ArrowIcon />
+          مطالب روانشناسی و آزمون های روانشناختی <ArrowIcon />
                 </span>
               </div>
 
@@ -220,13 +265,14 @@ export default function Footer() {
             {/* آشپزی */}
             <a href="#cooking" className="nmf2-card nmf2-kitchen">
               <div className="nmf2-card-copy">
-                <span className="nmf2-card-kicker">سبک زندگی و آشپزی</span>
-                <h4>طعم لحظه‌های ساده.</h4>
-                <p>
-                  ایده‌های خوش‌حال‌وهوا برای خانه، آشپزخانه و روزمرگی.
-                </p>
+               <span className="nmf2-card-kicker">سبک زندگی و آشپزی</span>
+<h4>لذت زندگی با آشپزی و طعم های جدید </h4>
+<p>
+  از دستورهای آشپزی و غدا های جدید و رژیمی و ایده‌های خانه داری تا پیشنهادهایی برای
+  روزمرگی و سلامتی؛ برای ساختن لحظه‌هایی دل‌نشین ‌تر.
+</p>
                 <span className="nmf2-card-link">
-                  ورود به دنیای زندگی <ArrowIcon />
+                 دیدن مطالب سبک زندگی<ArrowIcon />
                 </span>
               </div>
 
@@ -258,10 +304,13 @@ export default function Footer() {
         {/* ارتباط با تلگرام */}
         <section className="nmf2-telegram" aria-labelledby="nmf2-telegram-title">
           <div className="nmf2-telegram-heading">
-            <span className="nmf2-heading-overline">همراه نیلوا‌مون بمان</span>
-            <h3 id="nmf2-telegram-title">ارتباط در تلگرام</h3>
-            <p>برای دنبال کردن تازه‌ها و تجربه‌ی مستقیم خدمات نیلوا‌مون.</p>
-          </div>
+  <span className="nmf2-heading-overline">همراه نیلوا‌مون باش</span>
+  <h3 id="nmf2-telegram-title">ارتباط با ما</h3>
+  <p>
+    برای ارتباط با نیلوا‌مون ، دنبال کردن مطالب تازه و آشنایی
+    با تجربه‌های جدید، از راه‌های ارتباطی زیر همراه‌مون باش.
+  </p>
+</div>
 
           <div className="nmf2-telegram-cards">
             <a
@@ -274,8 +323,8 @@ export default function Footer() {
                 <TelegramIcon />
               </span>
               <span className="nmf2-telegram-copy">
-                <strong>کانال نیلوا‌مون</strong>
-                <small>خبرها، مطالب و تازه‌های نیلوا‌مون</small>
+                <strong>کانال تلگرام نیلوا‌مون</strong>
+                <small>انواع فال روزانه، مطالب جدید و تازه نیلوا‌مون</small>
               </span>
               <span className="nmf2-telegram-arrow">
                 <ArrowIcon />
@@ -288,12 +337,12 @@ export default function Footer() {
               rel="noopener noreferrer"
               className="nmf2-telegram-card nmf2-telegram-bot"
             >
-              <span className="nmf2-telegram-icon">
-                <TelegramIcon />
-              </span>
+              <span className="nmf2-telegram-icon nmf2-bot-icon">
+  <TelegramBotIcon />
+</span>
               <span className="nmf2-telegram-copy">
                 <strong>ربات نیلوا‌مون</strong>
-                <small>ورود به تجربه‌های فال در تلگرام</small>
+                <small>تجربه انواع ویژگی ها و فال اختصاصی در ربات ما</small>
               </span>
               <span className="nmf2-telegram-arrow">
                 <ArrowIcon />
@@ -320,11 +369,9 @@ export default function Footer() {
             <a href="#about">درباره نیلوا‌مون</a>
           </nav>
         </section>
-
-        <div className="nmf2-bottom">
-          <span>© ۲۰۲۶ NilvaMoon · تمامی حقوق محفوظ است.</span>
-          <a href="#home">بازگشت به بالای صفحه ↑</a>
-        </div>
+<div className="nmf2-bottom">
+  <span>© 2026 نیلوا‌مون · تمامی حقوق این وب‌ سایت محفوظ است.</span>
+</div>
       </div>
     </footer>
   );

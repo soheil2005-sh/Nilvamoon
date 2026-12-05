@@ -53,16 +53,143 @@ function BrandMoon() {
     </svg>
   );
 }
-const NAV_ITEMS = [
+
+/*
+  آیتم‌های منو.
+  «تقویم» عمداً به لینک تبدیل نشده است: صفحه‌ی مستقل /calendar هنوز ساخته
+  نشده و لینک‌دادن به آن کاربر را به صفحه‌ی ۴۰۴ می‌فرستد. وقتی صفحه اضافه شد،
+  کافی است soon را از این آیتم حذف کنید تا خودِ <a href="/calendar"> رندر شود.
+*/
+const NAV_ITEMS: { label: string; href: string; soon?: boolean }[] = [
   { label: "خانه", href: "#home" },
-  { label: "فال‌ها", href: "#experiences" },
-  { label: "آشپزی", href: "#cooking" },
-  { label: "تعبیر خواب", href: "#dreams" },
-  { label: "روانشناسی", href: "#psychology" },
-  { label: "پزشکی و سلامت", href: "#health", soon: true },
-  { label: "تقویم", href: "#calendar", soon: true },
+  { label: "فال و تجربه‌ها", href: "#experiences" },
+  { label: "تعبیر خواب", href: "#dream" },
+  { label: "اطلس نمادها", href: "#symbols-atlas" },
+  { label: "روان‌شناسی و خودشناسی", href: "#psychology" },
+  { label: "دنیای خواب و نمادها", href: "#dreams" },
+  { label: "سبک زندگی و آشپزی", href: "#cooking" },
+  { label: "مجله نیلوا‌مون", href: "#journal" },
+  { label: "تقویم نیلوا‌مون", href: "/calendar", soon: true },
+  { label: "درباره ما", href: "#about" },
   { label: "ارتباط با ما", href: "#contact" },
 ];
+
+
+const SEARCH_ITEMS = [
+  {
+    title: "تعبیر خواب با هوش مصنوعی",
+    description: "تعبیر خواب فارسی، نمادها و خواب‌های تکراری",
+    href: "#dream",
+    keywords: "خواب رویا تعبیر رویا معبر امام صادق حضرت یوسف رؤیا",
+  },
+  {
+    title: "هوش مصنوعی نیلوا‌مون",
+    description: "همراه هوشمند نیلوا‌مون",
+    href: "#nilva-ai",
+    keywords: "ai هوش مصنوعی دستیار هوشمند",
+  },
+  {
+    title: "فال حافظ",
+    description: "فال حافظ همراه شعر و تفسیر",
+    href: "#hafez",
+    keywords: "حافظ شعر غزل دیوان نیت",
+  },
+  {
+    title: "فال تاروت",
+    description: "کشف پیام کارت‌های تاروت",
+    href: "#tarot",
+    keywords: "تاروت کارت پیشگویی عشق آینده",
+  },
+  {
+    title: "فال قهوه",
+    description: "تعبیر نقش‌های فنجان قهوه",
+    href: "#coffee",
+    keywords: "قهوه فنجان نقش ته نشین",
+  },
+  {
+    title: "استخاره قرآنی",
+    description: "تجربه استخاره و راهنمایی قرآنی",
+    href: "#istikhara",
+    keywords: "استخاره قرآن قرآنی",
+  },
+  {
+    title: "فال روزانه",
+    description: "پیام و فال روزانه",
+    href: "#daily",
+    keywords: "روزانه امروز طالع روز",
+  },
+  {
+    title: "فال عشق",
+    description: "دنیای احساسات و روابط",
+    href: "#love",
+    keywords: "عشق عاشقانه رابطه احساسات",
+  },
+  {
+    title: "ماه تولد",
+    description: "ویژگی‌ها و نشانه‌های ماه تولد",
+    href: "#birth",
+    keywords: "ماه تولد برج طالع بینی شخصیت",
+  },
+  {
+    title: "فال شمع",
+    description: "نمادها و نشانه‌های شمع",
+    href: "#candle",
+    keywords: "شمع آتش فال شمع",
+  },
+  {
+    title: "فال چای",
+    description: "خواندن نشانه‌های فنجان چای",
+    href: "#tea",
+    keywords: "چای فنجان نقش",
+  },
+  {
+    title: "روان‌شناسی و خودشناسی",
+    description: "مقالات روان‌شناسی و شناخت خود",
+    href: "#psychology",
+    keywords: "روانشناسی خودشناسی ذهن شخصیت رشد فردی",
+  },
+  {
+    title: "روابط و احساسات",
+    description: "شناخت روابط و دنیای عاطفی",
+    href: "#relationships",
+    keywords: "رابطه عاطفی احساسات عشق ارتباط",
+  },
+  {
+    title: "آشپزی و سبک زندگی",
+    description: "دنیای آشپزی و تجربه‌های روزمره",
+    href: "#cooking",
+    keywords: "آشپزی غذا دستور پخت سبک زندگی خانه",
+  },
+  {
+    title: "دانشنامه نمادها",
+    description: "شناخت ریشه و مفهوم نمادها",
+    href: "#symbols-atlas",
+    keywords: "نماد نشانه اطلس نمادشناسی معنی سمبل",
+  },
+  {
+    title: "مجله نیلوا‌مون",
+    description: "مطالب تازه، یادگیری و سبک زندگی",
+    href: "#journal",
+    keywords: "مجله مقاله مطالب تازه یادگیری",
+  },
+  {
+    title: "درباره نیلوا‌مون",
+    description: "آشنایی با دنیای نیلوا‌مون",
+    href: "#about",
+    keywords: "درباره ما معرفی نیلوا مون",
+  },
+];
+
+function normalizeSearch(value: string) {
+  return value
+    .toLowerCase()
+    .replace(/ي/g, "ی")
+    .replace(/ك/g, "ک")
+    .replace(/ۀ/g, "ه")
+    .replace(/ة/g, "ه")
+    .replace(/[\u200c\u200f\u200e\s]+/g, " ")
+    .trim();
+}
 
 function subscribeToTheme(onStoreChange: () => void) {
   document.addEventListener("theme-change", onStoreChange);
@@ -78,8 +205,20 @@ function getServerThemeSnapshot() {
 }
 
 export default function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
+ const [menuOpen, setMenuOpen] = useState(false);
+const [searchOpen, setSearchOpen] = useState(false);
+const [searchQuery, setSearchQuery] = useState("");
+
+const normalizedQuery = normalizeSearch(searchQuery);
+
+const searchResults =
+  normalizedQuery.length >= 2
+    ? SEARCH_ITEMS.filter((item) =>
+        normalizeSearch(
+          `${item.title} ${item.description} ${item.keywords}`
+        ).includes(normalizedQuery)
+      ).slice(0, 7)
+    : [];
   const isDark = useSyncExternalStore(
     subscribeToTheme,
     getThemeSnapshot,
@@ -168,41 +307,148 @@ export default function Header() {
         </div>
 
         {menuOpen && (
-          <nav className="header-dropdown" aria-label="منوی اصلی">
-            {NAV_ITEMS.map((item) =>
-              item.soon ? (
-                <span key={item.label} className="menu-soon">
-                  {item.label}
-                  <small>به‌زودی</small>
-                </span>
-              ) : (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {item.label}
-                </a>
-              )
-            )}
-          </nav>
-        )}
+  <nav className="header-dropdown" aria-label="منوی اصلی">
+    <div className="menu-heading">
+      <a
+        href="#home"
+        className="brand brand--menu"
+        aria-label="NilvaMoon - خانه"
+        onClick={() => setMenuOpen(false)}
+      >
+        <BrandMoon />
+        <span className="brand-name">NilvaMoon</span>
+        <span className="brand-caption">A LITTLE MAGIC WITHIN</span>
+      </a>
+      <small className="menu-tagline">هر گوشه، یک تجربه‌ی تازه</small>
+    </div>
 
-        {searchOpen && (
-          <form
-            className="header-search-panel"
-            role="search"
-            onSubmit={(event) => event.preventDefault()}
+    <div className="menu-links">
+      {NAV_ITEMS.map((item) =>
+        item.soon ? (
+          <span
+            key={item.label}
+            className="menu-soon"
+            aria-disabled="true"
+            title="این بخش به‌زودی به نیلوا‌مون اضافه می‌شود"
           >
-            <SearchIcon />
-            <input
-              type="search"
-              placeholder="دنبال چه چیزی می‌گردی؟"
-              aria-label="عبارت جست‌وجو"
-              autoFocus
-            />
-          </form>
-        )}
+            <span>{item.label}</span>
+            <small>به‌زودی</small>
+          </span>
+        ) : (
+          <a
+            key={item.label}
+            href={item.href}
+            onClick={() => setMenuOpen(false)}
+          >
+            <span>{item.label}</span>
+<span className="menu-link-arrow" aria-hidden="true">
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none">
+    <path
+      d="M7 17L17 7M8 7H17V16"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+</span>          </a>
+        )
+      )}
+    </div>
+  </nav>
+)}
+
+        
+{searchOpen && (
+  <form
+    className="header-search-panel"
+    role="search"
+    onSubmit={(event) => {
+      event.preventDefault();
+      if (searchResults.length > 0) {
+        window.location.hash = searchResults[0].href;
+        setSearchOpen(false);
+        setSearchQuery("");
+      }
+    }}
+  >
+    <div className="header-search-input-wrap">
+      <SearchIcon />
+
+      <input
+        type="search"
+        placeholder="دنبال چه چیزی می‌گردی؟"
+        aria-label="عبارت جست‌وجو"
+        value={searchQuery}
+        onChange={(event) => setSearchQuery(event.target.value)}
+        autoFocus
+      />
+
+      {searchQuery && (
+        <button
+          type="button"
+          className="search-clear"
+          aria-label="پاک کردن جست‌وجو"
+          onClick={() => setSearchQuery("")}
+        >
+          ×
+        </button>
+      )}
+    </div>
+
+    <div className="header-search-results">
+      {normalizedQuery.length < 2 ? (
+        <p className="search-message">
+          نام فال، موضوع یا مطلب موردنظرت را بنویس.
+        </p>
+      ) : searchResults.length > 0 ? (
+        <>
+          <span className="search-results-heading">
+            نتایج جست‌وجو
+          </span>
+
+          {searchResults.map((item) => (
+            <a
+              href={item.href}
+              key={item.href}
+              className="search-result-item"
+              onClick={() => {
+                setSearchOpen(false);
+                setSearchQuery("");
+              }}
+            >
+              <span className="search-result-copy">
+                <strong>{item.title}</strong>
+                <small>{item.description}</small>
+              </span>
+
+              <svg
+                viewBox="0 0 24 24"
+                width="17"
+                height="17"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M7 17L17 7M8 7H17V16"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </a>
+          ))}
+        </>
+      ) : (
+        <p className="search-message">
+          نتیجه‌ای برای این عبارت پیدا نشد.
+        </p>
+      )}
+    </div>
+  </form>
+)}
+
       </div>
     </header>
   );
