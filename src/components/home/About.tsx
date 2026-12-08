@@ -48,7 +48,7 @@ export default function About() {
           </div>
 
           <div className="nm-about-actions">
-            <a href="#experiences" className="nm-about-primary">
+            <a href="/fal" className="nm-about-primary">
               <span>گشت‌وگذار در دنیای نیلوا‌مون</span>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path
@@ -61,7 +61,7 @@ export default function About() {
               </svg>
             </a>
 
-            <a href="#journal" className="nm-about-secondary">
+            <a href="/magazine" className="nm-about-secondary">
               <span>مطالعه مطالب مجله</span>
 <svg
   viewBox="0 0 24 24"
@@ -95,7 +95,7 @@ export default function About() {
 
           <div className="nm-about-index-list">
 
-            <a href="#experiences" className="nm-about-index-item">
+            <a href="/fal" className="nm-about-index-item">
               <span className="nm-about-number">۰۱</span>
               <span className="nm-about-item-copy">
                 <strong>فال و تجربه‌های نمادین</strong>
@@ -119,7 +119,7 @@ export default function About() {
   />
 </svg>            </a>
 
-            <a href="#dream" className="nm-about-index-item">
+            <a href="/tabir-khab" className="nm-about-index-item">
               <span className="nm-about-number">۰۲</span>
               <span className="nm-about-item-copy">
                 <strong>تعبیر خواب با هوش مصنوعی</strong>
@@ -143,7 +143,7 @@ export default function About() {
   />
 </svg>            </a>
 
-            <a href="#symbols-atlas" className="nm-about-index-item">
+            <a href="/#symbols-atlas" className="nm-about-index-item">
               <span className="nm-about-number">۰۳</span>
               <span className="nm-about-item-copy">
                 <strong>اطلس نمادها و نشانه‌ها</strong>
@@ -168,7 +168,7 @@ export default function About() {
 </svg>
             </a>
 
-            <a href="#journal" className="nm-about-index-item">
+            <a href="/magazine" className="nm-about-index-item">
               <span className="nm-about-number">۰۴</span>
               <span className="nm-about-item-copy">
                 <strong>مجله، خودشناسی و سبک زندگی</strong>

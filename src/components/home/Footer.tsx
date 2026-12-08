@@ -104,7 +104,7 @@ export default function Footer() {
   دنیای اطرافت نگاه کنی.
 </p>
 
-            <a href="#experiences" className="nmf2-back-home">
+            <a href="/#experiences" className="nmf2-back-home">
    تجربه‌ قابلیت های نیلوا‌مون
   <span className="nmf2-back-icon">
     <ArrowIcon />
@@ -138,7 +138,7 @@ export default function Footer() {
           <div className="nmf2-grid">
 
             {/* تاروت */}
-            <a href="#tarot" className="nmf2-card nmf2-tarot">
+            <a href="/fal" className="nmf2-card nmf2-tarot">
               <div className="nmf2-card-copy">
                 <span className="nmf2-card-kicker">فال آنلاین و نمادشناسی</span>
 <h4>فال حافظ، تاروت و قهوه</h4>
@@ -194,7 +194,7 @@ export default function Footer() {
             </a>
 
             {/* هوش مصنوعی */}
-              <a href="#dream" className="nmf2-card nmf2-ai">
+              <a href="/tabir-khab" className="nmf2-card nmf2-ai">
                 <div className="nmf2-card-copy">
               <span className="nmf2-card-kicker">تعبیر خواب و هوش مصنوعی</span>
 <h4>خوابت را با هوش مصنوعی تعبیر کن</h4>
@@ -222,7 +222,7 @@ export default function Footer() {
             </a>
 
             {/* روان‌شناسی */}
-            <a href="#psychology" className="nmf2-card nmf2-mind">
+            <a href="/psychology" className="nmf2-card nmf2-mind">
               <div className="nmf2-card-copy">
                <span className="nmf2-card-kicker">روانشناسی و خودشناسی</span>
 <h4>دنیای درونت را بهتر بشناس</h4>
@@ -263,7 +263,7 @@ export default function Footer() {
             </a>
 
             {/* آشپزی */}
-            <a href="#cooking" className="nmf2-card nmf2-kitchen">
+            <a href="/cooking" className="nmf2-card nmf2-kitchen">
               <div className="nmf2-card-copy">
                <span className="nmf2-card-kicker">سبک زندگی و آشپزی</span>
 <h4>لذت زندگی با آشپزی و طعم های جدید </h4>
@@ -354,7 +354,7 @@ export default function Footer() {
         {/* امضای نهایی */}
         <section className="nmf2-signoff">
           <div className="nmf2-brand-area">
-            <a href="#home" className="nmf2-brand" aria-label="NilvaMoon - خانه">
+            <a href="/" className="nmf2-brand" aria-label="NilvaMoon - خانه">
               <MoonLogo />
               <span className="nmf2-brand-name">NilvaMoon</span>
               <span className="nmf2-brand-caption">A LITTLE MAGIC WITHIN</span>
@@ -363,10 +363,10 @@ export default function Footer() {
           </div>
 
           <nav className="nmf2-nav" aria-label="پیوندهای پایانی">
-            <a href="#home">خانه</a>
-            <a href="#experiences">تجربه‌ها</a>
-            <a href="#journal">مجله</a>
-            <a href="#about">درباره نیلوا‌مون</a>
+            <a href="/">خانه</a>
+            <a href="/fal">تجربه‌ها</a>
+            <a href="/magazine">مجله</a>
+            <a href="/#about">درباره نیلوا‌مون</a>
           </nav>
         </section>
 <div className="nmf2-bottom">

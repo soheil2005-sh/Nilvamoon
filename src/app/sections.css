@@ -1,0 +1,3236 @@
+/* =====================================================================
+   بخش‌های تازه‌ی نیلوا‌مون
+   تقویم · آشپزی · روان‌شناسی · تعبیر خواب · هوش مصنوعی
+
+   همه‌ی استایل‌ها با پیشوند nv- محدود شده‌اند تا طراحی صفحه‌ی اصلی و
+   صفحه‌های فال دست‌نخورده بماند. هر بخش tone خودش را دارد و از همان
+   توکن‌های سراسری (رنگ متن، سطح، حاشیه) استفاده می‌کند.
+   ===================================================================== */
+
+.nv-page {
+  --nv-accent: #7d3a60;
+  --nv-accent-2: #b07a4e;
+  --nv-accent-soft: rgba(125, 58, 96, 0.12);
+  --nv-hero-1: rgba(255, 255, 255, 0.78);
+  --nv-hero-2: rgba(212, 154, 176, 0.28);
+  --nv-hero-3: rgba(159, 147, 196, 0.26);
+  --nv-radius: 28px;
+  --nv-glass: var(--glass-bg);
+  --nv-line: var(--glass-border);
+  --nv-blur: saturate(155%) blur(18px);
+
+  position: relative;
+  isolation: isolate;
+}
+
+.nv-page--calendar {
+  --nv-accent: #8a6220;
+  --nv-accent-2: #6c5a94;
+  --nv-accent-soft: rgba(201, 164, 92, 0.16);
+  --nv-hero-1: rgba(255, 253, 246, 0.82);
+  --nv-hero-2: rgba(201, 164, 92, 0.2);
+  --nv-hero-3: rgba(108, 90, 148, 0.24);
+}
+
+.nv-page--cooking {
+  --nv-accent: #a1582c;
+  --nv-accent-2: #7c7b3a;
+  --nv-accent-soft: rgba(161, 88, 44, 0.13);
+  --nv-hero-1: rgba(255, 250, 242, 0.82);
+  --nv-hero-2: rgba(224, 160, 92, 0.24);
+  --nv-hero-3: rgba(150, 156, 94, 0.22);
+}
+
+.nv-page--psychology {
+  --nv-accent: #3f6b62;
+  --nv-accent-2: #6a6a9c;
+  --nv-accent-soft: rgba(63, 107, 98, 0.12);
+  --nv-hero-1: rgba(247, 252, 250, 0.84);
+  --nv-hero-2: rgba(126, 176, 160, 0.22);
+  --nv-hero-3: rgba(142, 156, 198, 0.2);
+}
+
+.nv-page--dream {
+  --nv-accent: #5d4a94;
+  --nv-accent-2: #9c6d9a;
+  --nv-accent-soft: rgba(93, 74, 148, 0.14);
+  --nv-hero-1: rgba(250, 248, 255, 0.82);
+  --nv-hero-2: rgba(140, 118, 200, 0.26);
+  --nv-hero-3: rgba(196, 150, 190, 0.24);
+}
+
+.nv-page--ai {
+  --nv-accent: #2f6b7d;
+  --nv-accent-2: #6b57a6;
+  --nv-accent-soft: rgba(47, 107, 125, 0.13);
+  --nv-hero-1: rgba(246, 252, 255, 0.84);
+  --nv-hero-2: rgba(104, 196, 206, 0.22);
+  --nv-hero-3: rgba(140, 120, 210, 0.24);
+}
+
+.dark .nv-page--calendar {
+  --nv-accent: #e8c47c;
+  --nv-hero-1: rgba(58, 48, 40, 0.65);
+  --nv-hero-2: rgba(180, 140, 70, 0.22);
+  --nv-hero-3: rgba(110, 92, 160, 0.28);
+  --nv-accent-soft: rgba(232, 196, 124, 0.14);
+}
+
+.dark .nv-page--cooking {
+  --nv-accent: #eab183;
+  --nv-hero-1: rgba(58, 44, 36, 0.66);
+  --nv-hero-2: rgba(180, 116, 60, 0.24);
+  --nv-hero-3: rgba(120, 130, 70, 0.22);
+  --nv-accent-soft: rgba(234, 177, 131, 0.13);
+}
+
+.dark .nv-page--psychology {
+  --nv-accent: #9ed4c6;
+  --nv-hero-1: rgba(36, 50, 50, 0.66);
+  --nv-hero-2: rgba(64, 124, 112, 0.26);
+  --nv-hero-3: rgba(108, 112, 168, 0.24);
+  --nv-accent-soft: rgba(158, 212, 198, 0.12);
+}
+
+.dark .nv-page--dream {
+  --nv-accent: #c3b2f2;
+  --nv-hero-1: rgba(44, 38, 66, 0.66);
+  --nv-hero-2: rgba(104, 84, 172, 0.3);
+  --nv-hero-3: rgba(150, 98, 142, 0.24);
+  --nv-accent-soft: rgba(195, 178, 242, 0.12);
+}
+
+.dark .nv-page--ai {
+  --nv-accent: #93d6e4;
+  --nv-hero-1: rgba(34, 50, 58, 0.68);
+  --nv-hero-2: rgba(44, 132, 148, 0.28);
+  --nv-hero-3: rgba(100, 84, 178, 0.26);
+  --nv-accent-soft: rgba(147, 214, 228, 0.12);
+}
+
+/* ---------- تایپوگرافی مشترک ---------- */
+
+.nv-page h1,
+.nv-page h2,
+.nv-page h3 {
+  text-wrap: balance;
+}
+
+.nv-head {
+  max-width: 760px;
+  margin: 0 auto clamp(20px, 3vw, 32px);
+  text-align: center;
+}
+
+.nv-head__eyebrow {
+  margin-bottom: 10px;
+  color: var(--nv-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.nv-head__title {
+  color: var(--foreground);
+  font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.7;
+}
+
+.nv-head__lead {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 2.05;
+}
+
+.nv-block {
+  margin-block: clamp(40px, 6vw, 72px);
+  scroll-margin-top: 96px;
+}
+
+.nv-anchor {
+  display: block;
+  height: 1px;
+  scroll-margin-top: 110px;
+}
+
+/* ---------- دکمه‌ها ---------- */
+
+.nv-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 22px;
+  border: 1px solid var(--nv-line);
+  border-radius: 999px;
+  background: var(--nv-glass);
+  color: var(--nv-accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  backdrop-filter: var(--nv-blur);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.nv-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(35, 28, 46, 0.12);
+}
+
+.nv-button:focus-visible {
+  outline: 2px solid var(--nv-accent);
+  outline-offset: 3px;
+}
+
+.nv-button--primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--nv-accent), var(--nv-accent-2));
+  color: #fff;
+  box-shadow: 0 12px 28px -12px rgba(35, 28, 46, 0.55);
+}
+
+.dark .nv-button--primary {
+  color: #1b1626;
+}
+
+.nv-button--primary:hover {
+  box-shadow: 0 18px 34px -14px rgba(35, 28, 46, 0.6);
+}
+
+.nv-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}
+
+/* ---------- سربرگ بخش ---------- */
+
+.nv-hero {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: clamp(28px, 4vw, 52px);
+  padding: clamp(26px, 4.6vw, 58px) clamp(20px, 4vw, 56px);
+  border: 1px solid var(--nv-line);
+  border-radius: clamp(24px, 3vw, 36px);
+  background:
+    linear-gradient(
+      150deg,
+      var(--nv-hero-1) 0%,
+      var(--nv-hero-2) 52%,
+      var(--nv-hero-3) 100%
+    ),
+    var(--surface);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 24px 60px -32px rgba(35, 28, 46, 0.4);
+  backdrop-filter: var(--nv-blur);
+  color: var(--foreground);
+}
+
+.nv-hero__atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.nv-hero__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(6px);
+  opacity: 0.85;
+  animation: nv-float 16s ease-in-out infinite alternate;
+}
+
+.nv-hero__orb--a {
+  top: -90px;
+  inset-inline-end: -70px;
+  width: clamp(190px, 26vw, 330px);
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle at 35% 35%,
+    var(--nv-accent-soft),
+    transparent 66%
+  );
+}
+
+.nv-hero__orb--b {
+  bottom: -110px;
+  inset-inline-start: -60px;
+  width: clamp(160px, 22vw, 280px);
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle at 60% 40%,
+    var(--nv-hero-3),
+    transparent 68%
+  );
+  animation-delay: -6s;
+  animation-duration: 19s;
+}
+
+.nv-hero__ring {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: clamp(-140px, -8vw, -60px);
+  width: clamp(180px, 30vw, 360px);
+  aspect-ratio: 1;
+  border: 1px solid var(--nv-line);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  opacity: 0.55;
+}
+
+.nv-hero__ring::after {
+  content: "";
+  position: absolute;
+  inset: 18%;
+  border: 1px dashed var(--nv-line);
+  border-radius: 50%;
+}
+
+.nv-hero__grain {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.6) 1px,
+    transparent 1px
+  );
+  background-size: 26px 26px;
+  opacity: 0.25;
+  mask-image: radial-gradient(circle at 70% 30%, #000 0%, transparent 72%);
+}
+
+.nv-hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.nv-hero__content > * {
+  animation: nv-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.nv-hero__content > *:nth-child(2) {
+  animation-delay: 0.06s;
+}
+
+.nv-hero__content > *:nth-child(3) {
+  animation-delay: 0.12s;
+}
+
+.nv-hero__content > *:nth-child(4) {
+  animation-delay: 0.18s;
+}
+
+.nv-hero__content > *:nth-child(5) {
+  animation-delay: 0.24s;
+}
+
+.nv-hero__content > *:nth-child(6) {
+  animation-delay: 0.3s;
+}
+
+.nv-hero__mark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 18px;
+  border: 1px solid var(--nv-line);
+  border-radius: 19px;
+  background: rgba(255, 255, 255, 0.35);
+  color: var(--nv-accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.dark .nv-hero__mark {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.nv-hero__mark-glow {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--nv-accent-soft), transparent 70%);
+  z-index: -1;
+}
+
+.nv-hero__eyebrow {
+  margin-bottom: 12px;
+  color: var(--nv-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.nv-hero__title {
+  max-width: 640px;
+  margin-inline: auto;
+  color: var(--foreground);
+  font-size: clamp(1.5rem, 3.4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+.nv-hero__lead {
+  max-width: 600px;
+  margin: 16px auto 0;
+  color: var(--muted);
+  font-size: clamp(0.85rem, 1.2vw, 0.98rem);
+  line-height: 2.15;
+}
+
+.nv-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.nv-hero__meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border: 1px solid var(--nv-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.32);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.dark .nv-hero__meta li {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.nv-hero__meta span {
+  color: var(--nv-accent);
+  font-size: 0.66rem;
+}
+
+.nv-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+/* ---------- سربرگ فشرده ---------- */
+
+.nv-banner {
+  position: relative;
+  max-width: 820px;
+  margin: 0 auto clamp(26px, 4vw, 40px);
+  padding: clamp(22px, 3.4vw, 34px) clamp(18px, 3vw, 34px);
+  border: 1px solid var(--nv-line);
+  border-radius: var(--nv-radius);
+  background: linear-gradient(
+    150deg,
+    var(--nv-hero-1),
+    var(--nv-hero-2) 70%,
+    var(--nv-hero-3)
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  backdrop-filter: var(--nv-blur);
+  text-align: center;
+}
+
+.nv-banner__eyebrow {
+  margin-bottom: 8px;
+  color: var(--nv-accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.nv-banner__title {
+  color: var(--foreground);
+  font-size: clamp(1.3rem, 2.6vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.7;
+}
+
+.nv-banner__lead {
+  max-width: 620px;
+  margin: 12px auto 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 2.05;
+}
+
+/* ---------- کارت دسته‌بندی ---------- */
+
+.nv-cats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+}
+
+.nv-cats--three {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+.nv-cat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 196px;
+  padding: 20px;
+  border: 1px solid var(--nv-line);
+  border-radius: 22px;
+  background: var(--nv-glass);
+  color: var(--foreground);
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  backdrop-filter: var(--nv-blur);
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease,
+    border-color 0.28s ease;
+}
+
+.nv-cat:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--nv-accent) 40%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 18px 36px -22px rgba(35, 28, 46, 0.45);
+}
+
+.nv-cat:focus-visible {
+  outline: 2px solid var(--nv-accent);
+  outline-offset: 3px;
+}
+
+.nv-cat__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: var(--nv-accent-soft);
+  color: var(--nv-accent);
+}
+
+.nv-cat__index {
+  position: absolute;
+  top: 20px;
+  inset-inline-end: 20px;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+}
+
+.nv-cat__title {
+  color: var(--foreground);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.8;
+}
+
+.nv-cat__text {
+  color: var(--muted);
+  font-size: 0.79rem;
+  line-height: 1.95;
+}
+
+.nv-cat__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.nv-cat__meta {
+  color: var(--nv-accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.nv-cat__arrow {
+  margin-inline-start: auto;
+  color: var(--nv-accent);
+  font-size: 1rem;
+  transition: transform 0.25s ease;
+}
+
+.nv-cat:hover .nv-cat__arrow {
+  transform: translateX(-4px);
+}
+
+/* ---------- فهرست ردیفی ---------- */
+
+.nv-index {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nv-index__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  border: 1px solid var(--nv-line);
+  border-radius: 18px;
+  background: var(--nv-glass);
+  color: var(--foreground);
+  text-decoration: none;
+  backdrop-filter: var(--nv-blur);
+  transition:
+    transform 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.nv-index__item:hover {
+  transform: translateX(-3px);
+  border-color: color-mix(in srgb, var(--nv-accent) 38%, transparent);
+}
+
+.nv-index__letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--nv-accent-soft);
+  color: var(--nv-accent);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.nv-index__body {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.nv-index__body strong {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.nv-index__body small {
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.8;
+}
+
+.nv-index__cat {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  padding: 4px 10px;
+  border: 1px solid var(--nv-line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 600;
+}
+
+/* ---------- حالت خالی ---------- */
+
+.nv-empty {
+  position: relative;
+  overflow: hidden;
+  max-width: 720px;
+  margin-inline: auto;
+  padding: clamp(26px, 4vw, 40px) clamp(20px, 3vw, 32px);
+  border: 1px dashed color-mix(in srgb, var(--nv-accent) 30%, var(--nv-line));
+  border-radius: var(--nv-radius);
+  background: linear-gradient(160deg, var(--nv-hero-1), transparent 75%),
+    var(--nv-glass);
+  text-align: center;
+  backdrop-filter: var(--nv-blur);
+}
+
+.nv-empty--inline {
+  margin-top: 16px;
+}
+
+.nv-empty__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 14px;
+  border: 1px solid var(--nv-line);
+  border-radius: 50%;
+  background: var(--nv-accent-soft);
+  color: var(--nv-accent);
+  font-size: 1.2rem;
+}
+
+.nv-empty__title {
+  color: var(--foreground);
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.9;
+}
+
+.nv-empty__text {
+  max-width: 520px;
+  margin: 10px auto 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 2.1;
+}
+
+.nv-empty__extra {
+  margin-top: 18px;
+}
+
+/* ---------- یادداشت ---------- */
+
+.nv-note {
+  display: grid;
+  gap: 8px;
+  margin-block: clamp(24px, 4vw, 36px);
+  padding: 20px 22px;
+  border: 1px solid var(--nv-line);
+  border-inline-start: 3px solid var(--nv-accent);
+  border-radius: 18px;
+  background: var(--nv-glass);
+  backdrop-filter: var(--nv-blur);
+}
+
+.nv-note--warn {
+  border-inline-start-color: #b4553f;
+}
+
+.dark .nv-note--warn {
+  border-inline-start-color: #e08a72;
+}
+
+.nv-note__title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--foreground);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.nv-note__title span {
+  color: var(--nv-accent);
+  font-size: 0.7rem;
+}
+
+.nv-note__body p {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 2.1;
+}
+
+.nv-note__body p + p {
+  margin-top: 8px;
+}
+
+.nv-note__body a {
+  color: var(--nv-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- متن مقاله ---------- */
+
+.nv-prose {
+  max-width: 780px;
+  margin-inline: auto;
+}
+
+.nv-prose h2 {
+  margin-top: clamp(30px, 4vw, 44px);
+  color: var(--foreground);
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  font-weight: 800;
+  line-height: 1.85;
+}
+
+.nv-prose h3 {
+  margin-top: 26px;
+  color: var(--foreground);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.9;
+}
+
+.nv-prose p {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 2.2;
+}
+
+.nv-prose ul,
+.nv-prose ol {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  padding-inline-start: 20px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 2.05;
+}
+
+.nv-prose li::marker {
+  color: var(--nv-accent);
+}
+
+.nv-prose a {
+  color: var(--nv-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.nv-prose strong {
+  color: var(--foreground);
+}
+
+.nv-prose--article {
+  max-width: 720px;
+}
+
+.nv-prose--article h2:first-child {
+  margin-top: 0;
+}
+
+/* ---------- جدول ---------- */
+
+.nv-table-wrap {
+  margin-top: 16px;
+  overflow-x: auto;
+  border: 1px solid var(--nv-line);
+  border-radius: 18px;
+  background: var(--nv-glass);
+  backdrop-filter: var(--nv-blur);
+}
+
+.nv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.nv-table caption {
+  padding: 12px 14px 4px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-align: start;
+}
+
+.nv-table th,
+.nv-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+}
+
+.nv-table thead th {
+  color: var(--nv-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.nv-table tbody th {
+  color: var(--foreground);
+  font-weight: 700;
+}
+
+.nv-table tbody td {
+  color: var(--muted);
+}
+
+.nv-table tr:last-child th,
+.nv-table tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ---------- برچسب و مسیر ---------- */
+
+.nv-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border: 1px solid var(--nv-line);
+  border-radius: 999px;
+  background: var(--nv-accent-soft);
+  color: var(--nv-accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nv-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nv-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--nv-line);
+  border-radius: 999px;
+  background: var(--nv-glass);
+  color: var(--foreground);
+  font-size: 0.76rem;
+  backdrop-filter: var(--nv-blur);
+}
+
+.nv-chip i {
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-style: normal;
+}
+
+.nv-trail {
+  margin-top: clamp(40px, 6vw, 64px);
+}
+
+.nv-trail__title {
+  margin-bottom: 16px;
+  color: var(--foreground);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.nv-trail__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 12px;
+}
+
+.nv-trail__item {
+  position: relative;
+  display: grid;
+  gap: 5px;
+  padding: 18px;
+  border: 1px solid var(--nv-line);
+  border-radius: 20px;
+  background: var(--nv-glass);
+  color: var(--foreground);
+  text-decoration: none;
+  backdrop-filter: var(--nv-blur);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.nv-trail__item:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--nv-accent) 38%, transparent);
+}
+
+.nv-trail__label {
+  color: var(--nv-accent);
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.nv-trail__item strong {
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.8;
+}
+
+.nv-trail__item small {
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.9;
+}
+
+.nv-trail__arrow {
+  position: absolute;
+  top: 18px;
+  inset-inline-end: 18px;
+  color: var(--nv-accent);
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+/* ---------- پنل ویژه ---------- */
+
+.nv-feature {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin-block: clamp(36px, 5vw, 60px);
+  overflow: hidden;
+  border: 1px solid var(--nv-line);
+  border-radius: var(--nv-radius);
+  background: var(--nv-glass);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  backdrop-filter: var(--nv-blur);
+}
+
+@media (min-width: 820px) {
+  .nv-feature {
+    grid-template-columns: 1.05fr 1fr;
+  }
+}
+
+.nv-feature__media {
+  position: relative;
+  min-height: 220px;
+  aspect-ratio: 16 / 10;
+}
+
+@media (min-width: 820px) {
+  .nv-feature__media {
+    aspect-ratio: auto;
+    min-height: 320px;
+  }
+}
+
+.nv-feature__image {
+  object-fit: cover;
+}
+
+.nv-feature__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 40%,
+    rgba(26, 20, 38, 0.22)
+  );
+}
+
+.nv-feature__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: clamp(22px, 3.4vw, 38px);
+}
+
+.nv-feature__eyebrow {
+  color: var(--nv-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.nv-feature__title {
+  color: var(--foreground);
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.8;
+}
+
+.nv-feature__text {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 2.1;
+}
+
+.nv-feature__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--nv-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nv-feature__link span {
+  transition: transform 0.25s ease;
+}
+
+.nv-feature__link:hover span {
+  transform: translateX(-3px);
+}
+
+/* ---------- دعوت‌نامه ---------- */
+
+.nv-callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid var(--nv-line);
+  border-radius: var(--nv-radius);
+  background: linear-gradient(135deg, var(--nv-accent-soft), transparent 70%),
+    var(--nv-glass);
+  backdrop-filter: var(--nv-blur);
+}
+
+.nv-callout__body {
+  max-width: 560px;
+}
+
+.nv-callout__body h3 {
+  color: var(--foreground);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.9;
+}
+
+.nv-callout__body p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 2.05;
+}
+
+/* ---------- دو مسیر تعبیر خواب ---------- */
+
+.nv-paths {
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+
+.nv-paths__head {
+  max-width: 640px;
+  margin: 0 auto 22px;
+  text-align: center;
+}
+
+.nv-paths__eyebrow {
+  color: var(--nv-accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.nv-paths__title {
+  margin-top: 6px;
+  color: var(--foreground);
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  font-weight: 800;
+}
+
+.nv-paths__lead {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 2.05;
+}
+
+.nv-paths__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 720px) {
+  .nv-paths__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.nv-path {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  border: 1px solid var(--nv-line);
+  border-radius: 24px;
+  background: var(--nv-glass);
+  color: var(--foreground);
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  backdrop-filter: var(--nv-blur);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.nv-path::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 85% 10%,
+    var(--nv-accent-soft),
+    transparent 55%
+  );
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.nv-path--ai {
+  --nv-accent: #6b57a6;
+}
+
+.nv-path--library {
+  --nv-accent: #7d3a60;
+}
+
+.dark .nv-path--ai {
+  --nv-accent: #c3b2f2;
+}
+
+.dark .nv-path--library {
+  --nv-accent: #e5a8c2;
+}
+
+.nv-path:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 44px -26px rgba(35, 28, 46, 0.5);
+}
+
+.nv-path__badge {
+  color: var(--nv-accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.nv-path__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-block: 4px;
+  border-radius: 14px;
+  background: var(--nv-accent-soft);
+  color: var(--nv-accent);
+}
+
+.nv-path__title {
+  position: relative;
+  color: var(--foreground);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.85;
+}
+
+.nv-path__text {
+  position: relative;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 2.05;
+}
+
+.nv-path__cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--nv-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.nv-dream-ai {
+  scroll-margin-top: 96px;
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+.nv-dream-ai__head {
+  max-width: 620px;
+  margin: 0 auto 22px;
+  text-align: center;
+}
+
+.nv-dream-ai__eyebrow {
+  color: var(--nv-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.nv-dream-ai__title {
+  margin-top: 6px;
+  color: var(--foreground);
+  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.8;
+}
+
+.nv-dream-ai__lead {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 2.1;
+}
+
+/* ---------- جست‌وجوی کتابخانه ---------- */
+
+.nv-library {
+  margin-block: clamp(24px, 4vw, 40px);
+}
+
+.nv-search {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid var(--nv-line);
+  border-radius: 22px;
+  background: var(--nv-glass);
+  backdrop-filter: var(--nv-blur);
+}
+
+.nv-search__field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  transition: border-color 0.2s ease;
+}
+
+.nv-search__field:focus-within {
+  border-color: var(--nv-accent);
+}
+
+.nv-search__icon {
+  color: var(--nv-accent);
+  font-size: 1.05rem;
+}
+
+.nv-search__field input {
+  width: 100%;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  font-size: 0.86rem;
+  outline: none;
+}
+
+.nv-search__field input::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.nv-search__clear {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.nv-search__status {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+/* ---------- الفبا ---------- */
+
+.nv-alphabet {
+  margin-block: clamp(24px, 4vw, 40px);
+  padding: clamp(18px, 2.6vw, 26px);
+  border: 1px solid var(--nv-line);
+  border-radius: var(--nv-radius);
+  background: var(--nv-glass);
+  backdrop-filter: var(--nv-blur);
+}
+
+.nv-alphabet__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.nv-alphabet__title {
+  color: var(--foreground);
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.nv-alphabet__all {
+  color: var(--nv-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nv-alphabet__grid {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 720px) {
+  .nv-alphabet__grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.nv-alphabet__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  color: var(--foreground);
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.nv-alphabet__link:hover {
+  transform: translateY(-2px);
+  border-color: var(--nv-accent);
+}
+
+.nv-alphabet__link.is-active {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--nv-accent), var(--nv-accent-2));
+  color: #fff;
+}
+
+.dark .nv-alphabet__link.is-active {
+  color: #1b1626;
+}
+
+.nv-alphabet__letter {
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.nv-alphabet__count {
+  font-size: 0.55rem;
+  opacity: 0.75;
+}
+
+/* ---------- ناوبری حروف ---------- */
+
+.nv-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.nv-pager__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid var(--nv-line);
+  border-radius: 16px;
+  background: var(--nv-glass);
+  color: var(--foreground);
+  text-decoration: none;
+  backdrop-filter: var(--nv-blur);
+}
+
+.nv-pager__link small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.64rem;
+}
+
+.nv-pager__link strong {
+  font-size: 0.95rem;
+}
+
+.nv-pager__link span[aria-hidden] {
+  color: var(--nv-accent);
+}
+
+/* ---------- تقویم ---------- */
+
+.nv-cal {
+  position: relative;
+  margin-bottom: clamp(26px, 4vw, 44px);
+  padding: clamp(16px, 3vw, 30px);
+  border: 1px solid var(--nv-line);
+  border-radius: clamp(24px, 3vw, 34px);
+  background: linear-gradient(
+      165deg,
+      var(--nv-hero-1),
+      transparent 45%
+    ),
+    var(--nv-glass);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 24px 60px -38px rgba(35, 28, 46, 0.45);
+  backdrop-filter: var(--nv-blur);
+}
+
+.nv-cal__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.nv-cal__kicker {
+  color: var(--nv-accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.nv-cal__month {
+  margin-top: 2px;
+  color: var(--foreground);
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  font-weight: 800;
+}
+
+.nv-cal__month span {
+  color: var(--muted);
+  font-size: 0.78em;
+  font-weight: 700;
+}
+
+.nv-cal__systems,
+.nv-conv__systems {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+}
+
+.nv-cal__system,
+.nv-conv__system {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.nv-cal__system.is-active,
+.nv-conv__system.is-active {
+  background: linear-gradient(135deg, var(--nv-accent), var(--nv-accent-2));
+  color: #fff;
+  box-shadow: 0 6px 16px -8px rgba(35, 28, 46, 0.5);
+}
+
+.dark .nv-cal__system.is-active,
+.dark .nv-conv__system.is-active {
+  color: #1b1626;
+}
+
+.nv-cal__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.nv-cal__nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  color: var(--foreground);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.nv-cal__nav:hover {
+  border-color: var(--nv-accent);
+  transform: translateY(-1px);
+}
+
+.nv-cal__nav span {
+  color: var(--nv-accent);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.nv-cal__today-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1px solid var(--nv-line);
+  border-radius: 999px;
+  background: var(--nv-accent-soft);
+  color: var(--nv-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nv-cal__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 20px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.nv-cal__weekdays span {
+  color: var(--nv-accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.nv-cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 8px;
+  animation: nv-fade 0.32s ease both;
+}
+
+.nv-cal__cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 58px;
+  padding: 5px 2px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--surface) 64%, transparent);
+  color: var(--foreground);
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    background 0.18s ease;
+}
+
+@media (min-width: 640px) {
+  .nv-cal__cell {
+    min-height: 74px;
+    border-radius: 16px;
+  }
+}
+
+.nv-cal__cell:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--nv-accent) 45%, transparent);
+  background: var(--nv-accent-soft);
+}
+
+.nv-cal__cell:focus-visible {
+  outline: 2px solid var(--nv-accent);
+  outline-offset: 2px;
+}
+
+.nv-cal__cell--empty {
+  border-color: transparent;
+  background: transparent;
+  cursor: default;
+}
+
+.nv-cal__cell.is-today {
+  border-color: color-mix(in srgb, var(--nv-accent) 70%, transparent);
+  box-shadow: inset 0 0 0 1px var(--nv-accent-soft);
+}
+
+.nv-cal__cell.is-selected {
+  border-color: transparent;
+  background: linear-gradient(150deg, var(--nv-accent), var(--nv-accent-2));
+  color: #fff;
+  box-shadow: 0 10px 22px -12px rgba(35, 28, 46, 0.6);
+}
+
+.dark .nv-cal__cell.is-selected {
+  color: #1b1626;
+}
+
+.nv-cal__day {
+  font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.nv-cal__alts {
+  display: flex;
+  gap: 5px;
+  font-size: 0.55rem;
+  line-height: 1.4;
+  opacity: 0.78;
+}
+
+@media (min-width: 640px) {
+  .nv-cal__alts {
+    font-size: 0.62rem;
+  }
+}
+
+.nv-cal__alts span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.nv-cal__alts i {
+  font-style: normal;
+  opacity: 0.6;
+  font-size: 0.85em;
+}
+
+.nv-cal__legend {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.9;
+  text-align: center;
+}
+
+.nv-cal__selection {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid var(--nv-line);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+}
+
+.nv-cal__selection-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nv-cal__selection-title {
+  color: var(--nv-accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.nv-cal__selection-weekday {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.nv-cal__dates {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin: 0;
+}
+
+@media (min-width: 560px) {
+  .nv-cal__dates {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.nv-cal__dates div {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+}
+
+.nv-cal__dates dt {
+  color: var(--muted);
+  font-size: 0.64rem;
+  font-weight: 700;
+}
+
+.nv-cal__dates dd {
+  margin: 4px 0 0;
+  color: var(--foreground);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.nv-cal__source {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.66rem;
+  line-height: 1.9;
+}
+
+.nv-cal__source strong {
+  color: var(--foreground);
+}
+
+.nv-cal__error {
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid color-mix(in srgb, #b4553f 40%, var(--border));
+  border-radius: 18px;
+  background: color-mix(in srgb, #b4553f 8%, transparent);
+}
+
+.nv-cal__error strong {
+  color: var(--foreground);
+  font-size: 0.86rem;
+}
+
+.nv-cal__error p {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 2;
+}
+
+.nv-cal__skeleton {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.nv-cal__skeleton span {
+  height: 58px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  animation: nv-pulse 1.6s ease-in-out infinite;
+}
+
+.nv-cal__loading {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  text-align: center;
+}
+
+/* ---------- تبدیل تاریخ ---------- */
+
+.nv-conv {
+  margin-bottom: clamp(30px, 4vw, 48px);
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid var(--nv-line);
+  border-radius: clamp(24px, 3vw, 34px);
+  background: linear-gradient(165deg, var(--nv-hero-1), transparent 48%),
+    var(--nv-glass);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 22px 55px -36px rgba(35, 28, 46, 0.42);
+  backdrop-filter: var(--nv-blur);
+  scroll-margin-top: 96px;
+}
+
+.nv-conv__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nv-conv__kicker {
+  color: var(--nv-accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.nv-conv__title {
+  margin-top: 4px;
+  color: var(--foreground);
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-weight: 800;
+}
+
+.nv-conv__fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+@media (min-width: 520px) {
+  .nv-conv__fields {
+    grid-template-columns: 1fr 1.35fr 1fr;
+  }
+}
+
+.nv-field {
+  display: grid;
+  gap: 5px;
+}
+
+.nv-field > span {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.nv-field input,
+.nv-field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  color: var(--foreground);
+  font-size: 0.84rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.nv-field input:focus,
+.nv-field select:focus {
+  border-color: var(--nv-accent);
+}
+
+.nv-field small {
+  color: var(--muted);
+  font-size: 0.62rem;
+  opacity: 0.85;
+}
+
+.nv-conv__result {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid var(--nv-line);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  animation: nv-fade 0.3s ease both;
+}
+
+.nv-conv__result-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--nv-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.nv-conv__rows {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nv-conv__row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+}
+
+@media (min-width: 560px) {
+  .nv-conv__row {
+    grid-template-columns: 1.1fr 1.4fr auto;
+  }
+}
+
+.nv-conv__row.is-source {
+  border-color: color-mix(in srgb, var(--nv-accent) 40%, transparent);
+}
+
+.nv-conv__label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.nv-conv__badge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--nv-accent-soft);
+  color: var(--nv-accent);
+  font-size: 0.58rem;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.nv-conv__value {
+  color: var(--foreground);
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.nv-conv__copy {
+  justify-self: start;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--nv-accent);
+  font-size: 0.66rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.nv-conv__copy:hover {
+  background: var(--nv-accent-soft);
+}
+
+.nv-conv__foot {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.64rem;
+  line-height: 1.9;
+}
+
+.nv-conv__error {
+  margin-top: 14px;
+  color: #a2452f;
+  font-size: 0.74rem;
+  line-height: 1.9;
+}
+
+.dark .nv-conv__error {
+  color: #eb9d86;
+}
+
+/* ---------- مقاله و دستور پخت ---------- */
+
+.nv-article,
+.nv-recipe {
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.nv-article__head,
+.nv-recipe__head {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.nv-article__title,
+.nv-recipe__title {
+  color: var(--foreground);
+  font-size: clamp(1.45rem, 3vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.65;
+}
+
+.nv-article__summary,
+.nv-recipe__summary {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 2.1;
+}
+
+.nv-article__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.nv-article__media,
+.nv-recipe__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 22px;
+  overflow: hidden;
+  border: 1px solid var(--nv-line);
+  border-radius: 24px;
+  background: var(--surface);
+}
+
+.nv-article__image,
+.nv-recipe__image {
+  object-fit: cover;
+}
+
+.nv-recipe__intro {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 2.15;
+}
+
+.nv-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 8px 0 0;
+}
+
+@media (min-width: 640px) {
+  .nv-facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.nv-facts div {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 66%, transparent);
+  text-align: center;
+}
+
+.nv-facts dt {
+  color: var(--muted);
+  font-size: 0.64rem;
+}
+
+.nv-facts dd {
+  margin: 4px 0 0;
+  color: var(--foreground);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.nv-recipe__body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(20px, 3vw, 32px);
+  margin-top: 28px;
+}
+
+@media (min-width: 820px) {
+  .nv-recipe__body {
+    grid-template-columns: 300px 1fr;
+    align-items: start;
+  }
+}
+
+.nv-ingredients,
+.nv-steps {
+  padding: 20px;
+  border: 1px solid var(--nv-line);
+  border-radius: 22px;
+  background: var(--nv-glass);
+  backdrop-filter: var(--nv-blur);
+}
+
+.nv-ingredients h2,
+.nv-steps h2,
+.nv-recipe__tips h2,
+.nv-nutrition h2,
+.nv-references h2 {
+  color: var(--foreground);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.nv-ingredients__group + .nv-ingredients__group {
+  margin-top: 14px;
+}
+
+.nv-ingredients__group h3 {
+  color: var(--nv-accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.nv-ingredients ul,
+.nv-recipe__tips ul,
+.nv-references ul {
+  display: grid;
+  gap: 7px;
+  margin: 10px 0 0;
+  padding-inline-start: 18px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.95;
+}
+
+.nv-ingredients li::marker,
+.nv-recipe__tips li::marker {
+  color: var(--nv-accent);
+}
+
+.nv-steps ol {
+  display: grid;
+  gap: 14px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nv-steps li {
+  display: flex;
+  gap: 10px;
+}
+
+.nv-steps__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  background: var(--nv-accent-soft);
+  color: var(--nv-accent);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.nv-steps li p {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 2.05;
+}
+
+.nv-recipe__tips,
+.nv-nutrition,
+.nv-references {
+  margin-top: 26px;
+  padding: 20px;
+  border: 1px solid var(--nv-line);
+  border-radius: 22px;
+  background: var(--nv-glass);
+  backdrop-filter: var(--nv-blur);
+}
+
+.nv-nutrition dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  margin: 12px 0 0;
+}
+
+.nv-nutrition div {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.nv-nutrition dt {
+  color: var(--muted);
+  font-size: 0.64rem;
+}
+
+.nv-nutrition dd {
+  margin: 3px 0 0;
+  color: var(--foreground);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.nv-nutrition__note {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  line-height: 1.9;
+}
+
+.nv-source {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.nv-references a {
+  color: var(--nv-accent);
+}
+
+/* ---------- قابلیت‌های هوش مصنوعی ---------- */
+
+.nv-caps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 14px;
+}
+
+.nv-cap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px;
+  border: 1px solid var(--nv-line);
+  border-radius: 22px;
+  background: var(--nv-glass);
+  color: var(--foreground);
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  backdrop-filter: var(--nv-blur);
+  transition:
+    transform 0.28s ease,
+    border-color 0.28s ease;
+}
+
+.nv-cap--active:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--nv-accent) 45%, transparent);
+}
+
+.nv-cap--soon {
+  border-style: dashed;
+  opacity: 0.82;
+}
+
+.nv-cap__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: var(--nv-accent-soft);
+  color: var(--nv-accent);
+}
+
+.nv-cap__status {
+  position: absolute;
+  top: 20px;
+  inset-inline-end: 20px;
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.6rem;
+  font-weight: 700;
+}
+
+.nv-cap__status--active {
+  border-color: transparent;
+  background: var(--nv-accent-soft);
+  color: var(--nv-accent);
+}
+
+.nv-cap__title {
+  color: var(--foreground);
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.85;
+}
+
+.nv-cap__text {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 2.05;
+}
+
+.nv-cap__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 10px;
+  color: var(--nv-accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+/* ---------- مراحل هوش مصنوعی ---------- */
+
+.nv-steps-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nv-step {
+  position: relative;
+  padding: 20px;
+  border: 1px solid var(--nv-line);
+  border-radius: 20px;
+  background: var(--nv-glass);
+  backdrop-filter: var(--nv-blur);
+}
+
+.nv-step__num {
+  color: var(--nv-accent);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  opacity: 0.75;
+}
+
+.nv-step h3 {
+  margin-top: 6px;
+  color: var(--foreground);
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.nv-step p {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 2;
+}
+
+/* ---------- آزمون ---------- */
+
+.nv-test {
+  margin-top: 18px;
+}
+
+.nv-test__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.nv-test__progress {
+  height: 6px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+}
+
+.nv-test__progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--nv-accent), var(--nv-accent-2));
+  transition: width 0.3s ease;
+}
+
+.nv-test__questions {
+  display: grid;
+  gap: 14px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nv-test__question {
+  padding: 18px;
+  border: 1px solid var(--nv-line);
+  border-radius: 20px;
+  background: var(--nv-glass);
+  backdrop-filter: var(--nv-blur);
+}
+
+.nv-test__text {
+  color: var(--foreground);
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 2;
+}
+
+.nv-test__text span {
+  color: var(--nv-accent);
+}
+
+.nv-test__options {
+  display: grid;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.nv-test__option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.nv-test__option:hover {
+  border-color: var(--nv-accent);
+}
+
+.nv-test__option.is-checked {
+  border-color: color-mix(in srgb, var(--nv-accent) 55%, transparent);
+  background: var(--nv-accent-soft);
+  color: var(--foreground);
+}
+
+.nv-test__option input {
+  accent-color: var(--nv-accent);
+}
+
+.nv-test__submit {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.nv-test__note {
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.9;
+}
+
+.nv-test-result {
+  margin-top: 20px;
+  padding: 24px;
+  border: 1px solid var(--nv-line);
+  border-radius: 24px;
+  background: linear-gradient(150deg, var(--nv-accent-soft), transparent 70%),
+    var(--nv-glass);
+  backdrop-filter: var(--nv-blur);
+}
+
+.nv-test-result__kicker {
+  color: var(--nv-accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.nv-test-result__title {
+  margin-top: 4px;
+  color: var(--foreground);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.nv-test-result__score {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.nv-test-result__text {
+  margin-top: 10px;
+  color: var(--foreground);
+  font-size: 0.85rem;
+  line-height: 2.1;
+}
+
+.nv-test-result__note {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  line-height: 1.9;
+}
+
+.nv-test-result__actions {
+  margin-top: 16px;
+}
+
+/* ---------- انیمیشن‌ها ---------- */
+
+@keyframes nv-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nv-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nv-float {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-14px, 16px, 0) scale(1.06);
+  }
+}
+
+@keyframes nv-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-page *,
+  .nv-page *::before,
+  .nv-page *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .nv-hero__orb {
+    animation: none;
+  }
+
+  .nv-hero__content > * {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .nv-hero {
+    padding-inline: 16px;
+  }
+
+  .nv-cal {
+    padding-inline: 11px;
+  }
+
+  .nv-cal__grid {
+    gap: 3px;
+  }
+
+  .nv-cal__cell {
+    min-height: 52px;
+    border-radius: 10px;
+  }
+
+  .nv-cal__alts {
+    gap: 3px;
+    font-size: 0.5rem;
+  }
+
+  .nv-cal__nav {
+    padding: 7px 9px;
+    font-size: 0.66rem;
+  }
+}
+
+/* =====================================================================
+   لایه‌ی جوی و عمق بصری هر بخش
+   هر بخش هاله، بافت و الگوی خودش را دارد؛ همه با پیشوند nv- و بدون
+   دست‌زدن به پس‌زمینه‌ی سراسری سایت.
+   ===================================================================== */
+
+.nv-page {
+  overflow: clip;
+  padding-bottom: 4px;
+}
+
+.nv-page::before {
+  content: "";
+  position: absolute;
+  inset: -90px -160px 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 60% 45% at 78% 2%,
+      var(--nv-accent-soft),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 55% 40% at 12% 32%,
+      var(--nv-hero-3),
+      transparent 72%
+    );
+  opacity: 0.85;
+}
+
+.nv-page::after {
+  content: "";
+  position: absolute;
+  inset: 0 -160px 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: radial-gradient(
+    currentColor 0.7px,
+    transparent 0.8px
+  );
+  background-size: 34px 34px;
+  color: var(--nv-accent);
+  opacity: 0.16;
+  mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    rgba(0, 0, 0, 0.35) 22%,
+    transparent 45%
+  );
+}
+
+/* تقویم: آسمان و ستاره‌ها */
+.nv-page--calendar::before {
+  background:
+    radial-gradient(
+      ellipse 55% 42% at 82% 0%,
+      rgba(201, 164, 92, 0.26),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 60% 45% at 10% 18%,
+      rgba(108, 90, 148, 0.22),
+      transparent 72%
+    );
+}
+
+.nv-page--calendar::after {
+  background-image:
+    radial-gradient(circle at 18% 22%, currentColor 1px, transparent 1.6px),
+    radial-gradient(circle at 62% 8%, currentColor 0.8px, transparent 1.4px),
+    radial-gradient(circle at 88% 34%, currentColor 1.2px, transparent 1.8px),
+    radial-gradient(circle at 38% 52%, currentColor 0.7px, transparent 1.2px);
+  background-size:
+    220px 220px,
+    280px 280px,
+    340px 340px,
+    180px 180px;
+  mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    rgba(0, 0, 0, 0.5) 18%,
+    transparent 42%
+  );
+  opacity: 0.55;
+}
+
+/* آشپزی: بافت گرم و طبیعی */
+.nv-page--cooking::before {
+  background:
+    radial-gradient(
+      ellipse 50% 38% at 84% 0%,
+      rgba(224, 160, 92, 0.3),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 55% 42% at 8% 24%,
+      rgba(150, 156, 94, 0.2),
+      transparent 72%
+    );
+}
+
+.nv-page--cooking::after {
+  background-image:
+    radial-gradient(circle at 24% 18%, currentColor 1.1px, transparent 1.7px),
+    radial-gradient(circle at 70% 40%, currentColor 0.9px, transparent 1.5px);
+  background-size:
+    160px 160px,
+    240px 240px;
+  opacity: 0.2;
+}
+
+/* روان‌شناسی: هاله‌های آرام و ارگانیک */
+.nv-page--psychology::before {
+  background:
+    radial-gradient(
+      ellipse 58% 46% at 50% -6%,
+      rgba(126, 176, 160, 0.22),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 48% 36% at 90% 20%,
+      rgba(142, 156, 198, 0.2),
+      transparent 74%
+    );
+}
+
+.nv-page--psychology::after {
+  display: none;
+}
+
+/* تعبیر خواب: مه و ستاره */
+.nv-page--dream::before {
+  background:
+    radial-gradient(
+      ellipse 62% 48% at 50% -8%,
+      rgba(140, 118, 200, 0.32),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 46% 34% at 90% 16%,
+      rgba(196, 150, 190, 0.24),
+      transparent 74%
+    );
+}
+
+.nv-page--dream::after {
+  background-image:
+    radial-gradient(circle at 12% 16%, currentColor 1px, transparent 1.6px),
+    radial-gradient(circle at 44% 6%, currentColor 0.8px, transparent 1.3px),
+    radial-gradient(circle at 76% 24%, currentColor 1.2px, transparent 1.8px),
+    radial-gradient(circle at 92% 44%, currentColor 0.7px, transparent 1.2px);
+  background-size:
+    190px 190px,
+    260px 260px,
+    310px 310px,
+    150px 150px;
+  opacity: 0.6;
+}
+
+/* هوش مصنوعی: شبکه‌ی تکنولوژیک ظریف */
+.nv-page--ai::before {
+  background:
+    radial-gradient(
+      ellipse 55% 40% at 78% 0%,
+      rgba(104, 196, 206, 0.24),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 38% at 14% 20%,
+      rgba(140, 120, 210, 0.24),
+      transparent 72%
+    );
+}
+
+.nv-page--ai::after {
+  background-image:
+    linear-gradient(to left, currentColor 1px, transparent 1px),
+    linear-gradient(to bottom, currentColor 1px, transparent 1px);
+  background-size: 58px 58px;
+  opacity: 0.09;
+  mask-image: radial-gradient(
+    ellipse 75% 55% at 60% 0%,
+    #000 0%,
+    transparent 70%
+  );
+}
+
+/* ---------- کارت‌های تصویری ---------- */
+
+.nv-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 16px;
+}
+
+.nv-media-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--nv-line);
+  border-radius: 24px;
+  background: var(--nv-glass);
+  color: var(--foreground);
+  text-decoration: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 14px 34px -26px rgba(35, 28, 46, 0.5);
+  backdrop-filter: var(--nv-blur);
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s ease,
+    border-color 0.32s ease;
+}
+
+.nv-media-card:hover {
+  transform: translateY(-5px);
+  border-color: color-mix(in srgb, var(--nv-accent) 42%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 28px 50px -30px rgba(35, 28, 46, 0.55);
+}
+
+.nv-media-card:active {
+  transform: translateY(-2px) scale(0.995);
+}
+
+.nv-media-card:focus-visible {
+  outline: 2px solid var(--nv-accent);
+  outline-offset: 3px;
+}
+
+.nv-media-card__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 25%, var(--nv-accent-soft), transparent 70%),
+    color-mix(in srgb, var(--surface) 80%, transparent);
+}
+
+.nv-media-card__image {
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nv-media-card:hover .nv-media-card__image {
+  transform: scale(1.06);
+}
+
+.nv-media-card__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(26, 20, 38, 0.12) 0%,
+    transparent 34%,
+    rgba(26, 20, 38, 0.12) 100%
+  );
+}
+
+.nv-media-card__kind {
+  position: absolute;
+  top: 14px;
+  inset-inline-start: 14px;
+  padding: 5px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  background: rgba(26, 20, 38, 0.36);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 600;
+  backdrop-filter: blur(10px) saturate(150%);
+}
+
+.nv-media-card__glyph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--nv-accent);
+  opacity: 0.6;
+}
+
+.nv-media-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px 18px;
+}
+
+.nv-media-card__title {
+  color: var(--foreground);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.8;
+}
+
+.nv-media-card__text {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.95;
+}
+
+.nv-media-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.nv-media-card__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nv-media-card__dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.nv-media-card__cta {
+  margin-top: 6px;
+  color: var(--nv-accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+/* ---------- بهبود خوانایی ---------- */
+
+.nv-hero__lead {
+  font-size: clamp(0.9rem, 1.3vw, 1.02rem);
+}
+
+.nv-head__lead {
+  font-size: 0.95rem;
+}
+
+.nv-cat__text {
+  font-size: 0.82rem;
+}
+
+.nv-trail__item small {
+  font-size: 0.78rem;
+}
+
+.nv-note__body p {
+  font-size: 0.84rem;
+}
+
+.nv-prose p {
+  font-size: 0.92rem;
+}
+
+.nv-prose li {
+  font-size: 0.9rem;
+}
+
+.nv-empty__text {
+  font-size: 0.86rem;
+}
+
+.nv-cal__alts {
+  letter-spacing: 0;
+}
+
+.nv-article__summary,
+.nv-recipe__summary {
+  font-size: 0.95rem;
+}
+
+/* ---------- ظاهر شدن هنگام اسکرول ---------- */
+
+@keyframes nv-view-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .nv-page
+      :is(.nv-head, .nv-block, .nv-feature, .nv-trail, .nv-paths, .nv-alphabet) {
+      animation: nv-view-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 2% entry 55%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-media-card,
+  .nv-media-card__image {
+    transition: none !important;
+  }
+}
+
+/* ---------- واکنش‌گرا ---------- */
+
+@media (min-width: 1024px) {
+  .nv-hero__content {
+    max-width: 820px;
+  }
+
+  .nv-cal__cell {
+    min-height: 82px;
+  }
+
+  .nv-cats {
+    gap: 18px;
+  }
+
+  .nv-cat {
+    min-height: 210px;
+    padding: 24px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .nv-hero {
+    padding-block: 64px;
+  }
+
+  .nv-cal {
+    padding: 34px;
+  }
+
+  .nv-card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .nv-page::before {
+    inset-inline: -60px;
+  }
+
+  .nv-page::after {
+    inset-inline: -60px;
+  }
+
+  .nv-hero {
+    border-radius: 22px;
+  }
+
+  .nv-hero__ring {
+    opacity: 0.3;
+  }
+
+  .nv-article__title,
+  .nv-recipe__title {
+    font-size: 1.45rem;
+  }
+
+  .nv-conv__head {
+    align-items: flex-start;
+  }
+
+  .nv-cal__toolbar {
+    gap: 6px;
+  }
+
+  .nv-cal__selection {
+    padding: 13px;
+  }
+}
+
+@media (max-width: 400px) {
+  .nv-cal__system,
+  .nv-conv__system {
+    padding: 6px 10px;
+    font-size: 0.68rem;
+  }
+
+  .nv-cal__today-button {
+    padding: 7px 11px;
+    font-size: 0.68rem;
+  }
+
+  .nv-alphabet__grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* چیدمان تحریریه‌ای: حداکثر سه ستون کارت دسته‌بندی در دسکتاپ */
+@media (min-width: 1024px) {
+  .nv-cats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .nv-cats--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .nv-caps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .nv-cap {
+    padding: 26px;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1180px) {
+  .nv-cats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- خوانایی و چیدمان ردیف تبدیل در موبایل ---------- */
+
+.nv-prose p {
+  font-size: 0.98rem;
+  line-height: 2.15;
+}
+
+.nv-prose li {
+  font-size: 0.94rem;
+}
+
+.nv-note__body p {
+  font-size: 0.88rem;
+}
+
+.nv-conv__value {
+  font-size: 0.95rem;
+}
+
+.nv-index__body small {
+  font-size: 0.78rem;
+}
+
+.nv-media-card__text {
+  font-size: 0.84rem;
+}
+
+@media (max-width: 559px) {
+  .nv-conv__row {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "label copy"
+      "value value";
+    row-gap: 8px;
+  }
+
+  .nv-conv__label {
+    grid-area: label;
+  }
+
+  .nv-conv__value {
+    grid-area: value;
+    font-size: 1rem;
+  }
+
+  .nv-conv__copy {
+    grid-area: copy;
+    justify-self: end;
+  }
+}

@@ -9,14 +9,14 @@ type FeatureKind =
   | "cooking";
 
 const FEATURES: { kind: FeatureKind; title: string; subtitle: string; href: string }[] = [
-  { kind: "dream", title: "تعبیر خواب", subtitle: "کشف معنای رویاها", href: "#dream" },
-  { kind: "hafez", title: "فال حافظ", subtitle: "شعر و تفسیر", href: "#hafez" },
-  { kind: "tarot", title: "فال تاروت", subtitle: "پیام کارت‌ها", href: "#tarot" },
-  { kind: "ai", title: " نیلوا‌مون", subtitle: "هوش مصنوعی هوشمند تو", href: "#nilva-ai" },
-  { kind: "coffee", title: "فال قهوه", subtitle: "راز نقش‌های فنجان", href: "#coffee" },
-  { kind: "symbols", title: "نمادها", subtitle: "دنیای نشانه‌ها", href: "#symbols-atlas" },
-  { kind: "psychology", title: "روانشناسی", subtitle: "سفری به دنیای درون", href: "#psychology" },
-  { kind: "cooking", title: "آشپزی ", subtitle: "طعم‌های کوچک خانه", href: "#cooking" },
+  { kind: "dream", title: "تعبیر خواب", subtitle: "کشف معنای رویاها", href: "/tabir-khab" },
+  { kind: "hafez", title: "فال حافظ", subtitle: "شعر و تفسیر", href: "/fal/hafez" },
+  { kind: "tarot", title: "فال تاروت", subtitle: "پیام کارت‌ها", href: "/fal/tarot" },
+  { kind: "ai", title: " نیلوا‌مون", subtitle: "هوش مصنوعی هوشمند تو", href: "/tabir-khab" },
+  { kind: "coffee", title: "فال قهوه", subtitle: "راز نقش‌های فنجان", href: "/fal/coffee" },
+  { kind: "symbols", title: "نمادها", subtitle: "دنیای نشانه‌ها", href: "/#symbols-atlas" },
+  { kind: "psychology", title: "روانشناسی", subtitle: "سفری به دنیای درون", href: "/psychology" },
+  { kind: "cooking", title: "آشپزی ", subtitle: "طعم‌های کوچک خانه", href: "/cooking" },
 ];
 
 /* ستاره‌های آسمان: x و y بر حسب درصد، اندازه، تأخیر و مدت چشمک */
@@ -451,7 +451,7 @@ export default function Hero() {
           </p>
 
           <div className="hero-v3__actions">
-            <a href="#experiences" className="hero-button">
+            <a href="/fal" className="hero-button">
               شروع تجربه
               <span aria-hidden="true">←</span>
             </a>

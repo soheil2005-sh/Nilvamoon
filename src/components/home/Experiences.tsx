@@ -4,8 +4,7 @@ import type { CSSProperties, ReactElement } from "react";
 type FeaturedKind = "hafez" | "tarot" | "coffee" | "istikhara";
 type MiniKind = "candle" | "tea" | "love" | "daily" | "birth";
 
-/* لینک ورود به خدمات. فعلاً همه به ربات تلگرام می‌روند. */
-const BOT_URL = "https://t.me/nilvamoonBot";
+/* هر کارت به صفحه‌ی اختصاصی خودش در سایت لینک شده است. */
 
 /* مسیر همه‌ی عکس‌ها: public/images/experiences/ */
 const IMG = {
@@ -44,7 +43,7 @@ const featured: {
   {
     id: "hafez",
     kind: "hafez",
-    href: BOT_URL,
+    href: "/fal/hafez",
     image: IMG.hafez,
     alt: "فال حافظ آنلاین",
     note: "یک غزل، چند لایه معنا",
@@ -57,7 +56,7 @@ const featured: {
   {
     id: "tarot",
     kind: "tarot",
-    href: BOT_URL,
+    href: "/fal/tarot",
     image: IMG.tarot,
     alt: "فال تاروت آنلاین",
     note: "هر کارت، نشانه‌ای از زندگی تو",
@@ -70,7 +69,7 @@ const featured: {
   {
     id: "coffee",
     kind: "coffee",
-    href: BOT_URL,
+    href: "/fal/coffee",
     image: IMG.coffee,
     alt: "فال قهوه آنلاین",
     note: "تفسیر فنجان قهوه‌ات، نیت تو",
@@ -83,7 +82,7 @@ const featured: {
   {
     id: "istikhara",
     kind: "istikhara",
-    href: BOT_URL,
+    href: "/fal/istikhara",
     image: IMG.istikhara,
     alt: "استخاره با قرآن آنلاین",
     note: "آرامش الهی در لحظه‌ی تردید",
@@ -109,7 +108,7 @@ const minis: {
   {
     id: "daily",
     kind: "daily",
-    href: BOT_URL,
+    href: "/fal/daily",
     image: IMG.daily,
     alt: "فال روزانه آنلاین",
     title: "فال روزانه",
@@ -119,7 +118,7 @@ const minis: {
   {
     id: "love",
     kind: "love",
-    href: BOT_URL,
+    href: "/fal/love",
     image: IMG.love,
     alt: "فال عشق آنلاین",
     title: "فال عشق",
@@ -129,7 +128,7 @@ const minis: {
   {
     id: "birth",
     kind: "birth",
-    href: BOT_URL,
+    href: "/fal/birth-month",
     image: IMG.birth,
     alt: "فال ماه تولد",
     title: "فال ماه تولد",
@@ -139,7 +138,7 @@ const minis: {
   {
     id: "candle",
     kind: "candle",
-    href: BOT_URL,
+    href: "/fal/candle",
     image: IMG.candle,
     alt: "فال شمع آنلاین",
     title: "فال شمع",
@@ -149,7 +148,7 @@ const minis: {
   {
     id: "tea",
     kind: "tea",
-    href: BOT_URL,
+    href: "/fal/tea",
     image: IMG.tea,
     alt: "فال چای آنلاین",
     title: "فال چای آنلاین",
@@ -562,7 +561,7 @@ export default function Experiences() {
               <li>تفسیر خواب‌های تکراری</li>
             </ul>
 
-            <a className="exp-cta" href={BOT_URL} target="_blank" rel="noopener noreferrer">
+            <a className="exp-cta" href="/tabir-khab">
               شروع تعبیر خواب
 <svg
   viewBox="0 0 24 24"
@@ -651,7 +650,7 @@ export default function Experiences() {
                       ))}
                     </ul>
 
-                    <a className="exp-cta" href={item.href} target="_blank" rel="noopener noreferrer">
+                    <a className="exp-cta" href={item.href}>
                       {item.cta}
 <svg
   viewBox="0 0 24 24"
@@ -716,7 +715,7 @@ export default function Experiences() {
                     </div>
 
                     <p className="exp-desc">{item.description}</p>
-                    <a className="exp-cta" href={item.href} target="_blank" rel="noopener noreferrer">
+                    <a className="exp-cta" href={item.href}>
                       {`ورود به ${item.title}`}
 <svg
   viewBox="0 0 24 24"

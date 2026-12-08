@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./fortunes.css";
+import "./sections.css";
 import { SITE_NAME_EN, SITE_URL, IS_LIVE } from "@/lib/site";
 
 const iranSans = localFont({

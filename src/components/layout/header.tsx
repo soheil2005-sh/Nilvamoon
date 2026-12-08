@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 function MenuIcon() {
@@ -55,23 +56,33 @@ function BrandMoon() {
 }
 
 /*
-  آیتم‌های منو.
-  «تقویم» عمداً به لینک تبدیل نشده است: صفحه‌ی مستقل /calendar هنوز ساخته
-  نشده و لینک‌دادن به آن کاربر را به صفحه‌ی ۴۰۴ می‌فرستد. وقتی صفحه اضافه شد،
-  کافی است soon را از این آیتم حذف کنید تا خودِ <a href="/calendar"> رندر شود.
+  آیتم‌های منو. همه‌ی مقصدها به مسیرهای موجود سایت اشاره می‌کنند؛ مقصدهای
+  بخشی روی صفحه‌ی اصلی با «/#...» نوشته شده‌اند تا از هر صفحه‌ای باز شوند.
 */
-const NAV_ITEMS: { label: string; href: string; soon?: boolean }[] = [
-  { label: "خانه", href: "#home" },
-  { label: "فال و تجربه‌ها", href: "#experiences" },
-  { label: "تعبیر خواب", href: "#dream" },
-  { label: "اطلس نمادها", href: "#symbols-atlas" },
-  { label: "روان‌شناسی و خودشناسی", href: "#psychology" },
-  { label: "دنیای خواب و نمادها", href: "#dreams" },
-  { label: "سبک زندگی و آشپزی", href: "#cooking" },
-  { label: "مجله نیلوا‌مون", href: "#journal" },
-  { label: "تقویم نیلوا‌مون", href: "/calendar", soon: true },
-  { label: "درباره ما", href: "#about" },
-  { label: "ارتباط با ما", href: "#contact" },
+const NAV_ITEMS: { label: string; href: string }[] = [
+  { label: "خانه", href: "/" },
+  { label: "فال و تجربه‌ها", href: "/fal" },
+  { label: "فال حافظ", href: "/fal/hafez" },
+  { label: "فال تاروت", href: "/fal/tarot" },
+  { label: "فال قهوه", href: "/fal/coffee" },
+  { label: "فال شمع", href: "/fal/candle" },
+  { label: "فال چای", href: "/fal/tea" },
+  { label: "فال روزانه", href: "/fal/daily" },
+  { label: "فال عشق", href: "/fal/love" },
+  { label: "فال ماه تولد", href: "/fal/birth-month" },
+  { label: "استخاره", href: "/fal/istikhara" },
+  { label: "تعبیر خواب", href: "/tabir-khab" },
+  { label: "کتابخانه‌ی تعبیر خواب", href: "/tabir-khab/library" },
+  { label: "هوش مصنوعی نیلوا‌مون", href: "/ai" },
+  { label: "اطلس نمادها", href: "/#symbols-atlas" },
+  { label: "روان‌شناسی و خودشناسی", href: "/psychology" },
+  { label: "آزمون‌های روان‌شناسی", href: "/psychology/tests" },
+  { label: "آشپزی و دستور پخت", href: "/cooking" },
+  { label: "مجله نیلوا‌مون", href: "/magazine" },
+  { label: "تقویم سه‌گانه", href: "/calendar" },
+  { label: "تبدیل تاریخ", href: "/calendar/tabdil-tarikh" },
+  { label: "درباره ما", href: "/#about" },
+  { label: "ارتباط با ما", href: "/#contact" },
 ];
 
 
@@ -79,103 +90,127 @@ const SEARCH_ITEMS = [
   {
     title: "تعبیر خواب با هوش مصنوعی",
     description: "تعبیر خواب فارسی، نمادها و خواب‌های تکراری",
-    href: "#dream",
+    href: "/tabir-khab",
     keywords: "خواب رویا تعبیر رویا معبر امام صادق حضرت یوسف رؤیا",
   },
   {
     title: "هوش مصنوعی نیلوا‌مون",
-    description: "همراه هوشمند نیلوا‌مون",
-    href: "#nilva-ai",
-    keywords: "ai هوش مصنوعی دستیار هوشمند",
+    description: "قابلیت‌ها و تجربه‌های هوش مصنوعی",
+    href: "/ai",
+    keywords: "ai هوش مصنوعی دستیار هوشمند نیلوا",
+  },
+  {
+    title: "کتابخانه‌ی تعبیر خواب",
+    description: "نمادهای خواب بر اساس حروف الفبا و موضوع",
+    href: "/tabir-khab/library",
+    keywords: "کتابخانه نماد خواب حروف الفبا تعبیر",
+  },
+  {
+    title: "تقویم سه‌گانه",
+    description: "تاریخ امروز در تقویم شمسی، قمری و میلادی",
+    href: "/calendar",
+    keywords: "تقویم شمسی قمری میلادی تاریخ امروز",
+  },
+  {
+    title: "تبدیل تاریخ",
+    description: "تبدیل تاریخ شمسی به میلادی و قمری",
+    href: "/calendar/tabdil-tarikh",
+    keywords: "تبدیل تاریخ شمسی میلادی قمری",
+  },
+  {
+    title: "آزمون‌های روان‌شناسی",
+    description: "ساختار و معیارهای آزمون‌های معتبر",
+    href: "/psychology/tests",
+    keywords: "آزمون تست روانشناسی افسردگی اضطراب",
   },
   {
     title: "فال حافظ",
     description: "فال حافظ همراه شعر و تفسیر",
-    href: "#hafez",
+    href: "/fal/hafez",
     keywords: "حافظ شعر غزل دیوان نیت",
   },
   {
     title: "فال تاروت",
     description: "کشف پیام کارت‌های تاروت",
-    href: "#tarot",
+    href: "/fal/tarot",
     keywords: "تاروت کارت پیشگویی عشق آینده",
   },
   {
     title: "فال قهوه",
     description: "تعبیر نقش‌های فنجان قهوه",
-    href: "#coffee",
+    href: "/fal/coffee",
     keywords: "قهوه فنجان نقش ته نشین",
   },
   {
     title: "استخاره قرآنی",
     description: "تجربه استخاره و راهنمایی قرآنی",
-    href: "#istikhara",
+    href: "/fal/istikhara",
     keywords: "استخاره قرآن قرآنی",
   },
   {
     title: "فال روزانه",
     description: "پیام و فال روزانه",
-    href: "#daily",
+    href: "/fal/daily",
     keywords: "روزانه امروز طالع روز",
   },
   {
     title: "فال عشق",
     description: "دنیای احساسات و روابط",
-    href: "#love",
+    href: "/fal/love",
     keywords: "عشق عاشقانه رابطه احساسات",
   },
   {
     title: "ماه تولد",
     description: "ویژگی‌ها و نشانه‌های ماه تولد",
-    href: "#birth",
+    href: "/fal/birth-month",
     keywords: "ماه تولد برج طالع بینی شخصیت",
   },
   {
     title: "فال شمع",
     description: "نمادها و نشانه‌های شمع",
-    href: "#candle",
+    href: "/fal/candle",
     keywords: "شمع آتش فال شمع",
   },
   {
     title: "فال چای",
     description: "خواندن نشانه‌های فنجان چای",
-    href: "#tea",
+    href: "/fal/tea",
     keywords: "چای فنجان نقش",
   },
   {
     title: "روان‌شناسی و خودشناسی",
     description: "مقالات روان‌شناسی و شناخت خود",
-    href: "#psychology",
+    href: "/psychology",
     keywords: "روانشناسی خودشناسی ذهن شخصیت رشد فردی",
   },
   {
     title: "روابط و احساسات",
     description: "شناخت روابط و دنیای عاطفی",
-    href: "#relationships",
+    href: "/psychology",
     keywords: "رابطه عاطفی احساسات عشق ارتباط",
   },
   {
     title: "آشپزی و سبک زندگی",
     description: "دنیای آشپزی و تجربه‌های روزمره",
-    href: "#cooking",
+    href: "/cooking",
     keywords: "آشپزی غذا دستور پخت سبک زندگی خانه",
   },
   {
     title: "دانشنامه نمادها",
     description: "شناخت ریشه و مفهوم نمادها",
-    href: "#symbols-atlas",
+    href: "/#symbols-atlas",
     keywords: "نماد نشانه اطلس نمادشناسی معنی سمبل",
   },
   {
     title: "مجله نیلوا‌مون",
     description: "مطالب تازه، یادگیری و سبک زندگی",
-    href: "#journal",
+    href: "/magazine",
     keywords: "مجله مقاله مطالب تازه یادگیری",
   },
   {
     title: "درباره نیلوا‌مون",
     description: "آشنایی با دنیای نیلوا‌مون",
-    href: "#about",
+    href: "/#about",
     keywords: "درباره ما معرفی نیلوا مون",
   },
 ];
@@ -276,11 +311,11 @@ const searchResults =
           </button>
         </div>
 
-        <a href="#home" className="brand" aria-label="NilvaMoon - خانه">
+        <Link href="/" className="brand" aria-label="NilvaMoon - خانه">
           <BrandMoon />
           <span className="brand-name">NilvaMoon</span>
           <span className="brand-caption">A LITTLE MAGIC WITHIN</span>
-        </a>
+        </Link>
 
         <div className="header-side header-right">
           <button
@@ -309,8 +344,8 @@ const searchResults =
         {menuOpen && (
   <nav className="header-dropdown" aria-label="منوی اصلی">
     <div className="menu-heading">
-      <a
-        href="#home"
+      <Link
+        href="/"
         className="brand brand--menu"
         aria-label="NilvaMoon - خانه"
         onClick={() => setMenuOpen(false)}
@@ -318,29 +353,18 @@ const searchResults =
         <BrandMoon />
         <span className="brand-name">NilvaMoon</span>
         <span className="brand-caption">A LITTLE MAGIC WITHIN</span>
-      </a>
+      </Link>
       <small className="menu-tagline">هر گوشه، یک تجربه‌ی تازه</small>
     </div>
 
     <div className="menu-links">
-      {NAV_ITEMS.map((item) =>
-        item.soon ? (
-          <span
-            key={item.label}
-            className="menu-soon"
-            aria-disabled="true"
-            title="این بخش به‌زودی به نیلوا‌مون اضافه می‌شود"
-          >
-            <span>{item.label}</span>
-            <small>به‌زودی</small>
-          </span>
-        ) : (
-          <a
-            key={item.label}
-            href={item.href}
-            onClick={() => setMenuOpen(false)}
-          >
-            <span>{item.label}</span>
+      {NAV_ITEMS.map((item) => (
+        <a
+          key={item.label}
+          href={item.href}
+          onClick={() => setMenuOpen(false)}
+        >
+          <span>{item.label}</span>
 <span className="menu-link-arrow" aria-hidden="true">
   <svg viewBox="0 0 24 24" width="16" height="16" fill="none">
     <path
@@ -352,8 +376,7 @@ const searchResults =
     />
   </svg>
 </span>          </a>
-        )
-      )}
+      ))}
     </div>
   </nav>
 )}
@@ -366,7 +389,7 @@ const searchResults =
     onSubmit={(event) => {
       event.preventDefault();
       if (searchResults.length > 0) {
-        window.location.hash = searchResults[0].href;
+        window.location.href = searchResults[0].href;
         setSearchOpen(false);
         setSearchQuery("");
       }
@@ -410,7 +433,7 @@ const searchResults =
           {searchResults.map((item) => (
             <a
               href={item.href}
-              key={item.href}
+              key={item.title}
               className="search-result-item"
               onClick={() => {
                 setSearchOpen(false);
