@@ -1,17 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
-import DreamAlphabet from "@/components/dream/DreamAlphabet";
-import JsonLd from "@/components/sections/JsonLd";
-import { SectionBanner, SectionEmpty, SectionTrail } from "@/components/sections/SectionParts";
-import FortunePageShell from "@/components/fortune/shared/FortunePageShell";
+import DreamCategoryArchive from "@/components/dream/DreamCategoryArchive";
 import {
   dreamCategories,
   symbolsByCategory,
 } from "@/data/dream-library";
 import { faNumber } from "@/lib/calendar";
-import { breadcrumbJsonLd, webPageJsonLd } from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{ category: string }>;
@@ -21,110 +16,65 @@ export function generateStaticParams() {
   return dreamCategories.map((category) => ({ category: category.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { category: slug } = await params;
   const category = dreamCategories.find((item) => item.slug === slug);
 
   if (!category) return {};
 
+  const count = symbolsByCategory(category.slug).length;
   const title = `تعبیر خواب ${category.title}`;
+  const description = count
+    ? `نمادهای خواب مرتبط با ${category.title}؛ ${faNumber(
+        count
+      )} نماد در کتابخانه‌ی تعبیر خواب نیلوا‌مون با تصویر و صفحه‌ی مستقل.`
+    : `آرشیو ${category.title} در کتابخانه‌ی تعبیر خواب نیلوا‌مون؛ این موضوع هنوز نمادی ندارد.`;
 
   return {
     title,
-    description: `نمادهای خواب مرتبط با ${category.title} در کتابخانه‌ی تعبیر خواب نیلوا‌مون؛ فهرست نمادها و تعبیرهای ثبت‌شده.`,
-    alternates: { canonical: `/tabir-khab/library/category/${category.slug}` },
+    description,
+    alternates: {
+      canonical: `/tabir-khab/library/category/${category.slug}`,
+    },
+    openGraph: {
+      title,
+      description,
+      url: `/tabir-khab/library/category/${category.slug}`,
+      locale: "fa_IR",
+      type: "website",
+    },
   };
 }
 
-export default async function DreamCategoryPage({ params }: PageProps) {
-  const { category: slug } = await params;
-  const category = dreamCategories.find((item) => item.slug === slug);
-
-  if (!category) notFound();
-
-  const symbols = symbolsByCategory(category.slug);
-
+/**
+ * مثل آرشیو حرف، پارامتر مسیر داخل مرز Suspense خوانده می‌شود تا
+ * ناوبری فوری Next.js 16 داده‌ی URL را بیرون از Suspense نبیند.
+ */
+export default function DreamCategoryPage({ params }: PageProps) {
   return (
-    <FortunePageShell
-      breadcrumbs={[
-        { label: "تعبیر خواب", href: "/tabir-khab" },
-        { label: "کتابخانه", href: "/tabir-khab/library" },
-        { label: category.title },
-      ]}
-    >
-      <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "خانه", path: "/" },
-          { name: "تعبیر خواب", path: "/tabir-khab" },
-          { name: "کتابخانه", path: "/tabir-khab/library" },
-          {
-            name: category.title,
-            path: `/tabir-khab/library/category/${category.slug}`,
-          },
-        ])}
-      />
-      <JsonLd
-        data={webPageJsonLd({
-          name: `تعبیر خواب ${category.title}`,
-          description: `نمادهای خواب مرتبط با ${category.title} در کتابخانه‌ی نیلوا‌مون.`,
-          path: `/tabir-khab/library/category/${category.slug}`,
-          type: "CollectionPage",
-        })}
-      />
-
-      <div className="nv-page nv-page--dream">
-        <SectionBanner
-          eyebrow={`کتابخانه‌ی تعبیر خواب · ${faNumber(symbols.length)} نماد`}
-          title={category.title}
-          lead="نمادهای این موضوع، به‌ترتیب حروف الفبا در فهرست زیر قرار می‌گیرند."
-        />
-
-        {symbols.length === 0 ? (
-          <SectionEmpty
-            icon="moon"
-            title="این موضوع هنوز نمادی ندارد"
-            description="ساختار دسته‌بندی آماده است و نمادهای معتبر به‌تدریج به آن اضافه می‌شوند."
-          >
-            <Link href="/tabir-khab/library" className="nv-button">
-              بازگشت به کتابخانه
-            </Link>
-          </SectionEmpty>
-        ) : (
-          <ul className="nv-index">
-            {symbols.map((symbol) => (
-              <li key={symbol.slug}>
-                <Link
-                  href={`/tabir-khab/library/symbol/${symbol.slug}`}
-                  className="nv-index__item"
-                >
-                  <span className="nv-index__letter" aria-hidden="true">
-                    {symbol.letter}
-                  </span>
-                  <span className="nv-index__body">
-                    <strong>{symbol.term}</strong>
-                    <small>{symbol.summary}</small>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <DreamAlphabet />
-
-        <SectionTrail
-          title="موضوع‌های دیگر کتابخانه"
-          items={dreamCategories
-            .filter((item) => item.slug !== category.slug)
-            .slice(0, 3)
-            .map((item) => ({
-              label: "موضوع",
-              title: item.title,
-              description: "نمادهای این موضوع در کتابخانه‌ی تعبیر خواب.",
-              href: `/tabir-khab/library/category/${item.slug}`,
-            }))}
-        />
-      </div>
-    </FortunePageShell>
+    <Suspense fallback={<CategoryPageFallback />}>
+      <DreamCategoryContent params={params} />
+    </Suspense>
   );
+}
+
+function CategoryPageFallback() {
+  return (
+    <div className="nv-page nv-page--dream" aria-busy="true">
+      <div className="nv-dl-skeleton">
+        <span className="nv-dl-skeleton__line nv-dl-skeleton__line--title" />
+        <span className="nv-dl-skeleton__line" />
+        <span className="nv-dl-skeleton__line nv-dl-skeleton__line--short" />
+        <span className="nv-sr-only">در حال بارگذاری نمادهای این موضوع…</span>
+      </div>
+    </div>
+  );
+}
+
+async function DreamCategoryContent({ params }: PageProps) {
+  const { category } = await params;
+
+  return <DreamCategoryArchive categorySlug={category} page={1} />;
 }

@@ -1,5 +1,5 @@
-
 import Image from "next/image";
+import Link from "next/link";
 
 const topics = [
   {
@@ -15,6 +15,7 @@ const topics = [
     alt: "تصویر مفهومی روان‌شناسی، خودشناسی و رشد فردی",
     action: "برای شناخت عمیق‌تر",
     status: "ذهن و دنیای درون",
+    href: "/psychology",
   },
   {
     id: "dreams",
@@ -29,6 +30,7 @@ const topics = [
     alt: "تصویر مفهومی خواب، رویا و نمادهای رؤیایی",
     action: "برای کشف معنای نمادها",
     status: "خواب و نشانه‌ها",
+    href: "/tabir-khab",
   },
   {
     id: "relationships",
@@ -43,6 +45,7 @@ const topics = [
     alt: "تصویر مفهومی ارتباط انسانی، رابطه سالم و گفت‌وگو",
     action: "برای رابطه‌های آگاهانه‌تر",
     status: "ارتباط و احساسات",
+    href: "/psychology/raabete-attefi",
   },
   {
     id: "cooking",
@@ -57,6 +60,7 @@ const topics = [
     alt: "تصویر سبک زندگی، آشپزی خانگی و فضای گرم خانه",
     action: "برای روزهای دل‌نشین‌تر",
     status: "خانه و سبک زندگی",
+    href: "/cooking",
   },
 ];
 
@@ -85,12 +89,14 @@ export default function Journal() {
 
       <div className="nova-grid">
         {topics.map((topic, index) => (
-          <article
+          <Link
             key={topic.id}
             id={topic.id}
+            href={topic.href}
             className={`nova-card nova-card--${topic.kind}`}
             data-reveal
             data-reveal-delay={index * 120}
+            aria-label={`${topic.title} — ${topic.action}`}
           >
             <Image
               src={topic.image}
@@ -111,12 +117,23 @@ export default function Journal() {
               <p className="nova-desc">{topic.description}</p>
 
               <div className="nova-footer">
-                <span className="nova-action">{topic.action}</span>
+                <span className="nova-action">
+                  {topic.action}
+                  <span className="nova-action__arrow" aria-hidden="true">
+                    ←
+                  </span>
+                </span>
                 <span className="nova-status">{topic.status}</span>
               </div>
             </div>
-          </article>
+          </Link>
         ))}
+      </div>
+
+      <div className="home-more">
+        <Link href="/magazine" className="nv-button nv-button--primary">
+          مشاهده همه مطالب مجله
+        </Link>
       </div>
     </section>
   );

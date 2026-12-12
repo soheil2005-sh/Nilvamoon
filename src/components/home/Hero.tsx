@@ -441,7 +441,7 @@ export default function Hero() {
 </h1>
 
           <p className="hero-v3__welcome">
-            به نیلوا‌مون خوش اومدی!
+            به دنیای نیلوا‌مون خوش اومدی
           </p>
 
           <p className="hero-v3__description">
@@ -451,18 +451,20 @@ export default function Hero() {
           </p>
 
           <div className="hero-v3__actions">
-            <a href="/fal" className="hero-button">
-              شروع تجربه
+            <a href="/experiences" className="hero-button">
+              شروع تجربه‌ها
               <span aria-hidden="true">←</span>
             </a>
           </div>
 
           <div className="hero-v3__trust">
+            <span>فال و تجربه‌های نمادین</span>
+            <i />
             <span>تعبیر خواب با هوش مصنوعی</span>
             <i />
-            <span>فال و نمادشناسی</span>
+            <span>اطلس نمادها</span>
             <i />
-            <span>روان‌شناسی و خودشناسی</span>
+            <span>مجله و خودشناسی</span>
           </div>
         </div>
 

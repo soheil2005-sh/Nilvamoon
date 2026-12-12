@@ -1,0 +1,84 @@
+/* =====================================================================
+   پس‌زمینه‌ی پیوسته‌ی تعبیر خواب
+   فقط در مسیر /tabir-khab و زیرمسیرهای آن بارگذاری می‌شود.
+   لایه‌های نور پیش‌تر به ستون باریک محتوا محدود بودند و لبه‌های
+   مستطیلی‌شان بیرون از ستون دیده می‌شد. اینجا همان دو لایه‌ی موجود
+   (نه لایه‌ی تازه) روی کل پنجره پخش می‌شوند و لبه‌ی بریده ندارند.
+   ===================================================================== */
+
+.nv-page.nv-page--dream {
+  --nv-dream-star: rgba(93, 74, 148, 0.6);
+}
+
+.dark .nv-page.nv-page--dream {
+  --nv-dream-star: rgba(216, 200, 250, 0.55);
+}
+
+.nv-page.nv-page--dream::before {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  opacity: 1;
+  background:
+    radial-gradient(
+      60% 48% at 82% -4%,
+      rgba(140, 118, 200, 0.3),
+      transparent 72%
+    ),
+    radial-gradient(
+      52% 42% at 6% 10%,
+      rgba(196, 150, 190, 0.22),
+      transparent 74%
+    ),
+    radial-gradient(
+      70% 54% at 46% 104%,
+      rgba(122, 96, 178, 0.18),
+      transparent 78%
+    );
+  mask-image: none;
+}
+
+.dark .nv-page.nv-page--dream::before {
+  background:
+    radial-gradient(
+      60% 48% at 82% -4%,
+      rgba(112, 88, 180, 0.36),
+      transparent 72%
+    ),
+    radial-gradient(
+      52% 42% at 6% 10%,
+      rgba(150, 98, 142, 0.24),
+      transparent 74%
+    ),
+    radial-gradient(
+      70% 54% at 46% 104%,
+      rgba(92, 70, 152, 0.28),
+      transparent 78%
+    );
+}
+
+.nv-page.nv-page--dream::after {
+  position: fixed;
+  inset: 0;
+  color: var(--nv-dream-star);
+  opacity: 0.14;
+  mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    rgba(0, 0, 0, 0.5) 46%,
+    transparent 82%
+  );
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    rgba(0, 0, 0, 0.5) 46%,
+    transparent 82%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-page.nv-page--dream::before,
+  .nv-page.nv-page--dream::after {
+    animation: none;
+  }
+}

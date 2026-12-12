@@ -1,0 +1,573 @@
+/* =====================================================================
+   صفحه‌ی معرفی تعبیر خواب — استایل اختصاصی
+   فقط در مسیر /tabir-khab بارگذاری می‌شود (گروه مسیر hub).
+   همه‌ی کلاس‌ها با پیشوند nv-dh- محدود شده‌اند و از توکن‌های
+   سراسری نیلوا‌مون استفاده می‌کنند؛ کتابخانه دست‌نخورده می‌ماند.
+   ===================================================================== */
+
+.nv-dh {
+  --dh-ai-1: #6a4f9c;
+  --dh-ai-2: #a45f8d;
+  --dh-lib-1: #8a5a1f;
+  --dh-lib-2: #a8794a;
+  --dh-line: rgba(93, 74, 148, 0.16);
+  --dh-gold: #7a5714;
+  position: relative;
+  isolation: isolate;
+  padding-bottom: clamp(12px, 2vw, 24px);
+}
+
+.dark .nv-dh {
+  --dh-ai-1: #8f78c9;
+  --dh-ai-2: #cf8fb6;
+  --dh-lib-1: #e8c47c;
+  --dh-lib-2: #d7a179;
+  --dh-line: rgba(226, 214, 246, 0.16);
+  --dh-gold: #f0c46c;
+}
+
+/* ---------- هیرو ---------- */
+
+.nv-dh-hero {
+  max-width: 780px;
+  margin: 0 auto clamp(26px, 4vw, 42px);
+  text-align: center;
+  animation: nv-dh-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nv-dh-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 6px 14px;
+  border: 1px solid var(--dh-line);
+  border-radius: 999px;
+  color: var(--dh-gold);
+  background: color-mix(in srgb, var(--surface) 45%, transparent);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.nv-dh-eyebrow span[aria-hidden] {
+  color: var(--dh-ai-1);
+  font-size: 0.76rem;
+}
+
+.nv-dh-title {
+  margin: 0;
+  color: var(--foreground);
+  font-size: clamp(1.75rem, 4.4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.55;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.nv-dh-lead {
+  max-width: 42rem;
+  margin: 16px auto 0;
+  color: var(--muted);
+  font-size: clamp(0.87rem, 1.4vw, 0.98rem);
+  line-height: 2.2;
+  text-wrap: pretty;
+}
+
+.nv-dh-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nv-dh-meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid var(--dh-line);
+  border-radius: 999px;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--surface) 40%, transparent);
+  font-size: 0.68rem;
+  font-weight: 500;
+}
+
+.nv-dh-meta li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--dh-ai-1) 70%, transparent);
+}
+
+/* ---------- دو کارت تجربه ---------- */
+
+.nv-dh-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 22px);
+  max-width: 1040px;
+  margin-inline: auto;
+}
+
+.nv-dh-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--dh-line);
+  border-radius: 30px;
+  color: var(--foreground);
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.5), transparent 55%),
+    color-mix(in srgb, var(--surface) 62%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 30px 60px -46px rgba(44, 30, 66, 0.6);
+  text-decoration: none;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+  animation: nv-dh-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nv-dh-card--library {
+  animation-delay: 0.08s;
+}
+
+.dark .nv-dh-card {
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.07), transparent 55%),
+    rgba(36, 29, 50, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 30px 60px -44px rgba(0, 0, 0, 0.85);
+}
+
+.nv-dh-card:hover,
+.nv-dh-card:focus-visible {
+  transform: translateY(-6px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 40px 70px -42px rgba(44, 30, 66, 0.55);
+}
+
+.nv-dh-card--ai:hover {
+  border-color: color-mix(in srgb, var(--dh-ai-1) 48%, transparent);
+}
+
+.nv-dh-card--library:hover {
+  border-color: color-mix(in srgb, var(--dh-lib-1) 48%, transparent);
+}
+
+.nv-dh-card:focus-visible {
+  outline: 2px solid var(--dh-ai-1);
+  outline-offset: 3px;
+}
+
+/* تصویر بالای کارت */
+
+.nv-dh-card__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  min-height: 168px;
+  background-position: center;
+  background-size: cover;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nv-dh-card--ai .nv-dh-card__media {
+  background-image:
+    linear-gradient(180deg, rgba(36, 24, 58, 0.08), rgba(36, 24, 58, 0.42)),
+    url("/images/dream-ai/ai-dream.jpg");
+}
+
+.nv-dh-card--library .nv-dh-card__media {
+  background-image:
+    linear-gradient(180deg, rgba(48, 30, 20, 0.06), rgba(48, 30, 20, 0.42)),
+    url("/images/dream-ai/library-manuscript.jpg");
+}
+
+.nv-dh-card:hover .nv-dh-card__media,
+.nv-dh-card:focus-visible .nv-dh-card__media {
+  transform: scale(1.04);
+}
+
+/* درخشش لبه‌ی تصویر و نور رنگی کارت */
+
+.nv-dh-card__shine {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 42% at 82% 4%, rgba(255, 255, 255, 0.22), transparent 70%),
+    linear-gradient(180deg, transparent 34%, color-mix(in srgb, var(--surface) 62%, transparent) 47%);
+}
+
+.dark .nv-dh-card__shine {
+  background:
+    radial-gradient(60% 42% at 82% 4%, rgba(255, 255, 255, 0.1), transparent 70%),
+    linear-gradient(180deg, transparent 34%, rgba(36, 29, 50, 0.72) 47%);
+}
+
+.nv-dh-card--ai::after,
+.nv-dh-card--library::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(50px);
+  opacity: 0.5;
+}
+
+.nv-dh-card--ai::after {
+  top: -70px;
+  inset-inline-end: -60px;
+  background: rgba(150, 118, 224, 0.55);
+}
+
+.nv-dh-card--library::after {
+  top: -70px;
+  inset-inline-end: -60px;
+  background: rgba(214, 168, 108, 0.42);
+}
+
+/* محتوای کارت */
+
+.nv-dh-card__body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  margin-top: -44px;
+  padding: 0 clamp(16px, 2.2vw, 24px) clamp(18px, 2.4vw, 24px);
+}
+
+.nv-dh-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+
+.nv-dh-card__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  color: #fff9fd;
+  background: color-mix(in srgb, var(--dh-ai-1) 78%, transparent);
+  box-shadow: 0 8px 20px -14px rgba(44, 30, 66, 0.9);
+  font-size: 0.66rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.nv-dh-card--library .nv-dh-card__badge {
+  background: color-mix(in srgb, var(--dh-lib-1) 82%, transparent);
+  color: #fffdf8;
+}
+
+.dark .nv-dh-card__badge {
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #201829;
+}
+
+.nv-dh-card__icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 13px;
+  color: #fff8fd;
+  background: rgba(30, 20, 44, 0.36);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.nv-dh-card__title {
+  color: var(--foreground);
+  font-size: clamp(1.12rem, 2vw, 1.35rem);
+  font-weight: 800;
+  line-height: 1.65;
+}
+
+.nv-dh-card__text {
+  color: var(--muted);
+  font-size: 0.83rem;
+  line-height: 2.15;
+}
+
+.nv-dh-card__points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.nv-dh-point {
+  padding: 4px 10px;
+  border: 1px solid var(--dh-line);
+  border-radius: 999px;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--surface) 45%, transparent);
+  font-size: 0.64rem;
+  font-weight: 500;
+}
+
+.nv-dh-card__cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--dh-line);
+  color: var(--dh-ai-1);
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+.dark .nv-dh-card__cta {
+  color: var(--dh-ai-2);
+}
+
+.nv-dh-card--library .nv-dh-card__cta {
+  color: var(--dh-lib-1);
+}
+
+.nv-dh-card__cta span[aria-hidden] {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(135deg, var(--dh-ai-1), var(--dh-ai-2));
+  font-size: 0.9rem;
+  transition: transform 0.3s ease;
+}
+
+.nv-dh-card--library .nv-dh-card__cta span[aria-hidden] {
+  background: linear-gradient(135deg, var(--dh-lib-1), var(--dh-lib-2));
+}
+
+.dark .nv-dh-card__cta span[aria-hidden] {
+  color: #201829;
+}
+
+.nv-dh-card:hover .nv-dh-card__cta span[aria-hidden] {
+  transform: translateX(-4px);
+}
+
+/* ---------- یادداشت ---------- */
+
+.nv-dh-note {
+  max-width: 40rem;
+  margin: 18px auto 0;
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 2;
+  text-align: center;
+  opacity: 0.92;
+}
+
+/* ---------- خواب و ذهن ---------- */
+
+.nv-dh-mind {
+  max-width: 1040px;
+  margin: clamp(38px, 6vw, 64px) auto 0;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--dh-line);
+  border-radius: 30px;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.35), transparent 60%),
+    color-mix(in srgb, var(--surface) 45%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.dark .nv-dh-mind {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.05), transparent 60%),
+    rgba(36, 29, 50, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.nv-dh-mind__head {
+  max-width: 44rem;
+  margin-bottom: clamp(16px, 2.4vw, 24px);
+}
+
+.nv-dh-mind__eyebrow {
+  margin: 0 0 6px;
+  color: var(--dh-gold);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.nv-dh-mind__title {
+  margin: 0;
+  color: var(--foreground);
+  font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.7;
+}
+
+.nv-dh-mind__lead {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 2.1;
+}
+
+.nv-dh-mind__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.nv-dh-mind__item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid var(--dh-line);
+  border-radius: 18px;
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--surface) 40%, transparent);
+}
+
+.nv-dh-mind__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 4px;
+  border: 1px solid var(--dh-line);
+  border-radius: 12px;
+  color: var(--dh-ai-1);
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+}
+
+.dark .nv-dh-mind__icon {
+  color: var(--dh-ai-2);
+}
+
+.nv-dh-mind__item-title {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.nv-dh-mind__text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 2.05;
+}
+
+.nv-dh-mind__closing {
+  max-width: 46rem;
+  margin: clamp(14px, 2vw, 20px) 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--dh-line);
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 2.1;
+}
+
+@keyframes nv-dh-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- واکنش‌گرا ---------- */
+
+@media (max-width: 900px) {
+  .nv-dh-mind__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .nv-dh-cards {
+    grid-template-columns: 1fr;
+    max-width: 640px;
+  }
+
+  .nv-dh-card__media {
+    aspect-ratio: 16 / 8;
+  }
+}
+
+@media (max-width: 520px) {
+  .nv-dh-title {
+    font-size: 1.6rem;
+    line-height: 1.6;
+  }
+
+  .nv-dh-lead {
+    font-size: 0.84rem;
+    line-height: 2.15;
+  }
+
+  .nv-dh-card {
+    border-radius: 24px;
+  }
+
+  .nv-dh-card__media {
+    aspect-ratio: 16 / 9;
+    min-height: 150px;
+  }
+
+  .nv-dh-card__body {
+    margin-top: -38px;
+  }
+
+  .nv-dh-card__text {
+    font-size: 0.79rem;
+  }
+
+  .nv-dh-mind {
+    border-radius: 24px;
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-dh-hero,
+  .nv-dh-card {
+    animation: none !important;
+  }
+
+  .nv-dh-card,
+  .nv-dh-card__media,
+  .nv-dh-card__cta span[aria-hidden] {
+    transition: none !important;
+  }
+}

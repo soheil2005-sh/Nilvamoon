@@ -2791,6 +2791,7 @@
   display: none;
 }
 
+
 /* تعبیر خواب: مه و ستاره */
 .nv-page--dream::before {
   background:
@@ -3233,4 +3234,47 @@
     grid-area: copy;
     justify-self: end;
   }
+}
+
+/*
+  لایه‌ی محیطی صفحه‌ی هوش مصنوعی و تجربه‌ها:
+  این دو لایه قبلاً مستطیلی با لبه‌ی تیز و بیرون‌زده از کادر بودند و پشت
+  کارت گردِ هیرو به‌صورت یک مستطیل رنگی دیده می‌شدند. حالا همان هاله
+  داخل کادر صفحه می‌ماند، گوشه‌هایش گرد است و لبه‌اش با ماسک محو می‌شود.
+  (این قاعده عمداً در پایان فایل است تا قاعده‌ی موبایل را هم بگیرد.)
+*/
+.nv-page--ai::before,
+.nv-page--experiences::before,
+.nv-page--ai::after,
+.nv-page--experiences::after {
+  inset: 0;
+  border-radius: clamp(24px, 3vw, 36px);
+}
+
+.nv-page--ai::before,
+.nv-page--experiences::before {
+  mask-image: radial-gradient(
+    ellipse 85% 70% at 65% 0%,
+    #000 0%,
+    transparent 72%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 85% 70% at 65% 0%,
+    #000 0%,
+    transparent 72%
+  );
+}
+
+.nv-page--ai::after,
+.nv-page--experiences::after {
+  mask-image: radial-gradient(
+    ellipse 80% 55% at 55% 0%,
+    #000 0%,
+    transparent 70%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 55% at 55% 0%,
+    #000 0%,
+    transparent 70%
+  );
 }

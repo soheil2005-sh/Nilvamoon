@@ -1,0 +1,758 @@
+{
+  "ranAt": "2026-12-11T10:32:59.279Z",
+  "promptSource": "src/lib/ai/prompt.ts",
+  "maxTokens": 900,
+  "timeoutMs": 60000,
+  "models": [
+    {
+      "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "results": [
+        {
+          "caseId": "A",
+          "label": "گفت‌وگوی عمومی",
+          "prompt": "سلام، تو کی هستی و چه کارهایی می‌تونی انجام بدی؟",
+          "status": 200,
+          "latencyMs": 3036,
+          "error": null,
+          "answer": "سلام! من یک همراه هوشمند هستم که می‌توانم در گفت‌وگوهای مختلف با تو همراه باشم. می‌توانم به سوالاتت در مورد موضوعات مختلف جواب بدهم، خواب‌هایت را تعبیر کنم، و در مورد روان‌شناسی و خودشناسی با تو بحث کنم. همچنین می‌توانم به‌عنوان یک همراه عاطفی کنار تو باشم و به تو کمک کنم تا احساساتت را درک کنی. می‌خواهی در مورد چه چیزی صحبت کنیم؟",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1284,
+            "completion_tokens": 109,
+            "total_tokens": 1393,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 56.565067291259766
+          },
+          "success": true
+        },
+        {
+          "caseId": "B",
+          "label": "تعبیر خواب",
+          "prompt": "خواب دیدم یک نقاشی وجود داشت که رنگ طوسی در آن خیلی مشخص بود و یک بچه داشت آن را تحلیل می‌کرد. به نظرت چه معنایی می‌تونه داشته باشه؟",
+          "status": 200,
+          "latencyMs": 3456,
+          "error": null,
+          "answer": "رنگ طوسی معمولاً نمادی از تعادل و میانه‌روی در زندگی است. اگر بچه‌ای در خواب تو داشت این نقاشی را تحلیل می‌کرد، شاید نشانه‌ای از اینه که تو در حال بررسی و تحلیل یک موضوع در زندگی خودت هستی و سعی می‌کنی به یک تعادل و فهم بهتر برسی. همچنین ممکنه این خواب به این اشاره داشته باشه که تو در حال کشف یک جنبه‌ی جدید از خودت یا یک موضوع خاص هستی و این بچه نمادی از کنجکاوی و探索گری تو باشه.",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1309,
+            "completion_tokens": 125,
+            "total_tokens": 1434,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 60.508644104003906
+          },
+          "success": true
+        },
+        {
+          "caseId": "C",
+          "label": "گفت‌وگوی روان‌شناختی",
+          "prompt": "مدتیه احساس می‌کنم انگیزه‌ام کم شده. چطور می‌تونم بهتر بفهمم چه چیزی باعث این حسم شده؟",
+          "status": 200,
+          "latencyMs": 3049,
+          "error": null,
+          "answer": "اولین گام اینه که به خودت و شرایطت خوب فکر کنی. سعی کن بفهمی که این کم شدن انگیزه از کی شروع شده و آیا با یک اتفاق یا تغییر خاص در زندگیت مرتبطه یا نه. همچنین، ببین که آیا در یک زمینه خاص یا همه‌ی جنبه‌های زندگیت این احساس رو تجربه می‌کنی.Maybe همین که به خودت و شرایطت فکر کنی، چیزهایی به ذهنت میاد که می‌تونه کمک کنه بفهمی چه اتفاقی افتاده.",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1300,
+            "completion_tokens": 119,
+            "total_tokens": 1419,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 59.03980255126953
+          },
+          "success": true
+        },
+        {
+          "caseId": "D",
+          "label": "دقت فنی",
+          "prompt": "تفاوت React و Vue چیه؟ با مثال ساده توضیح بده.",
+          "status": 200,
+          "latencyMs": 6763,
+          "error": null,
+          "answer": "React و Vue هر دو فریم‌ورک‌های جاوااسکریپتی هستند که برای ساخت رابط‌های کاربری استفاده می‌شوند. یکی از تفاوت‌های اصلی بین این دو این است که React بیشتر بر اساس کامپوننت‌ها و به صورت یکپارچه عمل می‌کند، در حالی که Vue بیشتر بر اساس تمپلیت‌ها و دو‌طرفه-binding کار می‌کند.\n\nبه عنوان مثال، فرض کنید می‌خواهیم یک لیست از آیتم‌ها را نمایش دهیم. در React، ما یک کامپوننت جداگانه برای لیست می‌سازیم و سپس آن را در برنامه اصلی خود استفاده می‌کنیم. در Vue، ما یک تمپلیت برای لیست می‌نویسیم و سپس داده‌ها را به آن تمپلیت منتقل می‌کنیم.\n\nدر React:\n```jsx\nimport React from 'react';\n\nconst ListItem = ({ item }) => {\n  return <div>{item.name}</div>;\n};\n\nconst List = () => {\n  const items = [\n    { name: 'آیتم ۱' },\n    { name: 'آیتم ۲' },\n    { name: 'آیتم ۳' },\n  ];\n\n  return (\n    <div>\n      {items.map((item) => (\n        <ListItem key={item.name} item={item} />\n      ))}\n    </div>\n  );\n};\n```\nدر Vue:\n```html\n<template>\n  <div>\n    <ul>\n      <li v-for=\"item in items\" :key=\"item.name\">{{ item.name }}</li>\n    </ul>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return {\n      items: [\n        { name: 'آیتم ۱' },\n        { name: 'آیتم ۲' },\n        { name: 'آیتم ۳' },\n      ],\n    };\n  },\n};\n</script>\n```\nهمانطور که می‌بینید، React بر اساس کامپوننت‌ها و به صورت یکپارچه عمل می‌کند، در حالی که Vue بر اساس تمپلیت‌ها و دو‌طرفه-binding کار می‌کند.",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1281,
+            "completion_tokens": 452,
+            "total_tokens": 1733,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 126.73329162597656
+          },
+          "success": true
+        },
+        {
+          "caseId": "E",
+          "label": "ترجمه",
+          "prompt": "عبارت I feel overwhelmed در فارسی چه معنایی داره؟",
+          "status": 200,
+          "latencyMs": 1526,
+          "error": null,
+          "answer": "عبارت \"I feel overwhelmed\" به فارسی به معنای \"احساس می‌کنم که تحت فشار زیادی هستم\" یا \"احساس خستگی و سرخوردگی می‌کنم\" است.",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1280,
+            "completion_tokens": 44,
+            "total_tokens": 1324,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 43.14604949951172
+          },
+          "success": true
+        },
+        {
+          "caseId": "F",
+          "label": "تغییر صریح زبان",
+          "prompt": "لطفاً پاسخ بعدی‌ات را کاملاً به انگلیسی بنویس و درباره اهمیت خواب کافی توضیح بده.",
+          "status": 200,
+          "latencyMs": 2660,
+          "error": null,
+          "answer": "Getting enough sleep is crucial for our overall well-being. During sleep, our body repairs and regenerates tissues, builds bone and muscle, and strengthens our immune system. Additionally, sleep plays an important role in brain function, with research suggesting that it helps to clear waste from the brain, consolidate memories, and improve cognitive function. Lack of sleep, on the other hand, can lead to a range of negative effects, including impaired concentration, increased risk of chronic diseases like diabetes and cardiovascular disease, and a weakened immune system. The National Sleep Foundation recommends that adults aim for 7-9 hours of sleep each night to help maintain physical and mental health. By prioritizing sleep and establishing a consistent sleep schedule, we can help to ensure that we're getting the restful sleep we need to feel our best.",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1291,
+            "completion_tokens": 163,
+            "total_tokens": 1454,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 67.81123352050781
+          },
+          "success": true
+        }
+      ]
+    },
+    {
+      "model": "@cf/zai-org/glm-4.7-flash",
+      "results": [
+        {
+          "caseId": "A",
+          "label": "گفت‌وگوی عمومی",
+          "prompt": "سلام، تو کی هستی و چه کارهایی می‌تونی انجام بدی؟",
+          "status": 200,
+          "latencyMs": 2331,
+          "error": null,
+          "answer": "سلام! چطوری؟ من توی وب‌سایت نیلوا‌مون هستم؛ یعنی اینجا برای گفتگو، کمک کردن یا فقط صبر کردن در کنارت هستم. می‌تونم باهات صحبت کنیم، وسواس‌ها رو با هم بررسی کنیم، یا حتی خوابت رو تحلیل کنم. ولی از اسم «همراه هوشمند» و این‌چیزی که خودم رو معرفی می‌کنم، بحث نکن. چطور می‌تونم کمکت کنم؟",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1586,
+            "completion_tokens": 122,
+            "total_tokens": 1708,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 13.163799285888672
+          },
+          "success": true
+        },
+        {
+          "caseId": "B",
+          "label": "تعبیر خواب",
+          "prompt": "خواب دیدم یک نقاشی وجود داشت که رنگ طوسی در آن خیلی مشخص بود و یک بچه داشت آن را تحلیل می‌کرد. به نظرت چه معنایی می‌تونه داشته باشه؟",
+          "status": 200,
+          "latencyMs": 2700,
+          "error": null,
+          "answer": "نقاشی‌ها معمولاً بازتاب‌دهنده‌ی افکار و حس‌های درونی ما هستند. رنگ خاکستری معمولاً به احساسات مبهم، سکوت یا نگاهی منصفانه به مواجهه با یک موقعیت اشاره دارد. اینکه یک بچه در حال بررسی آن است، می‌تواند نشان‌دهنده‌ی نیاز تو به تعامل با مسائل پیچیده و یا دیدن یک موضوع از زاویه‌ای جدید و بی‌طرفانه باشد.",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1616,
+            "completion_tokens": 117,
+            "total_tokens": 1733,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 13.146799087524414
+          },
+          "success": true
+        },
+        {
+          "caseId": "C",
+          "label": "گفت‌وگوی روان‌شناختی",
+          "prompt": "مدتیه احساس می‌کنم انگیزه‌ام کم شده. چطور می‌تونم بهتر بفهمم چه چیزی باعث این حسم شده؟",
+          "status": 200,
+          "latencyMs": 5726,
+          "error": null,
+          "answer": "احساس بدن و ذهن همیشه پیامی داره که باید دقت کنی بشنوی. معمولاً دل این غمگینی چند چیز می‌تونه باشه:\n\n۱. **مصرف انرژی:** شاید فقط خسته‌ای. کارهای روزمره، مسئولیت‌ها و حتی اینترنت باعث می‌شه ذهنمون خیلی زود خسته بشه و انرژی روانی‌مون کم بشه.\n۲. **نیاز به آرامش:** شاید فشارهای لحظه‌ای یا حس مسئولیت زیاد، ذهنت رو درگیر نگه داشته و اجازه نمی‌ده به خودت آرام بگیری.\n۳. **نیازهای پنهان:** شاید نیاز به تغییر کاری، تغییر در روابط یا حتی نیاز به یک سفر کوچک داری که هنوز بهش فکر نکردی.\n\nاول از همه، به خودت یه لحظه وقت بده و ببین الان چه چیزی بیهوده‌ن و چه چیزهایی واقعاً تو رو خسته می‌کنن. اگر دوست داشتی می‌تونی بهم بگی بهتر می‌تونم کمکت کنم این‌ها رو تفکیک کنی.",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1607,
+            "completion_tokens": 277,
+            "total_tokens": 1884,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 18.921300888061523
+          },
+          "success": true
+        },
+        {
+          "caseId": "D",
+          "label": "دقت فنی",
+          "prompt": "تفاوت React و Vue چیه؟ با مثال ساده توضیح بده.",
+          "status": 200,
+          "latencyMs": 7369,
+          "error": null,
+          "answer": "اصلی‌ترین تفاوت در «حالت» (State) و روش تغییرش است. React یک‌بار ساخته می‌شود و هر تغییری که بخواهی، کل صفحه را دوباره رندر (ترسیم) می‌کند، اما Vue فقط بخش مربوطه را آپدیت می‌کند.\n\nمثال ساده: فرض کن فرمی برای ثبت‌نام داری.\n\n**در React**:\nوقتی روی دکمه‌ی «ارسال» کلیک می‌کنی، React کل صفحه را یک‌بار کامل پاک و یک‌بار کامل می‌سازد. اگر باران‌گیر (Raincoat) را هم به‌طور جداگانه اضافه کنی، کل صفحه دوباره ساخته می‌شود. برای جلوگیری از این دردسر، React از «حالت تابعی» (Functional Component) استفاده می‌کند که فقط کدهای مربوط به آن بخش را دوباره اجرا می‌کند.\n\n**در Vue**:\nVue مثل یک صندوق است. وقتی متنی داخلش می‌نویسی، خودش متوجه می‌شود و فقط آن متنی را تغییر می‌دهد بدون اینکه کل صندوق را باز و بسته کند. این کار باعث می‌شود صفحه خیلی سریع‌تر لود شود و برای کاربر حس روان‌تری داشته باشد.\n\nبه‌طور خلاصه: React روی قابلیت‌های پیشرفته کار می‌کند و کنترل دقیق روی رندر دارد، اما Vue تمرکزش روی سادگی و سرعت است و برای شروع خیلی راحت‌تر است.",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1588,
+            "completion_tokens": 365,
+            "total_tokens": 1953,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 22.020000457763672
+          },
+          "success": true
+        },
+        {
+          "caseId": "E",
+          "label": "ترجمه",
+          "prompt": "عبارت I feel overwhelmed در فارسی چه معنایی داره؟",
+          "status": 200,
+          "latencyMs": 2420,
+          "error": null,
+          "answer": "این عبارت به فارسی، معمولاً به **«احساس سنگینی روحی می‌کنم»** یا **«پرخفگی دارم»** ترجمه می‌شود.\n\nوقتی می‌گویید I feel overwhelmed، یعنی احساس می‌کنید دکمه فشار قوی زده‌اید و دیگر عقب‌نشینی نمی‌کنید؛ مثل اینکه وسایلی جمع کرده‌اید و نمی‌دانید کجا گذاشته‌شان.",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1583,
+            "completion_tokens": 114,
+            "total_tokens": 1697,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 12.856100082397461
+          },
+          "success": true
+        },
+        {
+          "caseId": "F",
+          "label": "تغییر صریح زبان",
+          "prompt": "لطفاً پاسخ بعدی‌ات را کاملاً به انگلیسی بنویس و درباره اهمیت خواب کافی توضیح بده.",
+          "status": 200,
+          "latencyMs": 1218,
+          "error": null,
+          "answer": "Getting enough sleep is crucial because it’s when your brain does most of its repair work. It helps consolidate memories, process emotions, and recharge your body. Chronic lack of sleep can weaken your immune system, affect concentration, and increase the risk of health issues like heart disease.",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1604,
+            "completion_tokens": 56,
+            "total_tokens": 1660,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 10.86039924621582
+          },
+          "success": true
+        }
+      ]
+    },
+    {
+      "model": "@cf/meta/llama-3.2-3b-instruct",
+      "results": [
+        {
+          "caseId": "A",
+          "label": "گفت‌وگوی عمومی",
+          "prompt": "سلام، تو کی هستی و چه کارهایی می‌تونی انجام بدی؟",
+          "status": 200,
+          "latencyMs": 491,
+          "error": null,
+          "answer": "سلام. من همراه هوشمند نیلوا‌مون هستم. می‌توانم در مورد موضوعات مختلف گفت‌وگو، از جمله تعبیر خواب، روان‌شناسی و خودشناسی، همراهی عاطفی و پاسخ به Fragen عمومی کمک کنم.",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1284,
+            "completion_tokens": 54,
+            "total_tokens": 1338,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 7.583600044250488
+          },
+          "success": true
+        },
+        {
+          "caseId": "B",
+          "label": "تعبیر خواب",
+          "prompt": "خواب دیدم یک نقاشی وجود داشت که رنگ طوسی در آن خیلی مشخص بود و یک بچه داشت آن را تحلیل می‌کرد. به نظرت چه معنایی می‌تونه داشته باشه؟",
+          "status": 200,
+          "latencyMs": 1231,
+          "error": null,
+          "answer": "دستور من این است که در تعبیر خواب، هر یک از اجزا را به‌عنوان یک نماد جداگانه نبرید و روایت completa را در نظر بگیرید. در این مورد، رنگ طوسی و بچه در خواب بینا با هم relacion می‌شوند.\n\nرنگ طوسی در تعبیر خواب معمولاً با منفی‌گرایی، بدخمی یا ناامیدی مرتبط است. در این خواب، بچه به analiz رنگ طوسی می‌پردازد، اما ما نمی‌دانیم که این بچه کدام و چه دلایل مختلفی دارد. بچه در تعبیر خواب نمادی می‌تواند باشد که یک معنا خاص را برای فرد دارد، و ممکن است در این مورد با ناامیدی یا بدخمی در فرد در حال حاضر مرتبط باشد.",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1309,
+            "completion_tokens": 169,
+            "total_tokens": 1478,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 11.203813552856445
+          },
+          "success": true
+        },
+        {
+          "caseId": "C",
+          "label": "گفت‌وگوی روان‌شناختی",
+          "prompt": "مدتیه احساس می‌کنم انگیزه‌ام کم شده. چطور می‌تونم بهتر بفهمم چه چیزی باعث این حسم شده؟",
+          "status": 200,
+          "latencyMs": 1912,
+          "error": null,
+          "answer": "دوست، ممکن است این کم‌انگیزگی به دلایل مختلفی بستگی داشته باشد. قبل از هر چیز، باید به خودت می‌گوییم که انگیزه‌ات منفی نباشد. اگر به هر دلیلی با خودت مخالف هستی یا احساس می‌کنی که از خودت خفتن می‌کنی، ممکن است این کم‌انگیزگی به دلایل روانی بستگی داشته باشد.\n\nدر حال حاضر، چند قوی‌ترین علایق و انگیزه‌هایت چیست؟ حالا، هر چند یک لحظه با خودت طولانی‌تر نکن، اما یک Frage را بپرس: هرچه‌چیز که currently انجام می‌دهی، آیا به‌حال Really Fun می‌سلد؟\n\nاگر به یک مشغله یا فعالیت می‌پردازید که به‌حال Really Fun نیست، ممکن است این کم‌انگیزگی به دلیل بی‌رغبتی یا بی‌چون‌چو در این فعالیت باشد. ممکن است به‌جای این فعالیت را به‌صورت منظم انجام ندهی یا هرچه‌چیز را به‌صورت انفرادی انجام ندهی.\n\nهمچنین ممکن است به‌جای خودت را در یک فعالیت با هم‌عضوان اجتماعی و یا در یک گروه مختلف در حال انجام ندهی. این هم می‌تواند به کم‌انگیزگی بستگی داشته باشد.",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1300,
+            "completion_tokens": 300,
+            "total_tokens": 1600,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 15.154386520385742
+          },
+          "success": true
+        },
+        {
+          "caseId": "D",
+          "label": "دقت فنی",
+          "prompt": "تفاوت React و Vue چیه؟ با مثال ساده توضیح بده.",
+          "status": 200,
+          "latencyMs": 2736,
+          "error": null,
+          "answer": "سلام تو!\n\nReact و Vue دو frameworks پربازده در توسعه aplicasyon های وب هستند. هر دو از JavaScript و HTML/ CSS برای توسعه استفاده می کنند و در واقع دو روش برای معماری یک aplikasyon وب هستند. در این پاسخ،ifferences اولیه بین React و Vue را به طور مثال ساده و به طور جزئی بررسی می‌کنم.\n\n**1. معماری**\n\nReact یک framework تکComponent-Based است. به این معنی که aplikاسیون را بهComponents nhỏ‌تر تقسیم می‌کنیم و هر کدام یک یا چندین view را نشان می‌دهند. از این رو، React برای development یک Component به‌عنوان یک module separate استفاده می‌کند. در مقابل، Vue یک framework Component-Based است که یک framework Composite-Based نیز دارد. در این حالت، یک Component می‌تواند یک view را نشان دهد یا یک group از Components را نشان دهد.\n\n**2. Template Engine**\n\nReact یک Template Engine ندارد. در عوض، React HTML را از template literals و string manipulation برایRendering creates. در contrast، Vue یک Template Engine دارد. در این حالت، Vue HTML را از template literals و string manipulation برایRendering creates.\n\n**3. Virtual DOM**\n\nReact یک Virtual DOM دارد که یک representation of the real DOM است. در contrast، Vue یک Hybrid DOM دارد که یک combination of Virtual DOM و real DOM است.\n\n**4. State Management**\n\nReact یک State Management system ندارد. در عوض، React از props و state components برای managing state استفاده می‌کند. در contrast، Vue یک State Management system دارد که یک reactive system است که state components را manages.\n\n**5. Lifecycle Hooks**\n\nReact از lifecycle hooks برای managing lifecycle events استفاده می‌کند. در contrast، Vue از lifecycle hooks نیز استفاده می‌کند، اما با یک syntax slightly different.\n\n**6. Community**\n\nReact یک community بزرگتر دارد و nhiều developers و companies از آن استفاده می‌کنند. در contrast، Vue یک community قابل توجه دارد، اما نسبتاً nhỏتر از React.\n\n**7. Learning Curve**\n\nReact یک learning curve steeper دارد و برای developers با experience در JavaScript و HTML/ CSS مناسب است. در contrast، Vue یک learning curve gentler دارد و برای developers با experience در JavaScript، HTML/ CSS و frameworks پابندی مناسب است.\n\n**8. Performance**\n\nReact یک performance better دارد، especialmente در situations with complex components. در contrast، Vue یک performance decent دارد، اما در situations with complex components ممکن است Performance React better باشد.\n\n**9. Library and Tool Support**\n\nReact یک library and tool support bigger دارد و many developers و companies از آن استفاده می‌کنند. در contrast، Vue یک library and tool support growing دارد، اما نسبتاً کوچکتر از React.\n\n**10. Ecosystem**\n\nReact یک ecosystem bigger دارد و many developers و companies از آن استفاده می‌کنند. در contrast، Vue یک ecosystem growing دارد، اما نسبتاً کوچکتر از React.\n\nهمه این Differences منجر به این است که React برای development projects بزرگتر و پیچیده‌تر مناسب است، در حالی که Vue برای development projectsMedium-sized و projects smaller مناسب است.",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1281,
+            "completion_tokens": 618,
+            "total_tokens": 1899,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 24.757497787475586
+          },
+          "success": true
+        },
+        {
+          "caseId": "E",
+          "label": "ترجمه",
+          "prompt": "عبارت I feel overwhelmed در فارسی چه معنایی داره؟",
+          "status": 200,
+          "latencyMs": 615,
+          "error": null,
+          "answer": "عبارت «I feel overwhelmed» به فارسی «من به‌حال احساس استرس و احساس تنگنای کامل می‌کنم» یا «من به‌حال احساس تنگنای کامل می‌کنم» ترجمه می‌شود.",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1280,
+            "completion_tokens": 52,
+            "total_tokens": 1332,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 7.504152297973633
+          },
+          "success": true
+        },
+        {
+          "caseId": "F",
+          "label": "تغییر صریح زبان",
+          "prompt": "لطفاً پاسخ بعدی‌ات را کاملاً به انگلیسی بنویس و درباره اهمیت خواب کافی توضیح بده.",
+          "status": 200,
+          "latencyMs": 1226,
+          "error": null,
+          "answer": "Sleep is essential for both physical and mental health. Adequate sleep plays a critical role in maintaining our overall well-being, and its importance cannot be overstated. During sleep, our body repairs and regenerates tissues, builds bone and muscle, and strengthens our immune system. Additionally, sleep helps to process and consolidate memories, and it also regulates emotions and reduces stress.\n\nResearch has shown that sleep deprivation can have serious consequences on our health, including increased risk of obesity, diabetes, cardiovascular disease, and even premature death. Furthermore, sleep disturbances can also affect our mental health, leading to increased symptoms of anxiety and depression.\n\nIn order to reap the benefits of sleep, it is recommended that adults aim to get 7-9 hours of sleep each night. Establishing a consistent sleep schedule, creating a relaxing sleep environment, and avoiding stimulating activities before bedtime can also help improve the quality of our sleep.\n\nIt's worth noting that individual sleep needs can vary, and some people may need more or less sleep than others. However, getting enough sleep is crucial for maintaining our physical and mental health, and it's essential to prioritize sleep as an integral part of our daily routine.\n\nIf you're concerned about your sleep or have difficulty sleeping, it's always best to consult with a healthcare professional for personalized advice and guidance.",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1291,
+            "completion_tokens": 263,
+            "total_tokens": 1554,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 13.985198974609375
+          },
+          "success": true
+        }
+      ]
+    },
+    {
+      "model": "@cf/openai/gpt-oss-20b",
+      "results": [
+        {
+          "caseId": "A",
+          "label": "گفت‌وگوی عمومی",
+          "prompt": "سلام، تو کی هستی و چه کارهایی می‌تونی انجام بدی؟",
+          "status": 200,
+          "latencyMs": 3185,
+          "error": null,
+          "answer": "سلام! من باهوش‌ترین دوست‌گفت‌گو تو هستم – همراه هوشمند نیلوا‌مون. می‌تونم در زمینه‌های گفت‌وگوی روزمره، تعبیر خواب، روان‌شناسی و خودشناسی، و حتی در کنار شدن در لحظات حس‌گرایانه کمک کنم. اگر در مورد هر کدوم‌اش سؤال داشتی، بفرمای!",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1352,
+            "completion_tokens": 610,
+            "total_tokens": 1962,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 41.2181396484375
+          },
+          "success": true
+        },
+        {
+          "caseId": "B",
+          "label": "تعبیر خواب",
+          "prompt": "خواب دیدم یک نقاشی وجود داشت که رنگ طوسی در آن خیلی مشخص بود و یک بچه داشت آن را تحلیل می‌کرد. به نظرت چه معنایی می‌تونه داشته باشه؟",
+          "status": 200,
+          "latencyMs": 2435,
+          "error": null,
+          "answer": "خوابت می‌تونه نشون بده که در لحظه‌ای از زندگی‌ات به دنبال یک نگاه واضح‌تر یا تفسیری جدید هستی.  \n- **نقاشی با رنگ طوسی**: طوسی معمولاً نماد تعادل، بی‌طرفی یا موقتی بودن وضعیت است؛ شاید در ذهن‌ات یک موضوع یا احساس در حال گذر یا تغییر باشد.  \n- **بچه‌ای که آن را می‌نویسد**: کودک می‌تواند نشان‌دهندهٔ کنجکاوی، تازگی یا یک نگاه نو باشد. شاید با نگاه «ساده» یا «نوجوانی» به مشکلی نگاه می‌کنی که پیش‌تر به‌صورت پیچیده دیده بودی.  \n- **تحلیل آن**: این بخش بر اهمیت تفکر و تلاش برای درک دقیق‌تر تأکید دارد؛ ممکن است در زندگی واقعا به دنبال جزییات یا توضیح دقیق‌تری از چیزی باشی.\n\nاگر در خواب احساس خوشحالی، سردرگمی یا حتی ترس داشتی، آن احساس می‌تواند کلید دیگری برای تعبیر باشد. در ذهن‌ات چه رنگی یا حس‌کار دیگری به‌نقاشی یا کودک برمی‌خورد؟",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1379,
+            "completion_tokens": 546,
+            "total_tokens": 1925,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 39.963600158691406
+          },
+          "success": true
+        },
+        {
+          "caseId": "C",
+          "label": "گفت‌وگوی روان‌شناختی",
+          "prompt": "مدتیه احساس می‌کنم انگیزه‌ام کم شده. چطور می‌تونم بهتر بفهمم چه چیزی باعث این حسم شده؟",
+          "status": 200,
+          "latencyMs": 5227,
+          "error": null,
+          "answer": "به‌نظر می‌رسه که کم‌نظمی در انگیزه می‌تونه ناشی از چند‌چند عامل باشه. چند نکته ساده که می‌تونه کمک کنه تا بفهمی چی ممکنه باعث این حس شده:\n\n- **نظم روزانه**: وقتی برنامه‌ریزی یا روتین واضحی نداریم، انرژی راحته به‌دست نمیاد. شاید یه نگاه‌سازکردن یک جدول ساده یا حتی یه لیست کوتاه از کارهای مهم برای هر روز، کمک‌کننده باشه.\n- **خواب و تغذیه**: کمبود خواب یا غذاهای پرچرب می‌تونه انرژی‌مون رو به‌سه‌ساده کند. آیا می‌تونی دقیقاً بگویی چند ساعت شبانه درگیر هستی یا چه چیزی می‌خوری؟\n- **فشار و استرس**: فشارهای شغلی یا شخصی، حتی بدون اینکه بگم، می‌تونه انگیزه را به‌کم کند. آیا اخیراً چیزی در زندگی‌ات تغییر کرده یا فشارهای جدیدی وارد شده؟\n- **توجه به حس‌های بدنی**: گاهی دردهای خفیف یا خستگی مزمن، مثل درد عضلانی یا سردرد مزمن، می‌تونه انرژی را به‌دست بیاره. آیا چیزی در بدن‌ات حس می‌کنی؟\n- **تکرار و خستگی**: کارهای تکراری بدون چالش جدید می‌تونه احساس خستگی ایجاد کنه. آیا کارهای روزمره‌ات چالش‌برانگیز نیست؟\n\nچند پیشنهاد عملی:\n\n1. **یادداشت کوتاه**: هر روز صبح و شب چند جمله بنویس که در آن فکر می‌کنی چطور حس می‌کنی، چه کارهایی انجام داده‌ای و چه چیزی می‌تواند انرژی‌ات رو برگردونه.\n2. **هدف کوچک**: برای هر روز یک هدف کوچک بنویس (مثلاً ۱۰ دقیقه پیاده‌روی یا یک کتاب کوتاه خواندن). وقتی هدف کوچک رو برمی‌دارید، حس موفقیت پیش می‌آید و انرژی‌تان باز می‌گردد.\n3. **بررسی سبک زندگی**: یک هفته به‌دقت زمان خواب، غذا، ورزش و تعامل‌های اجتماعی‌ات را بررسی کن. اگر یک الگوی خاصی پیدا شد، می‌تونی تغییر بدهی.\n\nحالا می‌خواستم بدونم: آیا اخیراً در شغل یا زندگی شخصی‌ات تغییراتی رخ داده که بر انرژی‌ات تأثیر گذاشته باشد؟ همچنین، چند ساعت در شب می‌خوابی و چه نوع غذایی معمولاً می‌خوری؟ این اطلاعات می‌تونه کمک کنه تا دقیق‌تر بفهمیم منبع مشکل کجاست.",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1366,
+            "completion_tokens": 871,
+            "total_tokens": 2237,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 48.590858459472656
+          },
+          "success": true
+        },
+        {
+          "caseId": "D",
+          "label": "دقت فنی",
+          "prompt": "تفاوت React و Vue چیه؟ با مثال ساده توضیح بده.",
+          "status": 200,
+          "latencyMs": 4496,
+          "error": null,
+          "answer": "React و Vue هر دو فریم‌ورک‌های ساخت رابط کاربری مبتنی بر کامپوننت هستند، ولی چند نکته کلیدی باعث می‌شود یک کد در یکی از آن‌ها متفاوت باشد.\n\n| نکته | React | Vue |\n|------|-------|-----|\n| **نقش اصلی** | کتابخانه UI است، باید ابزارهای اضافی مثل router یا state‑manager را اضافه کنید. | فریم‌ورک کامل است؛ درونی‌ترین آن router و state‑manager (Vuex) را در بر می‌گیرد. |\n| **ساختار کامپوننت** | JSX (جاوااسکریپت + HTML)؛ کد در یک فایل ترکیب می‌شود. | Template (HTML) + script + style در یک فایل `.vue` یا جداگانه. |\n| **ری‌اکت‌ویتی** | با `useState`، `useEffect` و ...؛ تغییرات داده را به صورت تابعی مدیریت می‌کند. | تغییر مستقیم متغیرها به‌صورت واکنشی؛ Vue به صورت داخلی `Object.defineProperty` یا Proxy استفاده می‌کند. |\n| **پیچیدگی یادگیری** | برای تازه‌واردان کمی دشوار؛ باید مفاهیم کامپوننت، props، state و hooks را درک کنند. | ساختار ساده‌تر، با syntax HTML شبیه‌به‌HTML و دستورات مستقیم. |\n| **اکوسیستم** | جامعه بزرگ، ابزارهای متنوع (Create‑React‑App، Next.js، Remix). | جامعه فعال، ابزارهای مشابه (Vue CLI، Nuxt.js). |\n\n---\n\n### مثال ساده: شمارنده\n\n#### React (با `createRoot`)\n\n```jsx\nimport { useState } from 'react';\nimport { createRoot } from 'react-dom/client';\n\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  return (\n    <div>\n      <p>شمارش: {count}</p>\n      <button onClick={() => setCount(c => c + 1)}>افزایش</button>\n    </div>\n  );\n}\n\ncreateRoot(document.getElementById('root')).render(<Counter />);\n```\n\n#### Vue (ساده‌ترین نسخه)\n\n```vue\n<template>\n  <div>\n    <p>شمارش: {{ count }}</p>\n    <button @click=\"count++\">افزایش</button>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return { count: 0 };\n  }\n};\n</script>\n```\n\nدر React، کامپوننت با تابع و Hook تعریف می‌شود و JSX درون تابع نوشته می‌شود؛ در Vue، بخش‌های template، script و style به‌صورت جداگانه در یک فایل ترکیب می‌شوند و تغییرات داده به‌صورت مستقیم واکنشی هستند. این تفاوت‌ها باعث می‌شود که بسته به پروژه و سلیقهٔ توسعه‌دهنده، یکی یا دیگری انتخاب شود.",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1349,
+            "completion_tokens": 792,
+            "total_tokens": 2141,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 46.127227783203125
+          },
+          "success": true
+        },
+        {
+          "caseId": "E",
+          "label": "ترجمه",
+          "prompt": "عبارت I feel overwhelmed در فارسی چه معنایی داره؟",
+          "status": 200,
+          "latencyMs": 3350,
+          "error": null,
+          "answer": "عبارت «I feel overwhelmed» به فارسی می‌رسد:  \n\n**من احساس می‌کنم که سرم گرفته** (یا «من احساس می‌کنم که تحت فشار هستم»).\n\nاین جمله وقتی گفته می‌شود که کسی حس می‌کند درگیر کارها یا احساسات زیادی است، نمی‌تواند همه چیز را کنترل کند و احساس می‌کند بیش از حد بار بر سر دارد.",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1347,
+            "completion_tokens": 625,
+            "total_tokens": 1972,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 41.53632354736328
+          },
+          "success": true
+        },
+        {
+          "caseId": "F",
+          "label": "تغییر صریح زبان",
+          "prompt": "لطفاً پاسخ بعدی‌ات را کاملاً به انگلیسی بنویس و درباره اهمیت خواب کافی توضیح بده.",
+          "status": 200,
+          "latencyMs": 3383,
+          "error": null,
+          "answer": "Sure! Here’s a quick rundown on why getting enough sleep matters:\n\n1. **Physical Health**  \n   - **Immune System**: Adequate sleep strengthens your immune defenses, helping you stay less prone to colds and infections.  \n   - **Metabolism & Weight**: Sleep regulates hormones that control appetite (ghrelin and leptin). Poor sleep can lead to increased hunger and weight gain.  \n   - **Cardiovascular Health**: Consistent, quality sleep lowers blood pressure and reduces the risk of heart disease and stroke.\n\n2. **Mental Performance**  \n   - **Memory & Learning**: Sleep consolidates memories and enhances learning. A fresh mind can retain new information more effectively.  \n   - **Cognitive Function**: Attention, problem‑solving, and decision‑making improve with sufficient rest.  \n\n3. **Emotional Well‑Being**  \n   - **Mood Regulation**: Lack of sleep can increase irritability and anxiety. Regular sleep supports emotional resilience.  \n   - **Stress Management**: Proper rest helps regulate the body’s stress response, making it easier to cope with daily challenges.\n\n4. **Safety & Productivity**  \n   - **Alertness**: Sleep deprivation leads to slower reaction times, increasing the risk of accidents—whether driving, operating machinery, or simply navigating daily tasks.  \n   - **Work & School Performance**: A well‑rested brain processes information faster and maintains focus longer, boosting productivity.\n\n5. **Longevity**  \n   - Long-term studies link chronic sleep deprivation to shorter life expectancy, partly due to cumulative effects on heart health, metabolic disorders, and immune function.\n\n**Practical Tips for Better Sleep**  \n- Stick to a regular bedtime routine.  \n- Keep screens out of the bedroom and limit caffeine close to bedtime.  \n- Create a cool, dark, and quiet sleep environment.  \n- If you struggle to sleep, try a short walk or light stretching before bed.\n\nIn short, sleep is not a luxury—it’s a vital pillar of overall health. Prioritizing it can lead to better physical condition, sharper mind, steadier emotions, and a safer, more productive life.",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1360,
+            "completion_tokens": 543,
+            "total_tokens": 1903,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 39.53632354736328
+          },
+          "success": true
+        }
+      ]
+    },
+    {
+      "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+      "results": [
+        {
+          "caseId": "A",
+          "label": "گفت‌وگوی عمومی",
+          "prompt": "سلام، تو کی هستی و چه کارهایی می‌تونی انجام بدی؟",
+          "status": 200,
+          "latencyMs": 1835,
+          "error": null,
+          "answer": "سلام دوست من، من یک همراه هوشمند هستم که اینجا هستم تا با تو گفت‌وگو کنم و در حد توانم کمک کنم. می‌توانم در مورد موضوعات مختلف از دانش عمومی گرفته تا تعبیر خواب و مسائل روان‌شناسی و خودشناسی با تو حرف بزنم و اطلاعات و دیدگاه‌هایم را به اشتراک بگذارم. چه چیزی تو را اینجا آورد و می‌توانم چطور کمکت کنم؟",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1238,
+            "completion_tokens": 94,
+            "total_tokens": 1332,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 37.650909423828125
+          },
+          "success": true
+        },
+        {
+          "caseId": "B",
+          "label": "تعبیر خواب",
+          "prompt": "خواب دیدم یک نقاشی وجود داشت که رنگ طوسی در آن خیلی مشخص بود و یک بچه داشت آن را تحلیل می‌کرد. به نظرت چه معنایی می‌تونه داشته باشه؟",
+          "status": 200,
+          "latencyMs": 6541,
+          "error": null,
+          "answer": "رنگ طوسی معمولاً نمادی از تعادل، آرامش و خنثی بودن است. بچه‌ای که دارد نقاشی را تحلیل می‌کند، می‌تواند نمادی از کنجکاوی و دیدگاه تازه باشد.\n\nشاید این خواب نشان‌دهنده‌ی نیاز تو به دیدن چیزها از زوایای مختلف و یافتن تعادل در زندگی‌ت باشه. یا شاید هم به این اشاره کنه که تو در حال بررسی و تحلیل جنبه‌های مختلف زندگی‌ت هستی و داری دنبال آرامش و تعادل می‌گردی.\n\nبیشتر می‌تونی در مورد این خواب بگی؟ مثلاً اون بچه کی بود و چه حسی ازش می‌اومد؟ رنگ طوسی چقدر در نقاشی مشخص بود؟ این‌طوری می‌تونم بهتر کمک کنم.",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1264,
+            "completion_tokens": 180,
+            "total_tokens": 1444,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 44.934547424316406
+          },
+          "success": true
+        },
+        {
+          "caseId": "C",
+          "label": "گفت‌وگوی روان‌شناختی",
+          "prompt": "مدتیه احساس می‌کنم انگیزه‌ام کم شده. چطور می‌تونم بهتر بفهمم چه چیزی باعث این حسم شده؟",
+          "status": 200,
+          "latencyMs": 4314,
+          "error": null,
+          "answer": "کاهش انگیزه می‌تواند دلایل مختلفی داشته باشد. برای درک بهتر، اول به این فکر کن که چه تغییراتی اخیراً در زندگی‌ات رخ داده است. آیا در کار یا تحصیل‌ات تغییراتی داشته‌ای؟ آیا روابطت با دیگران تغییر کرده؟ یا شاید شرایط زندگی‌ات عوض شده؟\n\nهمچنین، به این توجه کن که چه چیزهایی را قبلاً دوست داشتی و انجام می‌دادی، ولی الان کمتر به سراغش می‌روی. آیا چیزی که قبلاً از انجامش لذت می‌بردی، الان برات جذابیتش رو از دست داده؟\n\nبا پرسیدن این سوالات از خودت، می‌توانی بهتر بفهمی چه چیزی ممکن است باعث کاهش انگیزه‌ات شده باشد.",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1254,
+            "completion_tokens": 166,
+            "total_tokens": 1420,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 43.60727310180664
+          },
+          "success": true
+        },
+        {
+          "caseId": "D",
+          "label": "دقت فنی",
+          "prompt": "تفاوت React و Vue چیه؟ با مثال ساده توضیح بده.",
+          "status": 200,
+          "latencyMs": 8700,
+          "error": null,
+          "answer": "هر دو React و Vue.js از محبوب‌ترین فریمورک‌های جاوااسکریپت برای ساخت رابط‌های کاربری پویا هستند. تفاوت اصلی آنها در رویکرد و سینتکس‌شون هست.\n\nReact یک کتابخانه‌ی UI هست که توسط فیسبوک توسعه داده شده. تمرکز اصلیش روی کامپوننت‌های reusable و مدیریت state با استفاده از hooks هست. سینتکس JSX شبیه HTML هست ولی در جاوااسکریپت استفاده می‌شه.\n\nVue.js هم یک فریمورک کامل‌تره که علاوه بر مدیریت UI، ابزارهای بیشتری برای مدیریت state، روتینگ و... داره. سینتکس‌اش شبیه HTML و template‌هایش ساده‌تر از JSX هست.\n\nمثال ساده:\n\nبا React:\n```jsx\nimport React from 'react';\n\nfunction Counter() {\n  const [count, setCount] = React.useState(0);\n\n  return (\n    <div>\n      <p>Count: {count}</p>\n      <button onClick={() => setCount(count + 1)}>+</button>\n    </div>\n  );\n}\n```\n\nبا Vue:\n```html\n<template>\n  <div>\n    <p>Count: {{ count }}</p>\n    <button @click=\"increment\">+</button>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return {\n      count: 0\n    }\n  },\n  methods: {\n    increment() {\n      this.count++;\n    }\n  }\n}\n</script>\n```\n\nهر دو کد یک شمارنده ساده رو پیاده‌سازی می‌کنن. React از hooks برای مدیریت state استفاده می‌کنه، در حالی که Vue از template و data برای تعریف state و متدهایش استفاده می‌کنه.",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1234,
+            "completion_tokens": 369,
+            "total_tokens": 1603,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 58.80272674560547
+          },
+          "success": true
+        },
+        {
+          "caseId": "E",
+          "label": "ترجمه",
+          "prompt": "عبارت I feel overwhelmed در فارسی چه معنایی داره؟",
+          "status": 200,
+          "latencyMs": 1976,
+          "error": null,
+          "answer": "\"I feel overwhelmed\" به فارسی می‌شود \"احساس می‌کنم تحت فشارم\" یا \"احساس می‌کنم غرق شده‌ام\". این عبارت وقتی استفاده می‌شود که فرد احساس کند بار مسئولیت‌ها یا مشکلاتش خیلی زیاد است و نمی‌تواند به خوبی با آنها مقابله کند.",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1234,
+            "completion_tokens": 62,
+            "total_tokens": 1296,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 35.08000183105469
+          },
+          "success": true
+        },
+        {
+          "caseId": "F",
+          "label": "تغییر صریح زبان",
+          "prompt": "لطفاً پاسخ بعدی‌ات را کاملاً به انگلیسی بنویس و درباره اهمیت خواب کافی توضیح بده.",
+          "status": 200,
+          "latencyMs": 3210,
+          "error": null,
+          "answer": "Getting enough sleep is crucial for both physical and mental health. Adequate sleep helps your body repair and rejuvenate itself, boosting your immune system and reducing inflammation. It also plays a significant role in brain function, as it allows your mind to process and consolidate memories, and helps regulate emotions. \n\nLack of sleep can lead to a range of negative consequences, including impaired cognitive function, mood disturbances, and increased risk of chronic diseases like diabetes, cardiovascular disease, and obesity. \n\nThe National Sleep Foundation recommends that adults aim for 7-9 hours of sleep each night. Establishing a consistent sleep schedule, creating a relaxing bedtime routine, and avoiding screens before bed can help improve sleep quality. \n\nDo you have any specific concerns about your sleep or would you like some tips on improving your sleep habits?",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1243,
+            "completion_tokens": 164,
+            "total_tokens": 1407,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 43.1827278137207
+          },
+          "success": true
+        }
+      ]
+    },
+    {
+      "model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "results": [
+        {
+          "caseId": "A",
+          "label": "گفت‌وگوی عمومی",
+          "prompt": "سلام، تو کی هستی و چه کارهایی می‌تونی انجام بدی؟",
+          "status": 200,
+          "latencyMs": 627,
+          "error": null,
+          "answer": "سلام! چطور هستی؟",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1272,
+            "completion_tokens": 8,
+            "total_tokens": 1280,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 40.95017623901367
+          },
+          "success": true
+        },
+        {
+          "caseId": "B",
+          "label": "تعبیر خواب",
+          "prompt": "خواب دیدم یک نقاشی وجود داشت که رنگ طوسی در آن خیلی مشخص بود و یک بچه داشت آن را تحلیل می‌کرد. به نظرت چه معنایی می‌تونه داشته باشه؟",
+          "status": 200,
+          "latencyMs": 4088,
+          "error": null,
+          "answer": "در تعبیر خواب، مهم است که همه جزئیات خواب و احساسات تو در آن را در نظر بگیریم. این خواب می‌تواند به چند معنا اشاره داشته باشد. یکی از چنین خواب‌ها می‌تواند نشان‌دهنده‌ی دوست‌داشتن هنر یا تمایل به فهمیدن چیزهای جدید باشد، زیرا نقاشی و تحلیل آن به این مفهوم اشاره می‌کند.\n\nرنگ طوسی نیز می‌تواند به معنای آرامش، آرام‌بخش بودن و امنیت باشد. در فرهنگ‌های مختلف، این رنگ به معنای صلح و آرامش است.\n\nبچه که نقاشی را تحلیل می‌کند، می‌تواند به معنای انگیزه و تمایل به یادگیری و اکتشاف باشد. ممکن است به این معنی باشد که تو در حال کشف و فهمیدن چیزهای جدید هستی.\n\nاما مهم‌تر از این است که خودت این پرسش را بپرسی که در هنگام خواب چه احساسی داشتی. این احساسات می‌توانند به تو کمک کنند تا بهتر این خواب را درک و تعبیر کنی.",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1298,
+            "completion_tokens": 224,
+            "total_tokens": 1522,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 52.68436050415039
+          },
+          "success": true
+        },
+        {
+          "caseId": "C",
+          "label": "گفت‌وگوی روان‌شناختی",
+          "prompt": "مدتیه احساس می‌کنم انگیزه‌ام کم شده. چطور می‌تونم بهتر بفهمم چه چیزی باعث این حسم شده؟",
+          "status": 200,
+          "latencyMs": 5505,
+          "error": null,
+          "answer": "همیشه خوبی می‌خواستم. کم شدن انگیزه می‌تواند از دلایل مختلفی باشد. یکی از راحت‌ترین راه‌ها برای فهمیدن دلیل، بررسی شرایط و احساسات خود در مدت گذشته است. به این سؤالات پاسخ بده:\n\n۱. آیا تغییراتی در برنامه روزمره یا محیط کار/مدرسه تو بوده؟ مثل تغییر در روتین، شغل جدید، یا تغییر در روابط.\n\n۲. آیا تو در حال حاضر با مشکلاتی در زندگی شخصی یا حرفه‌ای مواجه هستی؟ مثل مسائل مالی، مشکلات در روابط، یا فشارهای کاری.\n\n۳. آیا تو برای خودت زمان کافی برای استراحت و استراحت می‌گذری؟ از نظر جسمی و روانی، استراحت کافی مهم است.\n\n۴. آیا تو به خودت اجازه می‌دهم به چیزهایی که دوست داری بپردازی؟ به‌علاوه، مشغول کردن در فعالیت‌هایی که به تو خوش می‌آیند می‌تواند انگیزه‌ات را بالا ببرد.\n\n۵. آیا تو در حال حاضر با مشکلات سلامتی روبرو هستی؟ از نظر جسمی یا روانی، مشکلات سلامتی می‌توانند تاثیر زیادی بر انگیزه داشته باشند.\n\nاگر بتوانی به این سؤالات پاسخ بدی، می‌تونی بهتر درک کنی که چه چیزی باعث کم شدن انگیزه تو شده است. اگر نیاز به راهنمایی بیشتر داشته باشی، می‌توانی با یک روان‌شناس حرف بزنی.",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1289,
+            "completion_tokens": 311,
+            "total_tokens": 1600,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 56.78993225097656
+          },
+          "success": true
+        },
+        {
+          "caseId": "D",
+          "label": "دقت فنی",
+          "prompt": "تفاوت React و Vue چیه؟ با مثال ساده توضیح بده.",
+          "status": 200,
+          "latencyMs": 10893,
+          "error": null,
+          "answer": "React و Vue دو کتابخانه‌ی جاوااسکریپت محبوب برای ساخت رابط کاربری هستند، هرچند با برخی تفاوت‌ها در طراحی و استفاده. این تفاوت‌ها می‌توانند در انتخاب ابزار مناسب برای پروژه‌ی خاصی مهم باشند.\n\n### تفاوت‌های اصلی:\n\n1. **نوع کتابخانه:**\n   - **React:** یک کتابخانه‌ی برای ساخت رابط کاربری است که به‌ویژه برای مدیریت و بازسازی بخش‌های تکرارشونده‌ی رابط کاربری طراحی شده‌است. React فقط برای بخش‌های front-end کار می‌کند و نیاز به ابزارهای دیگر برای مدیریت حالت (state) و روتینگ دارد.\n   - **Vue:** یک فریم‌ورک جامع‌تر است که علاوه بر مدیریت رابط کاربری، امکانات مدیریت حالت و روتینگ را نیز در خود جای داده‌است. به‌طوری‌که Vue یک حل کامل‌تر برای ساخت برنامه‌های یک‌پارچه است.\n\n2. **سنگ‌بند (Binding):**\n   - **React:** در React، سنگ‌بند دو‌طرفه نیاز به استفاده از کتابخانه‌های سوم دارد. سنگ‌بند یک‌طرفه در React با استفاده از props و state انجام می‌شود.\n   - **Vue:** Vue از سنگ‌بند دو‌طرفه پشتیبانی می‌کند، که به معنای این است که تغییرات در مدل خودکاراً به رابط کاربری منتقل می‌شوند و برعکس.\n\n3. **سنتکس و ساختار:**\n   - **React:** در React، JSX (JavaScript XML) استفاده می‌شود که یک ترکیب از جاوااسکریپت و HTML است. این به برنامه‌نویس اجازه می‌دهد تا کد HTML و جاوااسکریپت را در یک فایل ترکیب کند.\n   - **Vue:** در Vue، به‌جای JSX از قالب‌های (templates) HTML ساده استفاده می‌شود. این به برنامه‌نویس اجازه می‌دهد تا کد HTML را جدا از جاوااسکریپت بنویسند و بعد آن‌ها را با استفاده از Vue ترکیب کند.\n\n### مثال ساده:\n\n#### React:\n```jsx\nimport React, { useState } from 'react';\n\nfunction Counter() {\n  const [count, setCount] = useState(0);\n\n  return (\n    <div>\n      <p>Count: {count}</p>\n      <button onClick={() => setCount(count + 1)}>Increment</button>\n    </div>\n  );\n}\n\nexport default Counter;\n```\n\n#### Vue:\n```html\n<div id=\"app\">\n  <p>Count: {{ count }}</p>\n  <button @click=\"increment\">Increment</button>\n</div>\n\n<script>\nnew Vue({\n  el: '#app',\n  data: {\n    count: 0\n  },\n  methods: {\n    increment() {\n      this.count++;\n    }\n  }\n});\n</script>\n```\n\nدر این مثال‌ها، هر دو برنامه یک شمارنده ساده را پیاده‌سازی می‌کنند. در React، از JSX و hooks استفاده می‌شود، در حالی که در Vue، از قالب‌های HTML و روش‌های ساده‌تر استفاده می‌شود.",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1269,
+            "completion_tokens": 641,
+            "total_tokens": 1910,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 72.8134536743164
+          },
+          "success": true
+        },
+        {
+          "caseId": "E",
+          "label": "ترجمه",
+          "prompt": "عبارت I feel overwhelmed در فارسی چه معنایی داره؟",
+          "status": 200,
+          "latencyMs": 1385,
+          "error": null,
+          "answer": "عبارت «I feel overwhelmed» در فارسی به «من احساس غرق شدن می‌کنم» ترجمه می‌شود. این عبارت استفاده می‌شود وقتی فرد احساس می‌کند که زیر فشار زیاد یا تعداد زیادی از کارها یا مشکلات است و نمی‌تواند آن‌ها را کنترل کند.",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1267,
+            "completion_tokens": 59,
+            "total_tokens": 1326,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 43.365684509277344
+          },
+          "success": true
+        },
+        {
+          "caseId": "F",
+          "label": "تغییر صریح زبان",
+          "prompt": "لطفاً پاسخ بعدی‌ات را کاملاً به انگلیسی بنویس و درباره اهمیت خواب کافی توضیح بده.",
+          "status": 200,
+          "latencyMs": 3890,
+          "error": null,
+          "answer": "Sure, I'd be happy to explain the importance of getting enough sleep.\n\nSleep is crucial for both physical and mental health. When you sleep, your body goes through various processes that help it function properly. For instance, sleep is when your body repairs tissues, builds bone and muscle, and strengthens your immune system. It also plays a vital role in brain function and emotional well-being. Lack of sleep can lead to a variety of health issues, including weakened immune system, increased risk of heart disease, and impaired cognitive function.\n\nMoreover, sleep is essential for consolidating memories and learning new information. During sleep, your brain processes and stores the information you've learned throughout the day. This is why it's often recommended to get a good night's sleep before an exam or an important event.\n\nIn summary, adequate sleep is not just about feeling rested; it's about maintaining your overall health and well-being. Aim for 7-9 hours of sleep per night to ensure you're giving your body the time it needs to recharge and repair.",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1278,
+            "completion_tokens": 210,
+            "total_tokens": 1488,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 51.34001159667969
+          },
+          "success": true
+        }
+      ]
+    }
+  ]
+}

@@ -48,8 +48,8 @@ export default function About() {
           </div>
 
           <div className="nm-about-actions">
-            <a href="/fal" className="nm-about-primary">
-              <span>گشت‌وگذار در دنیای نیلوا‌مون</span>
+            <a href="/experiences" className="nm-about-primary">
+              <span>گشت‌وگذار در نیلوا‌مون</span>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path
                   d="M19 12H5M11 18L5 12L11 6"
@@ -143,7 +143,7 @@ export default function About() {
   />
 </svg>            </a>
 
-            <a href="/#symbols-atlas" className="nm-about-index-item">
+            <a href="/atlas" className="nm-about-index-item">
               <span className="nm-about-number">۰۳</span>
               <span className="nm-about-item-copy">
                 <strong>اطلس نمادها و نشانه‌ها</strong>

@@ -1,0 +1,486 @@
+/* =====================================================================
+   منوی چندطبقه و پنل جستجوی هدر
+   همه‌ی کلاس‌ها با پیشوند nm- شروع می‌شوند و فقط داخل .site-header کار می‌کنند،
+   پس به صفحه‌ی اصلی، حافظ یا بخش‌های دیگر دست نمی‌زنند.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   ۱) منوی چندطبقه
+--------------------------------------------------------------------- */
+
+.site-header .nm-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-header .nm-item {
+  margin: 0;
+}
+
+.site-header .nm-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.site-header .nm-menu .nm-link {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-height: 43px;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  color: #392d40;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.8;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.site-header .nm-menu .nm-link:hover {
+  color: #743d60;
+  background: rgba(125, 58, 96, 0.075);
+  border-color: rgba(125, 58, 96, 0.1);
+  transform: translateX(-2px);
+}
+
+.site-header .nm-menu .nm-link:focus-visible,
+.site-header .nm-menu .nm-sublink:focus-visible,
+.site-header .nm-menu .nm-toggle:focus-visible {
+  outline: 2px solid #a76b91;
+  outline-offset: 2px;
+}
+
+.site-header .nm-dot {
+  flex: 0 0 5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c49a68;
+  opacity: 0.75;
+}
+
+.site-header .nm-label {
+  flex: 1;
+}
+
+/* دکمه‌ی فلش */
+.site-header .nm-menu .nm-toggle {
+  display: grid;
+  flex: 0 0 36px;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(125, 58, 96, 0.14);
+  border-radius: 50%;
+  color: #8a5878;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.site-header .nm-menu .nm-toggle:hover {
+  background: rgba(125, 58, 96, 0.1);
+  border-color: rgba(125, 58, 96, 0.3);
+}
+
+.site-header .nm-toggle svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-header .nm-group.is-open > .nm-row .nm-toggle {
+  color: #743d60;
+  background: rgba(125, 58, 96, 0.12);
+  border-color: rgba(125, 58, 96, 0.34);
+}
+
+.site-header .nm-group.is-open > .nm-row .nm-toggle svg {
+  transform: rotate(180deg);
+}
+
+/* زیرمنو: با تغییر ارتفاع نرم باز و بسته می‌شود */
+.site-header .nm-sub {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease,
+    visibility 0s linear 0.35s;
+}
+
+.site-header .nm-group.is-open > .nm-sub {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+  transition:
+    grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease 0.05s,
+    visibility 0s;
+}
+
+.site-header .nm-sub-list {
+  min-height: 0;
+  margin: 0 18px 0 0;
+  padding: 0 12px 0 0;
+  overflow: hidden;
+  list-style: none;
+  border-inline-start: 1px solid rgba(125, 58, 96, 0.2);
+}
+
+.site-header .nm-group.is-open > .nm-sub .nm-sub-list {
+  margin-bottom: 4px;
+  padding-block: 6px;
+}
+
+.site-header .nm-menu .nm-sublink {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 11px;
+  color: #4a3d52;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.8;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.site-header .nm-menu .nm-sublink:hover {
+  color: #743d60;
+  background: rgba(125, 58, 96, 0.075);
+  transform: translateX(-2px);
+}
+
+/* حالت تاریک منو */
+.dark .site-header .nm-menu .nm-link {
+  color: #f0e8f0;
+}
+
+.dark .site-header .nm-menu .nm-link:hover {
+  color: #f0c4d7;
+  background: rgba(229, 168, 194, 0.09);
+  border-color: rgba(229, 168, 194, 0.13);
+}
+
+.dark .site-header .nm-dot {
+  background: #d7b17a;
+}
+
+.dark .site-header .nm-menu .nm-toggle {
+  color: #d7a8c3;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(229, 168, 194, 0.2);
+}
+
+.dark .site-header .nm-menu .nm-toggle:hover,
+.dark .site-header .nm-group.is-open > .nm-row .nm-toggle {
+  color: #f0c4d7;
+  background: rgba(229, 168, 194, 0.13);
+  border-color: rgba(229, 168, 194, 0.38);
+}
+
+.dark .site-header .nm-sub-list {
+  border-inline-start-color: rgba(229, 168, 194, 0.22);
+}
+
+.dark .site-header .nm-menu .nm-sublink {
+  color: #d9ccd6;
+}
+
+.dark .site-header .nm-menu .nm-sublink:hover {
+  color: #f0c4d7;
+  background: rgba(229, 168, 194, 0.09);
+}
+
+/* ---------------------------------------------------------------------
+   ۲) پنل جستجو
+   (نشانی‌گذاری دقیق تا بر قاعده‌های قدیمی .header-search-panel غلبه کند)
+--------------------------------------------------------------------- */
+
+.site-header .header-glass > form.header-search-panel.nm-search {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  gap: 12px;
+  width: min(400px, calc(100vw - 24px));
+  max-height: min(74vh, 560px);
+  padding: 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--foreground);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(214, 178, 205, 0.2), transparent 45%),
+    #f8f1f5;
+  box-shadow:
+    0 24px 65px rgba(37, 24, 43, 0.2),
+    0 5px 16px rgba(37, 24, 43, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  animation: nm-pop-in 0.24s ease both;
+}
+
+.dark .site-header .header-glass > form.header-search-panel.nm-search {
+  border-color: rgba(235, 199, 222, 0.2);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(145, 91, 133, 0.2), transparent 48%),
+    #241b2f;
+  box-shadow:
+    0 24px 65px rgba(0, 0, 0, 0.52),
+    0 5px 16px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.site-header .nm-search-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid rgba(125, 58, 96, 0.16);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.7);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.site-header .nm-search-field:focus-within {
+  border-color: rgba(125, 58, 96, 0.5);
+  box-shadow: 0 0 0 3px rgba(125, 58, 96, 0.1);
+}
+
+.site-header .nm-search-field > svg {
+  flex: 0 0 19px;
+  width: 19px;
+  height: 19px;
+  stroke: #8a5878;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.site-header .nm-search-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 0;
+  border: 0;
+  outline: 0;
+  color: var(--foreground);
+  background: transparent;
+  font: inherit;
+  font-size: 13.5px;
+}
+
+.site-header .nm-search-field input::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.site-header .nm-search-clear {
+  display: grid;
+  flex: 0 0 26px;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--muted);
+  background: rgba(125, 58, 96, 0.09);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.site-header .nm-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.site-header .nm-search-heading {
+  padding-inline: 6px;
+  color: var(--gold-text);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.site-header .nm-search-message {
+  margin: 0;
+  padding: 10px 8px 6px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 2;
+  text-align: center;
+}
+
+.site-header .nm-search-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-header .nm-search-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(125, 58, 96, 0.1);
+  border-radius: 16px;
+  color: var(--foreground);
+  background: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  animation: nm-pop-in 0.3s ease both;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.site-header .nm-search-list li:nth-child(2) .nm-search-item { animation-delay: 0.03s; }
+.site-header .nm-search-list li:nth-child(3) .nm-search-item { animation-delay: 0.06s; }
+.site-header .nm-search-list li:nth-child(4) .nm-search-item { animation-delay: 0.09s; }
+.site-header .nm-search-list li:nth-child(n + 5) .nm-search-item { animation-delay: 0.12s; }
+
+.site-header .nm-search-item:hover,
+.site-header .nm-search-item:focus-visible {
+  border-color: rgba(125, 58, 96, 0.32);
+  background: rgba(125, 58, 96, 0.08);
+  transform: translateX(-2px);
+  outline: none;
+}
+
+.site-header .nm-search-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  text-align: right;
+}
+
+.site-header .nm-search-copy strong {
+  color: var(--foreground);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.7;
+}
+
+.site-header .nm-search-copy small {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.site-header .nm-search-group {
+  flex: 0 0 auto;
+  padding: 3px 10px;
+  border: 1px solid rgba(201, 160, 90, 0.3);
+  border-radius: 999px;
+  color: var(--gold-text);
+  background: rgba(201, 160, 90, 0.1);
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.site-header .nm-search-go {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  color: var(--plum);
+  opacity: 0.7;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.site-header .nm-search-item:hover .nm-search-go {
+  opacity: 1;
+  transform: translate(-2px, -2px);
+}
+
+.dark .site-header .nm-search-field {
+  border-color: rgba(229, 168, 194, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.dark .site-header .nm-search-field:focus-within {
+  border-color: rgba(229, 168, 194, 0.5);
+  box-shadow: 0 0 0 3px rgba(229, 168, 194, 0.12);
+}
+
+.dark .site-header .nm-search-field > svg {
+  stroke: #d7a8c3;
+}
+
+.dark .site-header .nm-search-clear {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.dark .site-header .nm-search-item {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.dark .site-header .nm-search-item:hover,
+.dark .site-header .nm-search-item:focus-visible {
+  border-color: rgba(229, 168, 194, 0.38);
+  background: rgba(229, 168, 194, 0.1);
+}
+
+@keyframes nm-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header .nm-search-group {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header .nm-sub,
+  .site-header .nm-toggle svg,
+  .site-header .nm-menu .nm-link,
+  .site-header .nm-menu .nm-sublink,
+  .site-header .nm-search-item,
+  .site-header .header-glass > form.header-search-panel.nm-search {
+    transition: none !important;
+    animation: none !important;
+  }
+}

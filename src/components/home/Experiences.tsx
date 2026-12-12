@@ -523,6 +523,25 @@ export default function Experiences() {
                   بیان افکار و راهنمایی، دوستی و گفت‌وگو بدون قضاوت
                 </li>
               </ul>
+
+              <a className="exp-cta" href="/tabir-khab/ai">
+                شروع گفت‌وگو با هوش مصنوعی
+                <svg
+                  viewBox="0 0 24 24"
+                  width="17"
+                  height="17"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M19 12H5M11 18L5 12L11 6"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </a>
             </div>
 
             <div className="exp-ai-window">
@@ -737,6 +756,12 @@ export default function Experiences() {
               );
             })}
           </div>
+        </div>
+
+        <div className="home-more">
+          <a href="/fal" className="nv-button nv-button--primary">
+            مشاهده همه فال‌ها
+          </a>
         </div>
       </div>
     </section>

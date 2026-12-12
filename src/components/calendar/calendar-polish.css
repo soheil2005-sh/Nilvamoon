@@ -1,0 +1,122 @@
+/* =====================================================================
+   جلوه‌های شیشه‌ای و انیمیشن صفحه‌ی تقویم
+   فقط داخل .nv-page--calendar کار می‌کند؛ هیچ صفحه‌ی دیگری (صفحه‌ی اصلی،
+   حافظ و ...) تحت تأثیر نیست. ظاهر حافظ فقط الهام‌بخش بوده است.
+   ===================================================================== */
+
+/* پنل‌ها: شیشه‌ی مات‌تر، لبه و سایه‌ی ظریف */
+.nv-page--calendar :is(.nv-cal, .nv-conv, .nv-note, .nv-table-wrap, .nv-trail__item) {
+  border-color: var(--glass-border);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  backdrop-filter: blur(22px) saturate(165%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 20px 50px -30px rgba(35, 28, 46, 0.4);
+}
+
+.dark .nv-page--calendar :is(.nv-cal, .nv-conv, .nv-note, .nv-table-wrap, .nv-trail__item) {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 20px 50px -30px rgba(0, 0, 0, 0.6);
+}
+
+/* ظاهر شدن نرم هنگام اسکرول (در مرورگرهای بدون پشتیبانی، بدون انیمیشن و کاملاً دیدنی) */
+@keyframes nvc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nvc-pop {
+  0% {
+    transform: scale(0.9);
+  }
+  60% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes nvc-swap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .nv-page--calendar :is(.nv-cal, .nv-conv, .nv-note, .nv-table-wrap, .nv-trail) {
+      animation: nvc-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+/* روز انتخاب‌شده و روز امروز */
+.nv-page--calendar .nv-cal__cell {
+  font-variant-numeric: tabular-nums;
+}
+
+.nv-page--calendar .nv-cal__cell.is-selected {
+  animation: nvc-pop 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nv-page--calendar .nv-cal__cell:active {
+  transform: scale(0.96);
+}
+
+/* عدد و عنوان ماه هنگام عوض شدن نرم ظاهر می‌شوند */
+.nv-page--calendar .nv-cal__month,
+.nv-page--calendar .nv-conv__value {
+  animation: nvc-swap 0.35s ease both;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ردیف‌های نتیجه‌ی تبدیل پشت سر هم ظاهر می‌شوند */
+.nv-page--calendar .nv-conv__row {
+  animation: nvc-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nv-page--calendar .nv-conv__row:nth-child(2) {
+  animation-delay: 0.06s;
+}
+
+.nv-page--calendar .nv-conv__row:nth-child(3) {
+  animation-delay: 0.12s;
+}
+
+/* دکمه‌ها و گزینه‌های قابل انتخاب */
+.nv-page--calendar :is(.nv-button, .nv-cal__system, .nv-conv__system, .nv-cal__nav, .nv-cal__today-button, .nv-conv__copy) {
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.nv-page--calendar :is(.nv-button, .nv-cal__system, .nv-conv__system, .nv-cal__nav, .nv-cal__today-button, .nv-conv__copy):active {
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-page--calendar *,
+  .nv-page--calendar *::before,
+  .nv-page--calendar *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

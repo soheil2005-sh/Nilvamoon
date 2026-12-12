@@ -1,31 +1,52 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
-import DreamInput from "@/components/dream/DreamInput";
-import DreamIntro from "@/components/dream/DreamIntro";
-import DreamPaths from "@/components/dream/DreamPaths";
-import JsonLd from "@/components/sections/JsonLd";
-import { SectionTrail } from "@/components/sections/SectionParts";
 import FortunePageShell from "@/components/fortune/shared/FortunePageShell";
-import FortuneRelatedLinks from "@/components/fortune/shared/FortuneRelatedLinks";
+import JsonLd from "@/components/sections/JsonLd";
+import SectionIcon from "@/components/sections/SectionIcon";
 import { breadcrumbJsonLd, webPageJsonLd } from "@/lib/seo";
 
+const TITLE = "تعبیر خواب با هوش مصنوعی و کتابخانه‌ی نمادها";
+const DESCRIPTION =
+  "خوابت را با همراه هوشمند نیلوا‌مون بخوان یا در کتابخانه‌ی الفبایی نمادهای خواب جست‌وجو کن؛ دو مسیر مستقل برای شناختن خواب‌ها.";
+
 export const metadata: Metadata = {
-  title: "تعبیر خواب با هوش مصنوعی فارسی",
-  description:
-    "خوابت را بنویس و تعبیر نمادین آن را با هوش مصنوعی نیلوا‌مون بخوان؛ نمادهای اصلی خواب، معنای احتمالی و یک توصیه آرامش‌بخش.",
-  alternates: {
-    canonical: "/tabir-khab",
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: "/tabir-khab" },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "/tabir-khab",
+    locale: "fa_IR",
+    type: "website",
   },
 };
 
-export default function DreamPage() {
+const AI_POINTS = ["گفت‌وگوی چندمرحله‌ای", "خواندن نمادها", "لحن آرام و محتاط"];
+const LIBRARY_POINTS = ["مرور الفبای فارسی", "دسته‌بندی موضوعی", "جست‌وجوی ساده"];
+
+const MIND_CARDS = [
+  {
+    icon: "book",
+    title: "پردازش خاطرات",
+    text: "مغز هنگام خواب همچنان در حال پردازش و سازمان‌دهی اطلاعات و تجربه‌های روزانه است. بعضی از خاطرات ممکن است در قالب تصاویر و اتفاقات خواب ظاهر شوند.",
+  },
+  {
+    icon: "mind",
+    title: "بازتاب احساسات",
+    text: "هیجان‌ها و دغدغه‌های ذهنی گاهی در محتوای خواب بازتاب پیدا می‌کنند. احساس ترس، شادی، دلتنگی یا اضطراب ممکن است با تصاویر مختلف همراه شود.",
+  },
+  {
+    icon: "sparkles",
+    title: "ترکیب و بازسازی ذهنی",
+    text: "خواب‌ها همیشه روایت‌های منطقی و پیوسته نیستند. ذهن می‌تواند خاطرات، تصاویر و تجربه‌های متفاوت را به شکل‌هایی تازه و غیرمنتظره کنار هم قرار دهد.",
+  },
+];
+
+export default function DreamHubPage() {
   return (
-    <FortunePageShell
-      breadcrumbs={[
-        { label: "فال‌ها", href: "/fal" },
-        { label: "تعبیر خواب" },
-      ]}
-    >
+    <FortunePageShell breadcrumbs={[{ label: "تعبیر خواب" }]}>
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "خانه", path: "/" },
@@ -34,89 +55,142 @@ export default function DreamPage() {
       />
       <JsonLd
         data={webPageJsonLd({
-          name: "تعبیر خواب با هوش مصنوعی فارسی",
-          description:
-            "خوابت را بنویس و تعبیر نمادین آن را با هوش مصنوعی نیلوا‌مون بخوان؛ نمادهای اصلی خواب، معنای احتمالی و یک توصیه آرامش‌بخش.",
+          name: TITLE,
+          description: DESCRIPTION,
           path: "/tabir-khab",
         })}
       />
 
-      <div className="pb-12 nv-page nv-page--dream">
-        <DreamIntro />
+      <div className="nv-page nv-page--dream nv-dh">
+        <header className="nv-dh-hero">
+          <p className="nv-dh-eyebrow">
+            <span aria-hidden="true">✦</span>
+            دنیای خواب و نمادها
+          </p>
 
-        <DreamPaths />
+          <h1 className="nv-dh-title">خواب‌هایت را از زاویه‌ای تازه بخوان</h1>
 
-        <section id="dream-ai" className="nv-dream-ai" aria-labelledby="dream-ai-title">
-          <header className="nv-dream-ai__head">
-            <p className="nv-dream-ai__eyebrow">مسیر هوش مصنوعی</p>
-            <h2 id="dream-ai-title" className="nv-dream-ai__title">
-              خوابت را برای تعبیر بنویس
+          <p className="nv-dh-lead">
+            گاهی یک خواب، تصویری از احساسات، خاطرات و اتفاقات روزمره‌ی ماست. در
+            نیلوا‌مون می‌توانی خواب خودت را با کمک هوش مصنوعی بررسی کنی یا در
+            میان نمادهای گوناگون کتابخانه جست‌وجو کنی.
+          </p>
+
+          <ul className="nv-dh-meta">
+            <li>فارسی و راست‌به‌چپ</li>
+            <li>بدون حساب کاربری</li>
+            <li>دو مسیر مستقل</li>
+          </ul>
+        </header>
+
+        <div className="nv-dh-cards">
+          <Link href="/tabir-khab/ai" className="nv-dh-card nv-dh-card--ai">
+            <span className="nv-dh-card__media" aria-hidden="true" />
+            <span className="nv-dh-card__shine" aria-hidden="true" />
+
+            <span className="nv-dh-card__body">
+              <span className="nv-dh-card__top">
+                <span className="nv-dh-card__badge">تجربه‌ی گفت‌وگو</span>
+                <span className="nv-dh-card__icon" aria-hidden="true">
+                  <SectionIcon name="sparkles" size={20} />
+                </span>
+              </span>
+
+              <span className="nv-dh-card__title">
+                تعبیر خواب با هوش مصنوعی
+              </span>
+
+              <span className="nv-dh-card__text">
+                خوابت را با کلمات خودت بنویس. همراه هوشمند نیلوا‌مون نمادهای
+                اصلی را بررسی می‌کند و برداشت‌های احتمالی را در قالب پاسخی منظم
+                و قابل‌فهم به تو ارائه می‌دهد.
+              </span>
+
+              <span className="nv-dh-card__points">
+                {AI_POINTS.map((point) => (
+                  <span key={point} className="nv-dh-point">
+                    {point}
+                  </span>
+                ))}
+              </span>
+
+              <span className="nv-dh-card__cta">
+                شروع گفت‌وگو
+                <span aria-hidden="true">←</span>
+              </span>
+            </span>
+          </Link>
+
+          <Link
+            href="/tabir-khab/library"
+            className="nv-dh-card nv-dh-card--library"
+          >
+            <span className="nv-dh-card__media" aria-hidden="true" />
+            <span className="nv-dh-card__shine" aria-hidden="true" />
+
+            <span className="nv-dh-card__body">
+              <span className="nv-dh-card__top">
+                <span className="nv-dh-card__badge">مرجع نمادها</span>
+                <span className="nv-dh-card__icon" aria-hidden="true">
+                  <SectionIcon name="book" size={20} />
+                </span>
+              </span>
+
+              <span className="nv-dh-card__title">کتابخانه‌ی تعبیر خواب</span>
+
+              <span className="nv-dh-card__text">
+                در میان نمادهای خواب جست‌وجو کن، از حروف الفبای فارسی شروع کن و
+                برداشت‌های مختلف درباره‌ی هر نماد را بخوان.
+              </span>
+
+              <span className="nv-dh-card__points">
+                {LIBRARY_POINTS.map((point) => (
+                  <span key={point} className="nv-dh-point">
+                    {point}
+                  </span>
+                ))}
+              </span>
+
+              <span className="nv-dh-card__cta">
+                ورود به کتابخانه
+                <span aria-hidden="true">←</span>
+              </span>
+            </span>
+          </Link>
+        </div>
+
+        <section className="nv-dh-mind" aria-labelledby="nv-dh-mind-title">
+          <header className="nv-dh-mind__head">
+            <p className="nv-dh-mind__eyebrow">خواب و ذهن</p>
+            <h2 id="nv-dh-mind-title" className="nv-dh-mind__title">
+              چرا خواب می‌بینیم؟
             </h2>
-            <p className="nv-dream-ai__lead">
-              هرچه از خوابت یادت مانده بنویس؛ مکان، آدم‌ها، احساس و اتفاق
-              اصلی. نیلوا نمادها را جدا می‌کند و با لحنی ملایم برداشت نمادین
-              هر کدام را می‌گوید.
+            <p className="nv-dh-mind__lead">
+              خواب دیدن بخشی طبیعی از فعالیت مغز در زمان استراحت است. تجربه‌های
+              روزانه، خاطرات، هیجان‌ها و حتی دغدغه‌هایی که در طول روز با آن‌ها
+              درگیر بوده‌ایم، می‌توانند در شکل‌گیری محتوای خواب نقش داشته باشند.
+              به همین دلیل، خواب‌ها گاهی ترکیبی از اتفاقات آشنا و تصاویر عجیب و
+              غیرمنتظره‌اند.
             </p>
           </header>
 
-          <DreamInput />
-        </section>
+          <div className="nv-dh-mind__grid">
+            {MIND_CARDS.map((item) => (
+              <article key={item.title} className="nv-dh-mind__item">
+                <span className="nv-dh-mind__icon" aria-hidden="true">
+                  <SectionIcon name={item.icon} size={19} />
+                </span>
+                <h3 className="nv-dh-mind__item-title">{item.title}</h3>
+                <p className="nv-dh-mind__text">{item.text}</p>
+              </article>
+            ))}
+          </div>
 
-        <section className="mx-auto mt-20 max-w-3xl">
-          <h2 className="text-xl font-bold sm:text-2xl" style={{ color: "var(--foreground)" }}>
-            تعبیر خواب با هوش مصنوعی چگونه کار می‌کند؟
-          </h2>
-
-          <p className="mt-5 text-sm leading-9 sm:text-base" style={{ color: "var(--muted)" }}>
-            خوابت را به فارسی و تا حداکثر ۵۰۰ حرف می‌نویسی. نیلوا نمادهای اصلی
-            خواب را جدا می‌کند، یک معنای احتمالی برایشان می‌نویسد و در پایان یک
-            توصیه‌ی آرامش‌بخش اضافه می‌کند. لحن پاسخ گرم و ملایم است و پیش‌بینی
-            قطعی نمی‌دهد.
-          </p>
-
-          <p className="mt-4 text-sm leading-9 sm:text-base" style={{ color: "var(--muted)" }}>
-            اگر خوابت را کامل به یاد نداری، همان چیزهایی را بنویس که مانده‌اند:
-            مکان، آدم‌ها، احساس و اتفاق اصلی. همین جزئیات برای خواندن نمادها
-            کافی است.
-          </p>
-
-          <h2 className="mt-10 text-xl font-bold" style={{ color: "var(--foreground)" }}>
-            چند نکته درباره‌ی تعبیر خواب
-          </h2>
-
-          <p className="mt-4 text-sm leading-9" style={{ color: "var(--muted)" }}>
-            تعبیر خواب جنبه‌ی سرگرمی و الهام دارد و جای مشورت پزشکی یا روان‌شناختی
-            را نمی‌گیرد. اگر خواب‌های ناراحت‌کننده و تکرارشونده می‌بینی، صحبت با
-            یک متخصص می‌تواند بیشتر کمک کند. تعبیرهای این بخش بر پایه‌ی نمادها
-            نوشته می‌شوند و حکم قطعی نیستند.
+          <p className="nv-dh-mind__closing">
+            به همین دلیل، برای بررسی یک خواب بهتر است علاوه بر نمادهای آن، به
+            احساسات و شرایط زندگی خودمان هم توجه کنیم.
           </p>
         </section>
-
-        <SectionTrail
-          title="ادامه‌ی مسیر"
-          items={[
-            {
-              label: "کتابخانه",
-              title: "کتابخانه‌ی تعبیر خواب",
-              description: "نمادها را بر اساس حروف الفبا یا موضوع پیدا کن.",
-              href: "/tabir-khab/library",
-            },
-            {
-              label: "هوش مصنوعی",
-              title: "هوش مصنوعی نیلوا‌مون",
-              description: "قابلیت‌های هوش مصنوعی و مسیرهای در دسترس.",
-              href: "/ai",
-            },
-            {
-              label: "روان‌شناسی",
-              title: "خواب و ذهن",
-              description: "مقاله‌های آموزشی درباره‌ی ذهن و سلامت روان.",
-              href: "/psychology",
-            },
-          ]}
-        />
-
-        <FortuneRelatedLinks current="/tabir-khab" />
       </div>
     </FortunePageShell>
   );

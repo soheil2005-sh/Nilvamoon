@@ -1,18 +1,27 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 import CalendarExperience from "@/components/calendar/CalendarExperience";
 import DateConverter from "@/components/calendar/DateConverter";
+import "@/components/calendar/calendar-polish.css";
 import JsonLd from "@/components/sections/JsonLd";
 import SectionHero from "@/components/sections/SectionHero";
-import { SectionHeading, SectionNote } from "@/components/sections/SectionParts";
-import PageLinks from "@/components/shared/PageLinks";
+import {
+  SectionHeading,
+  SectionNote,
+  SectionTrail,
+} from "@/components/sections/SectionParts";
 import FortunePageShell from "@/components/fortune/shared/FortunePageShell";
+import {
+  JALALI_MONTHS,
+  HIJRI_MONTHS,
+  faNumber,
+  jalaliToGregorian,
+} from "@/lib/calendar";
 import { breadcrumbJsonLd, webPageJsonLd } from "@/lib/seo";
 
 const TITLE = "تقویم شمسی، قمری و میلادی با تبدیل تاریخ";
 const DESCRIPTION =
-  "تقویم آنلاین نیلوا‌مون با تاریخ امروز در سه تقویم شمسی، قمری و میلادی؛ مرور ماه‌ها، دیدن تاریخ هر روز و ابزار تبدیل تاریخ شمسی به میلادی و قمری.";
+  "تقویم آنلاین نیلوا‌مون با تاریخ امروز در سه تقویم شمسی، قمری و میلادی؛ مرور ماه‌ها، دیدن تاریخ هر روز و ابزار تبدیل تاریخ شمسی به میلادی و قمری، همه در یک صفحه.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -32,6 +41,13 @@ const crumbs = [
   { name: "تقویم", path: "/calendar" },
 ];
 
+// نمونه‌های ثابت؛ از همان موتور تقویم پروژه محاسبه می‌شوند.
+const examples = [
+  { jalali: [1405, 9, 17] as const, label: "۱۷ آذر ۱۴۰۵" },
+  { jalali: [1403, 1, 1] as const, label: "۱ فروردین ۱۴۰۳" },
+  { jalali: [1370, 1, 1] as const, label: "۱ فروردین ۱۳۷۰" },
+];
+
 export default function CalendarPage() {
   return (
     <FortunePageShell breadcrumbs={[{ label: "تقویم" }]}>
@@ -49,20 +65,21 @@ export default function CalendarPage() {
         <SectionHero
           tone="calendar"
           eyebrow="تقویم نیلوا‌مون"
-          title="سه تقویم، یک نگاه روشن به امروز"
-          lead="تاریخ امروز را در تقویم شمسی، قمری و میلادی ببین، ماه‌ها را ورق بزن و هر روز را با معادل‌هایش بخوان. زیر تقویم، ابزار تبدیل تاریخ آماده است."
+          title="سه تقویم و تبدیل تاریخ، در یک صفحه"
+          lead="تاریخ امروز را در تقویم شمسی، قمری و میلادی ببین، ماه‌ها را ورق بزن و بدون رفتن به صفحه‌ی دیگر، هر تاریخی را به دو تقویم دیگر تبدیل کن."
           meta={["شمسی و رسمی ایران", "قمری بر پایه‌ی ام‌القری", "میلادی"]}
           actions={[
             { label: "تبدیل تاریخ", href: "#date-converter", primary: true },
-            { label: "راهنمای تقویم‌ها", href: "/calendar/tabdil-tarikh" },
+            { label: "راهنمای تقویم‌ها", href: "#calendar-guide" },
           ]}
         />
 
         <CalendarExperience />
+
         <div id="date-converter" className="nv-anchor" />
         <DateConverter />
 
-        <section className="nv-prose">
+        <section id="calendar-guide" className="nv-prose">
           <SectionHeading
             eyebrow="راهنمای کوتاه"
             title="تقویم شمسی، قمری و میلادی چگونه کنار هم می‌آیند؟"
@@ -95,50 +112,110 @@ export default function CalendarPage() {
             </p>
           </SectionNote>
 
-          <h3>تبدیل تاریخ شمسی به میلادی</h3>
+          <h3>تبدیل تاریخ مرحله‌به‌مرحله</h3>
+          <ol>
+            <li>تقویم مبدأ را انتخاب کن: شمسی، میلادی یا قمری.</li>
+            <li>سال، ماه و روز را وارد کن. تعداد روزهای هر ماه خودکار تنظیم می‌شود.</li>
+            <li>
+              نتیجه را در سه ردیف ببین؛ ردیف مبدأ با نشان «مبدأ» مشخص شده است.
+            </li>
+            <li>
+              با دکمه‌ی کپی، تاریخ کامل همان ردیف را برای پیام یا سند خود
+              بردار.
+            </li>
+          </ol>
+
+          <h3>نمونه‌های واقعی</h3>
           <p>
-            برای تبدیل تاریخ شمسی به میلادی، سال شمسی را در ابزار بالا وارد کن،
-            ماه و روز را انتخاب کن و نتیجه را در هر سه تقویم ببین. همین ابزار
-            برعکس هم کار می‌کند: تاریخ میلادی یا قمری را وارد می‌کنی و معادل
-            شمسی‌اش را می‌گیری. اگر دنبال توضیح کامل‌تر و مثال‌های بیشتر
-            هستی،{" "}
-            <Link href="/calendar/tabdil-tarikh">
-              راهنمای تبدیل تاریخ
-            </Link>{" "}
-            را بخوان.
+            چند نمونه که با همین موتور محاسبه شده‌اند؛ می‌توانی آن‌ها را در
+            ابزار بالا هم امتحان کنی:
           </p>
 
-          <h3>این تقویم برای چه کاری مناسب است؟</h3>
-          <p>
-            برای پیدا کردن تاریخ امروز، دیدن معادل میلادی و قمری یک روز،
-            برنامه‌ریزی مناسبت‌ها و تبدیل تاریخ تولد یا قرارهای مهم. اگر
-            می‌خواهی همین امروز یک تجربه‌ی نمادین هم داشته باشی،{" "}
-            <Link href="/fal/daily">فال روزانه</Link> و{" "}
-            <Link href="/fal/birth-month">فال ماه تولد</Link> در دسترس‌اند.
-          </p>
+          <div className="nv-table-wrap">
+            <table className="nv-table">
+              <caption>نمونه‌ی تبدیل تاریخ شمسی به میلادی</caption>
+              <thead>
+                <tr>
+                  <th scope="col">تاریخ شمسی</th>
+                  <th scope="col">تاریخ میلادی</th>
+                </tr>
+              </thead>
+              <tbody>
+                {examples.map((example) => {
+                  const [year, month, day] = example.jalali;
+                  const gregorian = jalaliToGregorian(year, month, day);
+
+                  return (
+                    <tr key={example.label}>
+                      <th scope="row">{example.label}</th>
+                      <td>
+                        {faNumber(gregorian.day)} {faNumber(gregorian.month)}/
+                        {faNumber(gregorian.year)}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          <h3>نام ماه‌ها در تقویم شمسی و قمری</h3>
+          <div className="nv-table-wrap">
+            <table className="nv-table">
+              <caption>نام ماه‌ها در تقویم شمسی و قمری</caption>
+              <thead>
+                <tr>
+                  <th scope="col">شماره</th>
+                  <th scope="col">شمسی</th>
+                  <th scope="col">قمری</th>
+                </tr>
+              </thead>
+              <tbody>
+                {JALALI_MONTHS.map((month, index) => (
+                  <tr key={month}>
+                    <td>{faNumber(index + 1)}</td>
+                    <th scope="row">{month}</th>
+                    <td>{HIJRI_MONTHS[index]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <SectionNote title="دقت و محدوده‌ی پشتیبانی">
+            <p>
+              تبدیل شمسی و میلادی برای سال‌های رایج بدون محدودیت انجام می‌شود.
+              تبدیل قمری به داده‌ی تقویم ام‌القری وابسته است و فقط در بازه‌ای
+              که این داده در دسترس است نتیجه می‌دهد. اگر تاریخی خارج از این
+              بازه باشد، ابزار به‌جای نمایش عدد اشتباه، پیام روشن می‌دهد.
+            </p>
+          </SectionNote>
         </section>
 
-        <PageLinks
+        <SectionTrail
           title="از تقویم به تجربه‌های دیگر"
-          description="تقویم نقطه‌ی شروع است؛ این بخش‌ها هم می‌توانند برای امروزت الهام‌بخش باشند."
           items={[
             {
-              title: "فال روزانه",
-              description: "پیامی برای امروزت بخوان.",
+              label: "فال روزانه",
+              title: "پیام امروز",
+              description: "برای امروزت یک پیام کوتاه و نمادین بخوان.",
               href: "/fal/daily",
             },
             {
-              title: "فال ماه تولد",
+              label: "فال ماه تولد",
+              title: "ماه تولدت",
               description: "با نمادها و ویژگی‌های ماه تولدت آشنا شو.",
               href: "/fal/birth-month",
             },
             {
-              title: "تعبیر خواب",
+              label: "تعبیر خواب",
+              title: "دنیای خواب و نمادها",
               description: "خوابت را بنویس و برداشت نمادینش را ببین.",
               href: "/tabir-khab",
             },
             {
-              title: "همه‌ی فال‌ها",
+              label: "همه‌ی فال‌ها",
+              title: "فهرست فال‌ها",
               description: "فهرست کامل فال‌های نیلوا‌مون.",
               href: "/fal",
             },
