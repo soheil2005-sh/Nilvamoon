@@ -57,6 +57,10 @@ const DREAM_CARDS = [
     summary:
       "دو مسیر خواب در یک صفحه؛ انتخاب کن که گفت‌وگو با همراه هوشمند را شروع کنی یا سراغ نماها و نشانه‌ها بروی.",
     kind: "شروع مسیر",
+    image: "/images/experiences/dream2-experience-page.webp",
+    imageAlt:
+      "چرخه‌ی ماه و خورشید بر فراز دره‌ای آرام، نمادی از دنیای خواب و نشانه‌ها",
+    imagePosition: "50% 50%",
     icon: "moon",
     meta: ["دو مسیر مستقل"],
   },
@@ -69,6 +73,9 @@ const ATLAS_CARDS = [
     summary:
       "چشم، ماه و مار؛ نشانه‌هایی که قرن‌ها در اسطوره‌ها و فرهنگ‌های مختلف تکرار شده‌اند.",
     kind: "اطلس",
+    image: "/images/experiences/ancientsymbols-experience-page.webp",
+    imageAlt: "نماد کهن سه‌شاخه با پیچش‌های زرین روی کاغذ پوستی",
+    imagePosition: "50% 46%",
     icon: "heritage",
   },
   {
@@ -77,6 +84,9 @@ const ATLAS_CARDS = [
     summary:
       "آب، پله و آینه؛ تصویرهایی که در خواب ظاهر می‌شوند و به احساسات و زندگی روزمره وصل‌اند.",
     kind: "اطلس",
+    image: "/images/experiences/dream-experience-page.webp",
+    imageAlt: "درخت شکوفه‌دار میان روز و شب، نمادی از خواب و نشانه‌ها",
+    imagePosition: "50% 36%",
     icon: "moon",
   },
   {
@@ -85,6 +95,9 @@ const ATLAS_CARDS = [
     summary:
       "ماه، خورشید و ستاره در کارت‌های تاروت؛ شناخت نشانه‌هایی که هر کارت روایت می‌کند.",
     kind: "اطلس",
+    image: "/images/experiences/tarotsymbols-experience-page.webp",
+    imageAlt: "کارت‌های تاروت با نقش ماه و خورشید روی زمینه‌ی بنفش",
+    imagePosition: "50% 32%",
     icon: "sparkles",
   },
 ] as const;
@@ -96,6 +109,9 @@ const PSYCHOLOGY_CARDS = [
     summary:
       "مقاله‌های آموزشی درباره‌ی احساسات، اضطراب، عزت‌نفس و رشد فردی با زبانی روشن.",
     kind: "مطالعه",
+    image: "/images/experiences/psychology-experience-page.webp",
+    imageAlt: "سر انسان با هزارتوی ذهن و چهره‌هایی از احساسات گوناگون",
+    imagePosition: "50% 38%",
     icon: "mind",
   },
   {
@@ -104,6 +120,9 @@ const PSYCHOLOGY_CARDS = [
     summary:
       "مرزها، گفت‌وگو و الگوهای ارتباطی در رابطه‌های عاطفی و خانوادگی.",
     kind: "موضوع",
+    image: "/images/experiences/relationship-experience-page.webp",
+    imageAlt: "دو دست که پازل‌های قلب را کنار هم می‌گذارند",
+    imagePosition: "50% 50%",
     icon: "hands",
   },
   {
@@ -112,6 +131,9 @@ const PSYCHOLOGY_CARDS = [
     summary:
       "پرسش‌هایی برای شناخت ارزش‌ها، نیازها و الگوهای رفتاری خودت.",
     kind: "موضوع",
+    image: "/images/experiences/selfawareness-experience-page.webp",
+    imageAlt: "سایه‌ی سر انسان با مغز نورانی و کتاب‌های روان‌شناسی",
+    imagePosition: "50% 45%",
     icon: "compass",
   },
   {
@@ -120,6 +142,9 @@ const PSYCHOLOGY_CARDS = [
     summary:
       "ساختار آزمون‌ها و وضعیت انتشار پرسش‌نامه‌های معتبر در نیلوا‌مون.",
     kind: "آزمون",
+    image: "/images/experiences/psychologytest-experience-page.webp",
+    imageAlt: "کودک با پازل‌های رنگی روی سر، نمادی از آزمون‌های روان‌شناسی",
+    imagePosition: "50% 45%",
     icon: "clipboard",
   },
 ] as const;
@@ -151,6 +176,9 @@ const MAGAZINE_CARDS = [
     summary:
       "تاریخ امروز در تقویم شمسی، قمری و میلادی، همراه با تبدیل تاریخ.",
     kind: "ابزار",
+    image: "/images/experiences/calander-experience-page.webp",
+    imageAlt: "تصویر تقویم جیبی با قلب و نشانه‌های روزها",
+    imagePosition: "50% 55%",
     icon: "calendar",
   },
 ] as const;
@@ -236,6 +264,7 @@ export default function ExperiencesPage() {
                 kind={card.kind}
                 image={"image" in card ? card.image : undefined}
                 imageAlt={"imageAlt" in card ? card.imageAlt : undefined}
+                imagePosition={"imagePosition" in card ? card.imagePosition : undefined}
                 icon={card.icon}
                 meta={card.meta ? [...card.meta] : undefined}
               />
@@ -258,6 +287,9 @@ export default function ExperiencesPage() {
                 title={card.title}
                 summary={card.summary}
                 kind={card.kind}
+                image={"image" in card ? card.image : undefined}
+                imageAlt={"imageAlt" in card ? card.imageAlt : undefined}
+                imagePosition={"imagePosition" in card ? card.imagePosition : undefined}
                 icon={card.icon}
               />
             ))}
@@ -285,6 +317,9 @@ export default function ExperiencesPage() {
                 title={card.title}
                 summary={card.summary}
                 kind={card.kind}
+                image={"image" in card ? card.image : undefined}
+                imageAlt={"imageAlt" in card ? card.imageAlt : undefined}
+                imagePosition={"imagePosition" in card ? card.imagePosition : undefined}
                 icon={card.icon}
               />
             ))}
@@ -308,6 +343,7 @@ export default function ExperiencesPage() {
                 kind={card.kind}
                 image={"image" in card ? card.image : undefined}
                 imageAlt={"imageAlt" in card ? card.imageAlt : undefined}
+                imagePosition={"imagePosition" in card ? card.imagePosition : undefined}
                 icon={card.icon}
               />
             ))}

@@ -2520,10 +2520,16 @@ bottom: calc(16px + env(safe-area-inset-bottom, 0px));  z-index: 150;
   height: 27px;
   border: 1px solid rgb(var(--how-line) / 0.22);
   border-radius: 50%;
-  font-size: 13px;
+  color: currentColor;
   transition:
     transform 0.35s ease,
     background 0.35s ease;
+}
+
+.how-card-arrow svg {
+  display: block;
+  width: 15px;
+  height: 15px;
 }
 
 @media (hover: hover) and (pointer: fine) {.how-card:hover {
@@ -2540,7 +2546,7 @@ bottom: calc(16px + env(safe-area-inset-bottom, 0px));  z-index: 150;
   }
 
 .how-card:hover .how-card-arrow {
-    transform: translate(-3px, 3px);
+    transform: translate(-3px, -3px);
     background: rgb(255 255 255 / 0.4);
   }
 }

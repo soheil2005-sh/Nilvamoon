@@ -5,10 +5,11 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import FortunePageShell from "@/components/fortune/shared/FortunePageShell";
+import DreamArticleBody from "@/components/dream/DreamArticleBody";
 import JsonLd from "@/components/sections/JsonLd";
 import SectionIcon from "@/components/sections/SectionIcon";
 import {
-  dreamSymbolSections,
+  dreamSymbolArticle,
   dreamSymbolHeading,
   dreamSymbolName,
   dreamSymbolCardTitle,
@@ -22,9 +23,8 @@ import {
   relatedDreamSymbols,
   symbolNeighbours,
   type DreamSymbol,
-  type DreamSectionKey,
 } from "@/data/dream-library";
-import { articleJsonLd, breadcrumbJsonLd } from "@/lib/seo";
+import { articleJsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
 
 /**
  * مقاله‌ی یک نماد خواب.
@@ -62,40 +62,6 @@ function SymbolCard({ symbol }: { symbol: DreamSymbol }) {
         </span>
       </span>
     </Link>
-  );
-}
-
-function SectionBody({ content }: { content: NonNullable<DreamSymbol["sections"]>[DreamSectionKey] }) {
-  if (!content) return null;
-
-  return (
-    <div className="nv-dl-prose">
-      {content.paragraphs?.map((paragraph) => (
-        <p key={paragraph}>{paragraph}</p>
-      ))}
-
-      {content.scenarios?.length ? (
-        <ul className="nv-dl-scenarios">
-          {content.scenarios.map((scenario) => (
-            <li key={scenario.title} className="nv-dl-scenario">
-              <p className="nv-dl-scenario__title">{scenario.title}</p>
-              <p>{scenario.text}</p>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-
-      {content.references?.length ? (
-        <ul className="nv-dl-refs">
-          {content.references.map((reference) => (
-            <li key={reference.title}>
-              {reference.title}
-              {reference.note ? <small>{reference.note}</small> : null}
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </div>
   );
 }
 
@@ -186,11 +152,24 @@ async function DreamSymbolContent({
   const heading = dreamSymbolHeading(symbol);
   const letter = getDreamLetterByChar(symbol.letter);
   const path = `/tabir-khab/library/symbol/${symbol.slug}`;
-  const sections = dreamSymbolSections(symbol);
+  const sections = dreamSymbolArticle(symbol);
+  const faqSection = sections.find((section) => section.kind === "faq");
   const published = isPublishedDreamSymbol(symbol);
   const updated = faDate(symbol.updatedAt ?? symbol.publishedAt);
   const related = relatedDreamSymbols(symbol, 3);
   const { previous, next } = symbolNeighbours(symbol);
+  const tocList =
+    sections.length >= 3 ? (
+      <ul className="nv-dl-toc__list">
+        {sections.map((section) => (
+          <li key={section.id}>
+            <a href={`#${section.id}`} className="nv-dl-toc__link">
+              {section.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : null;
 
   const intro =
     symbol.intro ??
@@ -221,6 +200,14 @@ async function DreamSymbolContent({
             publishedAt: symbol.publishedAt,
             updatedAt: symbol.updatedAt,
             image: dreamImageSrc(symbol),
+          })}
+        />
+      ) : null}
+      {published && faqSection?.faq?.length ? (
+        <JsonLd
+          data={faqJsonLd({
+            path,
+            items: faqSection.faq,
           })}
         />
       ) : null}
@@ -284,7 +271,7 @@ async function DreamSymbolContent({
 
               <div className="nv-dl-hero__actions">
                 <Link
-                  href="/tabir-khab/ai"
+                  href="/tabir-khab/library"
                   className="nv-button nv-button--primary"
                 >
                   تعبیر خواب دیگری را بررسی کن
@@ -296,6 +283,13 @@ async function DreamSymbolContent({
 
           <div className="nv-dl-layout">
             <div className="nv-dl-main">
+              {tocList ? (
+                <details className="nv-dl-toc nv-dl-toc--mobile">
+                  <summary>در این صفحه</summary>
+                  {tocList}
+                </details>
+              ) : null}
+
               {!published ? (
                 <div className="nv-dl-draft">
                   <span className="nv-dl-draft__badge">
@@ -329,38 +323,16 @@ async function DreamSymbolContent({
                 </div>
               ) : null}
 
-              {sections.map((section) => (
-                <section
-                  key={section.key}
-                  id={section.key}
-                  className="nv-dl-section-block"
-                >
-                  <h2 className="nv-dl-section-block__title">
-                    {section.title}
-                  </h2>
-                  <SectionBody content={section.content} />
-                </section>
-              ))}
+              {sections.length ? <DreamArticleBody sections={sections} /> : null}
 
             </div>
 
-            {sections.length >= 3 ? (
+            {tocList ? (
               <aside className="nv-dl-aside">
-                <div className="nv-dl-toc">
+                <nav className="nv-dl-toc nv-dl-toc--desktop" aria-label="فهرست بخش‌های مقاله">
                   <p className="nv-dl-toc__title">در این صفحه</p>
-                  <ul className="nv-dl-toc__list">
-                    {sections.map((section) => (
-                      <li key={section.key}>
-                        <a
-                          href={`#${section.key}`}
-                          className="nv-dl-toc__link"
-                        >
-                          {section.shortTitle}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                  {tocList}
+                </nav>
               </aside>
             ) : null}
           </div>
@@ -419,7 +391,7 @@ async function DreamSymbolContent({
               </Link>
             ) : null}
             <Link href="/tabir-khab/library">بازگشت به کتابخانه‌ی تعبیر خواب</Link>
-            <Link href="/tabir-khab/ai" className="is-strong">
+            <Link href="/tabir-khab/library" className="is-strong">
               تعبیر خواب دیگری را بررسی کن
             </Link>
           </div>

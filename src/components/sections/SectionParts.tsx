@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import SectionIcon from "./SectionIcon";
 
@@ -9,15 +9,27 @@ export function SectionHeading({
   title,
   lead,
   id,
+  icon,
 }: {
   eyebrow?: string;
   title: string;
   lead?: string;
   id?: string;
+  /** آیکون اختیاری کنار برچسب بالای عنوان. */
+  icon?: ReactNode;
 }) {
   return (
     <header className="nv-head">
-      {eyebrow && <p className="nv-head__eyebrow">{eyebrow}</p>}
+      {eyebrow && (
+        <p className="nv-head__eyebrow">
+          {icon && (
+            <span className="nv-head__icon" aria-hidden="true">
+              {icon}
+            </span>
+          )}
+          {eyebrow}
+        </p>
+      )}
       <h2 id={id} className="nv-head__title">
         {title}
       </h2>
@@ -33,6 +45,9 @@ export function SectionCardLink({
   title,
   description,
   meta,
+  image,
+  imageAlt,
+  imagePosition,
 }: {
   href: string;
   icon: string;
@@ -40,9 +55,45 @@ export function SectionCardLink({
   title: string;
   description: string;
   meta?: string;
+  /** تصویر پس‌زمینه‌ی کارت؛ اگر نباشد کارت شیشه‌ای ساده می‌ماند. */
+  image?: string;
+  imageAlt?: string;
+  /** نقطه‌ی تمرکز تصویر (object-position)؛ برای هر تصویر جداگانه تنظیم می‌شود. */
+  imagePosition?: string;
 }) {
+  const content = (
+    <>
+      <h3 className="nv-cat__title">{title}</h3>
+      <p className="nv-cat__text">{description}</p>
+
+      <span className="nv-cat__foot">
+        {meta && <span className="nv-cat__meta">{meta}</span>}
+        <span className="nv-cat__arrow" aria-hidden="true">
+          ←
+        </span>
+      </span>
+    </>
+  );
+
   return (
-    <Link href={href} className="nv-cat">
+    <Link href={href} className={image ? "nv-cat nv-cat--media" : "nv-cat"}>
+      {image && (
+        <span className="nv-cat__media">
+          <Image
+            src={image}
+            alt={imageAlt ?? ""}
+            fill
+            sizes="(max-width: 640px) 92vw, (max-width: 1023px) 46vw, 340px"
+            className="nv-cat__image"
+            style={
+              imagePosition
+                ? ({ objectPosition: imagePosition } satisfies CSSProperties)
+                : undefined
+            }
+          />
+        </span>
+      )}
+
       <span className="nv-cat__icon" aria-hidden="true">
         <SectionIcon name={icon} size={20} />
       </span>
@@ -53,15 +104,7 @@ export function SectionCardLink({
         </span>
       )}
 
-      <h3 className="nv-cat__title">{title}</h3>
-      <p className="nv-cat__text">{description}</p>
-
-      <span className="nv-cat__foot">
-        {meta && <span className="nv-cat__meta">{meta}</span>}
-        <span className="nv-cat__arrow" aria-hidden="true">
-          ←
-        </span>
-      </span>
+      {image ? <div className="nv-cat__body">{content}</div> : content}
     </Link>
   );
 }

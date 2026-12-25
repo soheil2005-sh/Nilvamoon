@@ -1,0 +1,4357 @@
+/* =====================================================================
+   روان‌شناسی — شیشه‌ی مات هماهنگ با هویت نیلوا‌مون
+
+   همه‌ی سطوح از توکن‌های سراسری (--glass-bg / --glass-border / --surface /
+   --surface توکن‌های بخش) ساخته می‌شوند. رنگ تأکیدی فقط برای جزئیات
+   (آیکون، برچسب، خط باریک) به کار می‌رود؛ پس‌زمینه‌ها همیشه بخشی از
+   فضای صورتی، یاسی و آلوئی سایت می‌مانند.
+   ===================================================================== */
+
+.nv-page--psychology {
+  --psy-radius: 30px;
+  --psy-radius-sm: 22px;
+  --psy-gap: var(--nv-space-grid);
+  --psy-section-gap: var(--nv-space-section);
+  --psy-shadow:
+    0 26px 56px -34px rgba(35, 28, 46, 0.45),
+    0 3px 10px -6px rgba(35, 28, 46, 0.12);
+  --psy-shadow-deep:
+    0 40px 80px -46px rgba(24, 14, 34, 0.58),
+    0 18px 38px -28px rgba(24, 14, 34, 0.42);
+}
+
+.dark .nv-page--psychology {
+  --psy-shadow:
+    0 26px 56px -34px rgba(0, 0, 0, 0.7),
+    0 3px 10px -6px rgba(0, 0, 0, 0.3);
+  --psy-shadow-deep:
+    0 40px 80px -44px rgba(0, 0, 0, 0.82),
+    0 18px 38px -26px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- شبکه و فاصله‌ها ---------- */
+
+.nv-page--psychology .nv-psy-grid {
+  display: grid;
+  gap: var(--psy-gap);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  width: 100%;
+  max-width: 1080px;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.nv-page--psychology .nv-psy-grid--lead {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+
+.nv-page--psychology .nv-psy-grid--lead + .nv-psy-grid--all {
+  margin-top: var(--psy-gap);
+}
+
+.nv-page--psychology .nv-psy-block {
+  margin-top: var(--psy-section-gap);
+}
+/* بخش آزمون‌ها یک بخش مستقل است؛ فاصله‌ی آشکار از بخش بعدی */
+.nv-page--psychology #psychology-tests + .nv-block {
+  margin-top: calc(var(--nv-space-section) + clamp(12px, 2vw, 24px));
+}
+
+.nv-page--psychology .nv-cats {
+  gap: var(--psy-gap);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.nv-page--psychology .nv-cats--three {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+
+.nv-page--psychology .nv-head__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-inline-end: 8px;
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 22%, var(--glass-border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--nv-accent-soft) 85%, transparent);
+  color: var(--nv-accent);
+  vertical-align: middle;
+}
+
+/* ---------- کارت مقاله‌ی مشترک (صفحه‌ی اصلی و صفحه‌ی دسته) ---------- */
+
+.nv-page--psychology .nv-psy-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: 26px;
+  background: var(--glass-bg);
+  color: var(--foreground);
+  text-decoration: none;
+  box-shadow: var(--psy-shadow);
+  backdrop-filter: var(--nv-blur);
+  -webkit-backdrop-filter: var(--nv-blur);
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s ease,
+    border-color 0.42s ease;
+}
+
+.nv-page--psychology .nv-psy-card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--nv-accent) 38%, var(--glass-border));
+  box-shadow:
+    0 34px 66px -34px rgba(24, 14, 34, 0.5),
+    0 8px 18px -10px rgba(24, 14, 34, 0.18);
+}
+
+.dark .nv-page--psychology .nv-psy-card:hover {
+  box-shadow:
+    0 34px 66px -32px rgba(0, 0, 0, 0.78),
+    0 8px 18px -10px rgba(0, 0, 0, 0.4);
+}
+
+.nv-page--psychology .nv-psy-card:focus-visible {
+  outline: 2px solid var(--nv-accent);
+  outline-offset: 3px;
+}
+
+.nv-page--psychology .nv-psy-card__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 25%, var(--nv-accent-soft), transparent 70%),
+    color-mix(in srgb, var(--surface) 80%, transparent);
+}
+
+.nv-page--psychology .nv-psy-card__image {
+  z-index: 0;
+  object-fit: cover;
+  object-position: 50% 42%;
+  transform: none;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nv-page--psychology .nv-psy-card:hover .nv-psy-card__image {
+  transform: scale(1.045);
+}
+
+.nv-page--psychology .nv-psy-card__fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--nv-accent);
+  background:
+    radial-gradient(70% 60% at 70% 18%, var(--nv-hero-2), transparent 70%),
+    color-mix(in srgb, var(--surface) 78%, transparent);
+}
+
+.nv-page--psychology .nv-psy-card__body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 18px 16px;
+  border-top: 1px solid color-mix(in srgb, var(--glass-border) 85%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--surface) 80%, transparent) 0%,
+    color-mix(in srgb, var(--surface) 92%, transparent) 100%
+  );
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+}
+
+.dark .nv-page--psychology .nv-psy-card__body {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--surface) 76%, transparent) 0%,
+    color-mix(in srgb, var(--surface) 90%, transparent) 100%
+  );
+}
+
+/* پلاک عنوان: سطح مستقل و خوانا، جدای از تصویر */
+.nv-page--psychology .nv-psy-card__plaque {
+  display: grid;
+  gap: 8px;
+  padding: 13px 14px 14px;
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 22%, var(--glass-border));
+  border-radius: 16px;
+  background:
+    linear-gradient(
+      150deg,
+      rgba(255, 255, 255, 0.42) 0%,
+      rgba(255, 255, 255, 0) 58%
+    ),
+    linear-gradient(
+      150deg,
+      color-mix(in srgb, var(--nv-accent-soft) 70%, transparent) 0%,
+      color-mix(in srgb, var(--surface) 70%, transparent) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 12px 24px -20px rgba(35, 28, 46, 0.55);
+}
+
+.dark .nv-page--psychology .nv-psy-card__plaque {
+  border-color: color-mix(in srgb, var(--nv-accent) 20%, var(--glass-border));
+  background:
+    linear-gradient(
+      150deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0) 58%
+    ),
+    linear-gradient(
+      150deg,
+      color-mix(in srgb, var(--nv-accent-soft) 85%, transparent) 0%,
+      color-mix(in srgb, var(--surface) 74%, transparent) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 12px 24px -20px rgba(0, 0, 0, 0.6);
+}
+
+.nv-page--psychology .nv-psy-card__cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--nv-accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.nv-page--psychology .nv-psy-card__catIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 20%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface) 68%, transparent);
+  color: var(--nv-accent);
+}
+
+.nv-page--psychology .nv-psy-card__title {
+  display: block;
+  color: var(--foreground);
+  font-size: clamp(1rem, 1.3vw, 1.08rem);
+  font-weight: 800;
+  line-height: 1.85;
+  text-wrap: balance;
+}
+
+.nv-page--psychology .nv-psy-card__text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  flex: 1;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 2;
+}
+
+.nv-page--psychology .nv-psy-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--nv-accent) 14%, transparent);
+}
+
+.nv-page--psychology .nv-psy-card__mins {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.nv-page--psychology .nv-psy-card__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 22%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--nv-accent-soft) 80%, transparent);
+  color: var(--nv-accent);
+  transition: transform 0.3s ease;
+}
+
+.nv-page--psychology .nv-psy-card:hover .nv-psy-card__arrow {
+  transform: translateX(-3px);
+}
+
+/* ---------- کارت دسته‌بندی کتابخانه ---------- */
+
+.nv-page--psychology .nv-psycat {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 410px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: 28px;
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--surface) 82%, transparent),
+    color-mix(in srgb, var(--nv-accent-soft) 55%, var(--surface))
+  );
+  color: var(--foreground);
+  text-decoration: none;
+  box-shadow: var(--psy-shadow);
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s ease,
+    border-color 0.45s ease;
+}
+
+.nv-page--psychology .nv-psycat:hover {
+  transform: translateY(-7px);
+  border-color: color-mix(in srgb, var(--nv-accent) 38%, var(--glass-border));
+  box-shadow:
+    0 36px 70px -34px rgba(24, 14, 34, 0.5),
+    0 8px 18px -10px rgba(24, 14, 34, 0.16);
+}
+
+.dark .nv-page--psychology .nv-psycat:hover {
+  box-shadow:
+    0 36px 70px -32px rgba(0, 0, 0, 0.8),
+    0 8px 18px -10px rgba(0, 0, 0, 0.4);
+}
+
+.nv-page--psychology .nv-psycat:focus-visible {
+  outline: 2px solid var(--nv-accent);
+  outline-offset: 4px;
+}
+
+.nv-page--psychology .nv-psycat__image {
+  z-index: 0;
+  object-fit: cover;
+  transform: scale(1.01);
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nv-page--psychology .nv-psycat:hover .nv-psycat__image {
+  transform: scale(1.04);
+}
+
+.nv-page--psychology .nv-psycat__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 16, 30, 0.3) 0%,
+    rgba(20, 16, 30, 0) 32%,
+    rgba(20, 16, 30, 0.06) 100%
+  );
+}
+
+.nv-page--psychology .nv-psycat__top {
+  position: absolute;
+  z-index: 3;
+  top: 16px;
+  inset-inline: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nv-page--psychology .nv-psycat__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  color: var(--nv-accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 10px 20px -14px rgba(35, 28, 46, 0.6);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+}
+
+.dark .nv-page--psychology .nv-psycat__icon {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 20px -14px rgba(0, 0, 0, 0.7);
+}
+
+.nv-page--psychology .nv-psycat__index {
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 74%, transparent);
+  color: var(--nv-accent);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+}
+
+.dark .nv-page--psychology .nv-psycat__index {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: color-mix(in srgb, var(--surface) 68%, transparent);
+}
+
+.nv-page--psychology .nv-psycat__panel {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+  padding: 92px 22px 22px;
+}
+
+.nv-page--psychology .nv-psycat__panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--surface) 88%, transparent) 0%,
+    color-mix(in srgb, var(--surface) 97%, transparent) 100%
+  );
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0,
+    rgba(0, 0, 0, 0.5) 44px,
+    #000 92px
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0,
+    rgba(0, 0, 0, 0.5) 44px,
+    #000 92px
+  );
+}
+
+.dark .nv-page--psychology .nv-psycat__panel::before {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--surface) 82%, transparent) 0%,
+    color-mix(in srgb, var(--surface) 95%, transparent) 100%
+  );
+}
+
+.nv-page--psychology .nv-psycat__panel::after {
+  content: "";
+  position: absolute;
+  top: 68px;
+  inset-inline: 22px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--nv-accent) 34%, transparent),
+    transparent
+  );
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.nv-page--psychology .nv-psycat__note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--nv-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.nv-page--psychology .nv-psycat__note::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.nv-page--psychology .nv-psycat__title {
+  color: var(--foreground);
+  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+  font-weight: 800;
+  line-height: 1.7;
+  text-wrap: balance;
+}
+
+.nv-page--psychology .nv-psycat__text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.95;
+}
+
+.nv-page--psychology .nv-psycat__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--nv-accent) 14%, transparent);
+}
+
+.nv-page--psychology .nv-psycat__meta {
+  color: var(--nv-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.nv-page--psychology .nv-psycat__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 22%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--nv-accent-soft) 80%, transparent);
+  color: var(--nv-accent);
+  transition: transform 0.3s ease;
+}
+
+.nv-page--psychology .nv-psycat:hover .nv-psycat__arrow {
+  transform: translateX(-3px);
+}
+
+/* ---------- سر صفحه‌ی دسته‌بندی (الهام‌گرفته از تجربه‌ی حافظ) ---------- */
+
+.nv-psyhero {
+  --psyhero-radius: 30px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0 0 clamp(32px, 4vw, 48px);
+  border: 1px solid var(--glass-border);
+  border-radius: calc(var(--psyhero-radius) + 1px);
+  background: var(--glass-bg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 44px 88px -48px rgba(24, 14, 34, 0.6),
+    0 20px 44px -32px rgba(24, 14, 34, 0.45);
+  backdrop-filter: var(--nv-blur);
+  -webkit-backdrop-filter: var(--nv-blur);
+}
+
+.dark .nv-psyhero {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 44px 88px -44px rgba(0, 0, 0, 0.82),
+    0 20px 44px -30px rgba(0, 0, 0, 0.55);
+}
+
+.nv-psyhero__frame {
+  position: relative;
+  aspect-ratio: 16 / 8.6;
+  overflow: hidden;
+  border-radius: var(--psyhero-radius) var(--psyhero-radius) 0 0;
+  background: color-mix(in srgb, var(--surface) 75%, transparent);
+}
+
+.nv-psyhero__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.nv-psyhero__image {
+  z-index: 0;
+  object-fit: cover;
+  transform: scale(1.02);
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nv-psyhero:hover .nv-psyhero__image {
+  transform: scale(1.035);
+}
+
+.nv-psyhero__fade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(20, 13, 27, 0) 0%,
+      rgba(20, 13, 27, 0.05) 42%,
+      rgba(20, 13, 27, 0.38) 72%,
+      rgba(20, 13, 27, 0.7) 100%
+    ),
+    linear-gradient(90deg, rgba(20, 13, 27, 0.2) 0%, transparent 46%);
+}
+
+.dark .nv-psyhero__fade {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(10, 8, 16, 0) 0%,
+      rgba(10, 8, 16, 0.07) 42%,
+      rgba(10, 8, 16, 0.44) 72%,
+      rgba(10, 8, 16, 0.78) 100%
+    ),
+    linear-gradient(90deg, rgba(10, 8, 16, 0.24) 0%, transparent 46%);
+}
+
+.nv-psyhero__glint {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      118deg,
+      rgba(255, 255, 255, 0.2) 0%,
+      rgba(255, 255, 255, 0.04) 26%,
+      rgba(255, 255, 255, 0) 42%
+    ),
+    linear-gradient(
+      360deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0) 18%
+    );
+  mix-blend-mode: screen;
+}
+
+.nv-psyhero__plaque {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: clamp(18px, 8%, 40px);
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: max-content;
+  max-width: min(88%, 460px);
+  padding: 12px 22px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 18px;
+  background: linear-gradient(
+    155deg,
+    rgba(32, 22, 44, 0.48) 0%,
+    rgba(32, 22, 44, 0.32) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 48px -18px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  text-align: center;
+  color: #fff;
+}
+
+.dark .nv-psyhero__plaque {
+  background: linear-gradient(
+    155deg,
+    rgba(18, 12, 26, 0.58) 0%,
+    rgba(18, 12, 26, 0.4) 100%
+  );
+}
+
+.nv-psyhero__plaqueIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.16);
+  color: color-mix(in srgb, var(--nv-accent) 42%, #ffffff);
+}
+
+.nv-psyhero__plaqueLabel {
+  color: color-mix(in srgb, var(--nv-accent) 42%, #ffffff);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  opacity: 0.95;
+}
+
+.nv-psyhero__plaqueLine {
+  width: 42px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--nv-accent) 42%, #ffffff),
+    transparent
+  );
+  opacity: 0.8;
+}
+
+.nv-psyhero__plaqueTitle {
+  color: #fff;
+  font-size: clamp(0.95rem, 1.8vw, 1.22rem);
+  font-weight: 800;
+  line-height: 1.7;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+
+.nv-psyhero__panel {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding: clamp(22px, 3vw, 34px) clamp(20px, 4vw, 42px)
+    clamp(24px, 3vw, 36px);
+  border-top: 1px solid var(--glass-border);
+  border-radius: 0 0 var(--psyhero-radius) var(--psyhero-radius);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--glass-bg) 94%, transparent) 0%,
+    color-mix(in srgb, var(--surface) 52%, transparent) 100%
+  );
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+}
+
+.nv-psyhero__identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nv-psyhero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 5px 12px;
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 20%, var(--glass-border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--nv-accent-soft) 70%, transparent);
+  color: var(--nv-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.nv-psyhero__chip {
+  padding: 5px 12px;
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 20%, var(--glass-border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  color: var(--nv-accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.nv-psyhero__title {
+  margin: 0;
+  color: var(--foreground);
+  font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.65;
+  text-wrap: balance;
+}
+
+.nv-psyhero__tagline {
+  margin: 0;
+  color: var(--nv-accent);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 2;
+}
+
+.nv-psyhero__desc {
+  display: grid;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in srgb, var(--nv-accent) 14%, transparent);
+}
+
+.nv-psyhero__text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 2.1;
+  text-wrap: pretty;
+}
+
+.nv-psyhero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.nv-psyhero__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 62%, transparent);
+  color: var(--nv-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.nv-psyhero__back:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--nv-accent) 38%, var(--glass-border));
+}
+
+.dark .nv-psyhero__back {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- قاب تصویر شاخص مقاله ---------- */
+
+.nv-page--psychology .nv-psy-feature {
+  --psy-feature-radius: 30px;
+  margin: 0;
+}
+
+.nv-page--psychology .nv-psy-feature__frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--psy-feature-radius);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--surface) 62%, transparent) 0%,
+    color-mix(in srgb, var(--surface) 92%, transparent) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 2px 0 rgba(255, 255, 255, 0.12),
+    0 34px 60px -34px rgba(20, 12, 30, 0.55),
+    0 58px 100px -58px rgba(20, 12, 30, 0.5);
+}
+
+.dark .nv-page--psychology .nv-psy-feature__frame {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 2px 0 rgba(255, 255, 255, 0.04),
+    0 34px 60px -32px rgba(0, 0, 0, 0.78),
+    0 58px 100px -56px rgba(0, 0, 0, 0.7);
+}
+
+.nv-page--psychology .nv-psy-feature__image {
+  z-index: 0;
+  object-fit: cover;
+  object-position: 50% 42%;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    #000 58%,
+    rgba(0, 0, 0, 0.78) 76%,
+    rgba(0, 0, 0, 0.22) 94%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    #000 58%,
+    rgba(0, 0, 0, 0.78) 76%,
+    rgba(0, 0, 0, 0.22) 94%,
+    transparent 100%
+  );
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nv-page--psychology .nv-psy-feature:hover .nv-psy-feature__image {
+  transform: scale(1.015);
+}
+
+.nv-page--psychology .nv-psy-feature__fade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(246, 240, 244, 0) 46%,
+    rgba(244, 237, 242, 0.22) 66%,
+    rgba(240, 232, 238, 0.56) 82%,
+    rgba(236, 227, 235, 0.86) 94%,
+    rgba(234, 224, 233, 0.96) 100%
+  );
+}
+
+.dark .nv-page--psychology .nv-psy-feature__fade {
+  background: linear-gradient(
+    180deg,
+    rgba(20, 14, 30, 0) 46%,
+    rgba(20, 14, 30, 0.3) 66%,
+    rgba(18, 12, 28, 0.64) 82%,
+    rgba(16, 10, 25, 0.9) 94%,
+    rgba(15, 9, 23, 0.97) 100%
+  );
+}
+
+.nv-page--psychology .nv-psy-feature__glint {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0) 34%
+  );
+  mix-blend-mode: screen;
+}
+
+.nv-page--psychology .nv-psy-feature__fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  color: var(--nv-accent);
+  background:
+    radial-gradient(60% 60% at 50% 20%, var(--nv-hero-2), transparent 72%),
+    color-mix(in srgb, var(--surface) 84%, transparent);
+}
+
+/* پلاک شیشه‌ای موضوع؛ در مرکز افقی تصویر شاخص، با همان بافت شیشه‌ی مات */
+.nv-page--psychology .nv-psy-feature__plaque {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: clamp(18px, 8%, 40px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: min(88%, 460px);
+  padding: 11px 18px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 18px;
+  background: linear-gradient(
+    155deg,
+    rgba(32, 22, 44, 0.48) 0%,
+    rgba(32, 22, 44, 0.32) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 48px -18px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  text-align: start;
+  color: #fff;
+}
+
+.dark .nv-page--psychology .nv-psy-feature__plaque {
+  background: linear-gradient(
+    155deg,
+    rgba(18, 12, 26, 0.58) 0%,
+    rgba(18, 12, 26, 0.4) 100%
+  );
+}
+
+.nv-page--psychology .nv-psy-feature__plaqueIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  color: color-mix(in srgb, var(--nv-accent) 42%, #ffffff);
+}
+
+.nv-page--psychology .nv-psy-feature__plaqueText {
+  display: grid;
+  gap: 2px;
+}
+
+.nv-page--psychology .nv-psy-feature__plaqueLabel {
+  color: color-mix(in srgb, var(--nv-accent) 42%, #ffffff);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+  opacity: 0.95;
+}
+
+.nv-page--psychology .nv-psy-feature__plaqueTitle {
+  color: #fff;
+  font-size: clamp(0.88rem, 1.6vw, 1.02rem);
+  font-weight: 800;
+  line-height: 1.7;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- سر و بدنه‌ی مقاله ---------- */
+
+.nv-page--psychology .nv-psy-article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(30px, 4.2vw, 46px);
+  width: 100%;
+  max-width: 880px;
+  margin-inline: auto;
+}
+
+.nv-page--psychology .nv-psy-article > * {
+  min-width: 0;
+}
+
+.nv-page--psychology .nv-psy-article__cover {
+  display: grid;
+  gap: clamp(16px, 2vw, 22px);
+}
+
+.nv-page--psychology .nv-psy-article__head {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+}
+
+.nv-page--psychology .nv-psy-article__topline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nv-page--psychology .nv-psy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 24%, var(--glass-border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--nv-accent-soft) 75%, transparent);
+  color: var(--nv-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.8;
+  text-decoration: none;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.nv-page--psychology .nv-psy-pill:hover {
+  border-color: color-mix(in srgb, var(--nv-accent) 55%, var(--glass-border));
+  background: color-mix(in srgb, var(--nv-accent-soft) 110%, transparent);
+}
+
+.nv-page--psychology .nv-psy-article__meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.nv-page--psychology .nv-psy-article__mins {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nv-page--psychology .nv-psy-article__title {
+  margin: 0;
+  color: var(--foreground);
+  font-size: clamp(1.5rem, 3.2vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.65;
+  text-wrap: balance;
+}
+
+.nv-page--psychology .nv-psy-article__summary {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 2.15;
+}
+
+/* ---------- پنل‌های شیشه‌ای عمومی ---------- */
+
+.nv-page--psychology .nv-psy-glass {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  padding: clamp(24px, 3vw, 34px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--psy-radius-sm);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.3) 0%,
+      rgba(255, 255, 255, 0) 46%
+    ),
+    color-mix(in srgb, var(--glass-bg) 92%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    0 24px 50px -38px rgba(35, 28, 46, 0.5);
+  backdrop-filter: var(--nv-blur);
+  -webkit-backdrop-filter: var(--nv-blur);
+}
+
+.dark .nv-page--psychology .nv-psy-glass {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.07) 0%,
+      rgba(255, 255, 255, 0) 46%
+    ),
+    color-mix(in srgb, var(--glass-bg) 94%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 24px 50px -36px rgba(0, 0, 0, 0.7);
+}
+
+/* درآمد مقاله */
+.nv-page--psychology .nv-psy-glass--intro {
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--nv-accent) 18%, var(--glass-border));
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.34) 0%,
+      rgba(255, 255, 255, 0) 50%
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--nv-accent-soft) 80%, transparent) 0%,
+      transparent 56%
+    ),
+    color-mix(in srgb, var(--glass-bg) 94%, transparent);
+}
+
+.dark .nv-page--psychology .nv-psy-glass--intro {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.07) 0%,
+      rgba(255, 255, 255, 0) 50%
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--nv-accent-soft) 80%, transparent) 0%,
+      transparent 56%
+    ),
+    color-mix(in srgb, var(--glass-bg) 94%, transparent);
+}
+
+.nv-page--psychology .nv-psy-glass--intro::before {
+  content: "";
+  position: absolute;
+  inset-block: 16px;
+  inset-inline-start: 0;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    var(--nv-accent),
+    color-mix(in srgb, var(--nv-accent) 15%, transparent)
+  );
+  opacity: 0.8;
+}
+
+.nv-page--psychology .nv-psy-glass__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 16px;
+  color: var(--nv-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.nv-page--psychology .nv-psy-glass p {
+  margin: 0 0 16px;
+  color: color-mix(in srgb, var(--foreground) 80%, var(--muted));
+  font-size: 0.94rem;
+  line-height: 2.2;
+}
+
+.nv-page--psychology .nv-psy-glass p:last-child {
+  margin-bottom: 0;
+}
+
+.nv-page--psychology .nv-psy-glass__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 24px;
+  color: var(--foreground);
+  font-size: clamp(1.08rem, 2vw, 1.24rem);
+  font-weight: 800;
+  line-height: 1.8;
+}
+
+.nv-page--psychology .nv-psy-glass__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 22%, var(--glass-border));
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--nv-accent-soft) 80%, transparent);
+  color: var(--nv-accent);
+}
+
+/* پرسش‌های متداول */
+.nv-page--psychology .nv-psy-glass--faq {
+  border-radius: var(--psy-radius-sm);
+  background:
+    linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0) 54%
+    ),
+    color-mix(in srgb, var(--glass-bg) 88%, transparent);
+}
+
+.dark .nv-page--psychology .nv-psy-glass--faq {
+  background:
+    linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0) 54%
+    ),
+    color-mix(in srgb, var(--glass-bg) 90%, transparent);
+}
+
+.nv-page--psychology .nv-faq {
+  max-width: none;
+  gap: 14px;
+}
+
+.nv-page--psychology .nv-faq__item {
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 14%, var(--glass-border));
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 52%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.dark .nv-page--psychology .nv-faq__item {
+  background: color-mix(in srgb, var(--surface) 56%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.nv-page--psychology .nv-faq__item[open] {
+  border-color: color-mix(in srgb, var(--nv-accent) 34%, var(--glass-border));
+}
+
+.nv-page--psychology .nv-faq__q {
+  font-size: 0.88rem;
+  line-height: 2;
+}
+
+.nv-page--psychology .nv-faq__a {
+  font-size: 0.84rem;
+  line-height: 2.15;
+}
+
+/* منابع */
+.nv-page--psychology .nv-psy-glass--refs {
+  border-radius: var(--psy-radius-sm);
+  border-color: color-mix(in srgb, var(--nv-accent) 20%, var(--glass-border));
+  background:
+    linear-gradient(
+      140deg,
+      color-mix(in srgb, var(--nv-accent-soft) 70%, transparent) 0%,
+      rgba(255, 255, 255, 0.16) 46%,
+      transparent 76%
+    ),
+    color-mix(in srgb, var(--glass-bg) 90%, transparent);
+}
+
+.nv-page--psychology .nv-psy-refs {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nv-page--psychology .nv-psy-refs li {
+  position: relative;
+  padding-inline-start: 18px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 2;
+}
+
+.nv-page--psychology .nv-psy-refs li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 2px;
+  top: 0.95em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--nv-accent);
+  opacity: 0.55;
+}
+
+.nv-page--psychology .nv-psy-refs a {
+  color: var(--nv-accent);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--nv-accent) 30%, transparent);
+  overflow-wrap: anywhere;
+}
+
+.nv-page--psychology .nv-psy-refs a:hover {
+  border-bottom-color: var(--nv-accent);
+}
+
+/* ---------- بدنه‌ی بلوک‌محور مقاله ---------- */
+
+.nv-page--psychology .nv-psy-blocks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(30px, 4.2vw, 46px);
+  min-width: 0;
+}
+
+.nv-page--psychology .nv-psy-block {
+  min-width: 0;
+}
+
+.nv-page--psychology .nv-psy-block {
+  --psy-block-accent: var(--nv-accent);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(16px, 2.2vw, 20px);
+  margin: 0;
+}
+
+.nv-page--psychology .nv-psy-block__head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0;
+}
+
+.nv-page--psychology .nv-psy-block__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid color-mix(in srgb, var(--psy-block-accent) 24%, var(--glass-border));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--psy-block-accent) 12%, transparent);
+  color: var(--psy-block-accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.dark .nv-page--psychology .nv-psy-block__icon {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.nv-page--psychology .nv-psy-block__title {
+  margin: 0;
+  color: var(--foreground);
+  font-size: clamp(1.12rem, 2vw, 1.34rem);
+  font-weight: 800;
+  line-height: 1.8;
+  text-wrap: balance;
+}
+
+.nv-page--psychology .nv-psy-block__surface {
+  position: relative;
+  display: grid;
+  gap: clamp(18px, 2.4vw, 24px);
+  overflow: hidden;
+  padding: clamp(22px, 3vw, 32px);
+  padding-inline-start: clamp(24px, 3.4vw, 36px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--psy-radius-sm);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.24) 0%,
+      rgba(255, 255, 255, 0) 42%
+    ),
+    color-mix(in srgb, var(--glass-bg) 90%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 24px 48px -38px rgba(35, 28, 46, 0.48);
+  backdrop-filter: var(--nv-blur);
+  -webkit-backdrop-filter: var(--nv-blur);
+}
+
+.dark .nv-page--psychology .nv-psy-block__surface {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0) 42%
+    ),
+    color-mix(in srgb, var(--glass-bg) 94%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 24px 48px -36px rgba(0, 0, 0, 0.7);
+}
+
+.nv-page--psychology .nv-psy-block__surface::before {
+  content: "";
+  position: absolute;
+  inset-block: 18px;
+  inset-inline-start: 0;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    var(--psy-block-accent),
+    color-mix(in srgb, var(--psy-block-accent) 12%, transparent)
+  );
+  opacity: 0.85;
+}
+
+.nv-page--psychology .nv-psy-block__surface p {
+  margin: 0;
+  color: color-mix(in srgb, var(--foreground) 84%, var(--muted));
+  font-size: 0.95rem;
+  line-height: 2.3;
+}
+
+/* رنگ‌بندی معنایی بلوک‌ها؛ فقط لهجه‌ی خط و آیکون تغییر می‌کند */
+.nv-page--psychology .nv-psy-block--help {
+  --psy-block-accent: #b4553f;
+}
+
+.dark .nv-page--psychology .nv-psy-block--help {
+  --psy-block-accent: #e08a72;
+}
+
+.nv-page--psychology .nv-psy-block--caution {
+  --psy-block-accent: #9a6b2f;
+}
+
+.dark .nv-page--psychology .nv-psy-block--caution {
+  --psy-block-accent: #e8c47c;
+}
+
+.nv-page--psychology .nv-psy-block--action {
+  --psy-block-accent: #7d3a60;
+}
+
+.dark .nv-page--psychology .nv-psy-block--action {
+  --psy-block-accent: #e5a8c2;
+}
+
+.nv-page--psychology .nv-psy-block--science {
+  --psy-block-accent: #5c5a94;
+}
+
+.dark .nv-page--psychology .nv-psy-block--science {
+  --psy-block-accent: #b7b0ef;
+}
+
+.nv-page--psychology .nv-psy-sub {
+  display: grid;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid color-mix(in srgb, var(--psy-block-accent) 16%, transparent);
+}
+
+.nv-page--psychology .nv-psy-sub h3 {
+  position: relative;
+  margin: 0;
+  padding-inline-start: 16px;
+  color: var(--foreground);
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.9;
+}
+
+.nv-page--psychology .nv-psy-sub h3::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: var(--psy-block-accent);
+  opacity: 0.8;
+}
+
+/* فهرست‌های ظریف با نشانگر شماره‌دار */
+.nv-page--psychology .nv-psy-list {
+  display: grid;
+  gap: 14px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: psy-step;
+}
+
+.nv-page--psychology .nv-psy-list li {
+  counter-increment: psy-step;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--psy-block-accent) 16%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 48%, transparent);
+  color: color-mix(in srgb, var(--foreground) 86%, var(--muted));
+  font-size: 0.92rem;
+  line-height: 2.15;
+}
+
+.dark .nv-page--psychology .nv-psy-list li {
+  background: color-mix(in srgb, var(--surface) 44%, transparent);
+}
+
+.nv-page--psychology .nv-psy-list li::before {
+  content: counter(psy-step, persian);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-top: 0.3em;
+  border: 1px solid color-mix(in srgb, var(--psy-block-accent) 26%, transparent);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--psy-block-accent) 12%, transparent);
+  color: var(--psy-block-accent);
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* یادداشت پایانی و بخش‌های سیستمی داخل روان‌شناسی */
+.nv-page--psychology .nv-note {
+  margin-block: clamp(28px, 3.6vw, 40px);
+  padding: 22px 24px;
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 22%, var(--glass-border));
+  border-inline-start: 3px solid var(--nv-accent);
+  border-radius: var(--psy-radius-sm);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.26) 0%,
+      rgba(255, 255, 255, 0) 48%
+    ),
+    color-mix(in srgb, var(--glass-bg) 92%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 22px 44px -36px rgba(35, 28, 46, 0.45);
+  backdrop-filter: var(--nv-blur);
+  -webkit-backdrop-filter: var(--nv-blur);
+}
+
+.dark .nv-page--psychology .nv-note {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 22px 44px -34px rgba(0, 0, 0, 0.7);
+}
+
+.nv-page--psychology .nv-note--warn {
+  border-color: color-mix(in srgb, #b4553f 28%, var(--glass-border));
+  border-inline-start-color: #b4553f;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.24) 0%,
+      rgba(255, 255, 255, 0) 48%
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, #b4553f 9%, transparent) 0%,
+      transparent 55%
+    ),
+    color-mix(in srgb, var(--glass-bg) 92%, transparent);
+}
+
+.dark .nv-page--psychology .nv-note--warn {
+  border-color: color-mix(in srgb, #e08a72 26%, var(--glass-border));
+  border-inline-start-color: #e08a72;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0) 48%
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, #e08a72 10%, transparent) 0%,
+      transparent 55%
+    ),
+    color-mix(in srgb, var(--glass-bg) 94%, transparent);
+}
+
+.nv-page--psychology .nv-note__title {
+  font-size: 0.88rem;
+}
+
+.nv-page--psychology .nv-note--warn .nv-note__title span {
+  color: #b4553f;
+}
+
+.dark .nv-page--psychology .nv-note--warn .nv-note__title span {
+  color: #e08a72;
+}
+
+.nv-page--psychology .nv-note__body p {
+  font-size: 0.88rem;
+  line-height: 2.15;
+}
+
+/* ---------- پنل‌های معرفی صفحه‌ی اصلی ---------- */
+
+.nv-page--psychology .nv-psy-panel {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  max-width: 780px;
+  margin-inline: auto;
+  overflow: hidden;
+  padding: clamp(28px, 4vw, 44px) clamp(20px, 4vw, 48px);
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 18%, var(--glass-border));
+  border-radius: var(--psy-radius);
+  background:
+    radial-gradient(
+      120% 100% at 50% -12%,
+      color-mix(in srgb, var(--nv-accent) 13%, transparent) 0%,
+      transparent 62%
+    ),
+    radial-gradient(
+      80% 70% at 50% 118%,
+      color-mix(in srgb, var(--nv-accent) 8%, transparent) 0%,
+      transparent 58%
+    ),
+    linear-gradient(
+      170deg,
+      rgba(255, 255, 255, 0.46) 0%,
+      rgba(255, 255, 255, 0) 58%
+    ),
+    color-mix(in srgb, var(--glass-bg) 90%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    0 32px 64px -40px rgba(35, 28, 46, 0.5),
+    0 10px 24px -24px rgba(35, 28, 46, 0.35);
+  backdrop-filter: var(--nv-blur);
+  -webkit-backdrop-filter: var(--nv-blur);
+  text-align: center;
+}
+
+.dark .nv-page--psychology .nv-psy-panel {
+  background:
+    radial-gradient(
+      120% 100% at 50% -12%,
+      color-mix(in srgb, var(--nv-accent) 14%, transparent) 0%,
+      transparent 62%
+    ),
+    radial-gradient(
+      80% 70% at 50% 118%,
+      color-mix(in srgb, var(--nv-accent) 9%, transparent) 0%,
+      transparent 58%
+    ),
+    linear-gradient(
+      170deg,
+      rgba(255, 255, 255, 0.07) 0%,
+      rgba(255, 255, 255, 0) 60%
+    ),
+    color-mix(in srgb, var(--glass-bg) 94%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 32px 64px -38px rgba(0, 0, 0, 0.78);
+}
+
+.nv-page--psychology .nv-psy-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 24%;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--nv-accent) 65%, transparent),
+    transparent
+  );
+  opacity: 0.85;
+}
+
+.nv-page--psychology .nv-psy-panel__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 2px;
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 22%, var(--glass-border));
+  border-radius: 18px;
+  background:
+    linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(255, 255, 255, 0.24) 100%
+    ),
+    color-mix(in srgb, var(--nv-accent-soft) 90%, transparent);
+  color: var(--nv-accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 16px 28px -20px rgba(35, 28, 46, 0.65);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+}
+
+.dark .nv-page--psychology .nv-psy-panel__icon {
+  border-color: rgba(255, 255, 255, 0.16);
+  background:
+    linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.02) 100%
+    ),
+    color-mix(in srgb, var(--nv-accent-soft) 90%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.nv-page--psychology .nv-psy-panel__eyebrow {
+  margin: 0;
+  color: var(--nv-accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.nv-page--psychology .nv-psy-panel__title {
+  margin: 0;
+  color: var(--foreground);
+  font-size: clamp(1.32rem, 2.6vw, 1.78rem);
+  font-weight: 800;
+  line-height: 1.65;
+  text-wrap: balance;
+}
+
+.nv-page--psychology .nv-psy-panel__rule {
+  width: 64px;
+  height: 2px;
+  margin: 2px 0 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--nv-accent) 70%, transparent),
+    transparent
+  );
+}
+
+.nv-page--psychology .nv-psy-panel__body {
+  display: grid;
+  gap: 14px;
+  max-width: 62ch;
+}
+
+.nv-page--psychology .nv-psy-panel__body p {
+  margin: 0;
+  color: color-mix(in srgb, var(--foreground) 82%, var(--muted));
+  font-size: 0.93rem;
+  line-height: 2.2;
+  text-wrap: pretty;
+}
+
+.nv-page--psychology .nv-psy-panel__actions {
+  margin-top: 8px;
+}
+
+.nv-page--psychology .nv-psy-panel--soft {
+  justify-items: start;
+  max-width: 780px;
+  padding: clamp(22px, 3vw, 30px);
+  text-align: start;
+}
+
+.nv-page--psychology .nv-psy-panel--soft::before {
+  inset-inline: 8% 60%;
+}
+
+.nv-page--psychology .nv-psy-panel--soft .nv-psy-panel__body {
+  max-width: none;
+}
+
+.nv-page--psychology .nv-psy-panel--tests {
+  gap: 10px;
+}
+
+.nv-page--psychology .nv-psy-tests-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(32px, 4vw, 48px);
+  max-width: 780px;
+  margin: clamp(32px, 4vw, 48px) auto 0;
+}
+
+.nv-page--psychology .nv-psy-tests-wrap > * {
+  min-width: 0;
+}
+
+.nv-page--psychology .nv-psy-tests-wrap .nv-psycat {
+  min-height: 300px;
+}
+
+.nv-page--psychology .nv-psy-tests-wrap .nv-psycat__panel {
+  padding-top: 72px;
+}
+
+.nv-page--psychology .nv-psy-tests-wrap .nv-psycat__panel::after {
+  top: 54px;
+}
+
+/* ---------- صفحه‌ی آزمون‌ها و حالت‌های دیگر ---------- */
+
+.nv-page--psychology .nv-banner {
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 16%, var(--glass-border));
+  background:
+    radial-gradient(
+      100% 120% at 50% -20%,
+      color-mix(in srgb, var(--nv-accent) 14%, transparent) 0%,
+      transparent 62%
+    ),
+    linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--surface) 66%, transparent) 0%,
+      color-mix(in srgb, var(--glass-bg) 88%, transparent) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 28px 58px -38px rgba(35, 28, 46, 0.5);
+  backdrop-filter: var(--nv-blur);
+  -webkit-backdrop-filter: var(--nv-blur);
+}
+
+.nv-page--psychology .nv-psy-skeleton {
+  display: grid;
+  gap: 14px;
+  padding-top: 4px;
+}
+
+.nv-page--psychology .nv-psy-skeleton__crumb,
+.nv-page--psychology .nv-psy-skeleton__banner,
+.nv-page--psychology .nv-psy-skeleton__line,
+.nv-page--psychology .nv-psy-skeleton__grid > span {
+  display: block;
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--glass-bg) 88%, transparent);
+  animation: nv-psy-pulse 1.6s ease-in-out infinite;
+}
+
+.nv-page--psychology .nv-psy-skeleton__crumb {
+  width: 180px;
+  height: 16px;
+  border-radius: 999px;
+}
+
+.nv-page--psychology .nv-psy-skeleton__banner {
+  height: 168px;
+  border-radius: 26px;
+  animation-delay: 0.1s;
+}
+
+.nv-page--psychology .nv-psy-skeleton__line {
+  width: 72%;
+  height: 16px;
+  border-radius: 999px;
+  animation-delay: 0.2s;
+}
+
+.nv-page--psychology .nv-psy-skeleton__line--short {
+  width: 46%;
+  animation-delay: 0.25s;
+}
+
+.nv-page--psychology .nv-psy-skeleton__grid {
+  display: grid;
+  gap: var(--psy-gap);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  margin-top: 6px;
+}
+
+.nv-page--psychology .nv-psy-skeleton__grid > span {
+  height: 220px;
+  animation-delay: 0.3s;
+}
+
+@keyframes nv-psy-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* بخش‌های مرتبط در انتهای مقاله: فاصله‌ی بیشتر از بلوک‌های درون متن */
+.nv-page--psychology .nv-psy-article > .nv-psy-block {
+  margin-top: clamp(8px, 1.2vw, 16px);
+}
+
+/* در مقاله، فاصله‌ی پنل‌ها از شبکه‌ی مقاله تأمین می‌شود */
+.nv-page--psychology .nv-psy-article > .nv-note {
+  margin: 0;
+}
+
+.nv-page--psychology .nv-back {
+  margin-top: clamp(36px, 4.6vw, 56px);
+}
+
+.nv-page--psychology .nv-section-quote {
+  margin-top: clamp(28px, 3.6vw, 40px);
+}
+
+/* ---------- واکنش‌گرا ---------- */
+
+@media (max-width: 640px) {
+  .nv-page--psychology {
+    --psy-radius: 24px;
+    --psy-radius-sm: 20px;
+    --psy-gap: 24px;
+  }
+
+  .nv-psyhero {
+    --psyhero-radius: 22px;
+  }
+
+  .nv-psyhero__frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .nv-psyhero__plaque {
+    bottom: 14px;
+    padding: 9px 16px 10px;
+    border-radius: 15px;
+  }
+
+  .nv-psyhero__plaqueTitle {
+    font-size: 0.86rem;
+  }
+
+  .nv-psyhero__panel {
+    gap: 10px;
+    padding: 20px 18px 22px;
+  }
+
+  .nv-psyhero__title {
+    font-size: 1.3rem;
+  }
+
+  .nv-page--psychology .nv-psy-feature__frame {
+    --psy-feature-radius: 22px;
+    aspect-ratio: 4 / 3;
+  }
+
+  .nv-page--psychology .nv-psy-feature__plaque {
+    bottom: 14px;
+    gap: 9px;
+    padding: 8px 13px 9px;
+    border-radius: 15px;
+  }
+
+  .nv-page--psychology .nv-psy-feature__plaqueIcon {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+
+  .nv-page--psychology .nv-psy-feature__plaqueTitle {
+    font-size: 0.82rem;
+  }
+
+  .nv-page--psychology .nv-psy-card__body {
+    padding: 15px 15px 14px;
+    gap: 12px;
+  }
+
+  .nv-page--psychology .nv-psy-card__plaque {
+    padding: 11px 12px 12px;
+    border-radius: 14px;
+  }
+
+  .nv-page--psychology .nv-psycat {
+    min-height: 360px;
+    border-radius: 24px;
+  }
+
+  .nv-page--psychology .nv-psycat__panel {
+    padding: 76px 18px 18px;
+  }
+
+  .nv-page--psychology .nv-psycat__panel::after {
+    top: 56px;
+    inset-inline: 18px;
+  }
+
+  .nv-page--psychology .nv-psy-block__surface {
+    padding: 17px;
+    padding-inline-start: 20px;
+    border-radius: 20px;
+  }
+
+  .nv-page--psychology .nv-psy-list li {
+    grid-template-columns: 25px minmax(0, 1fr);
+    gap: 9px;
+    padding: 10px 11px;
+  }
+
+  .nv-page--psychology .nv-psy-list li::before {
+    width: 25px;
+    height: 25px;
+  }
+
+  .nv-page--psychology .nv-psy-panel {
+    padding: 24px 18px 24px;
+    border-radius: var(--psy-radius);
+  }
+
+  .nv-page--psychology .nv-psy-panel__icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 15px;
+  }
+
+  .nv-page--psychology .nv-psy-glass {
+    padding: 18px;
+    border-radius: var(--psy-radius-sm);
+  }
+
+  .nv-page--psychology .nv-psy-skeleton__banner {
+    height: 132px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-page--psychology .nv-psy-card,
+  .nv-page--psychology .nv-psy-card__image,
+  .nv-page--psychology .nv-psycat,
+  .nv-page--psychology .nv-psycat__image,
+  .nv-psyhero,
+  .nv-psyhero__image,
+  .nv-page--psychology .nv-psy-feature__image {
+    transition: none;
+  }
+
+  .nv-page--psychology .nv-psy-skeleton__crumb,
+  .nv-page--psychology .nv-psy-skeleton__banner,
+  .nv-page--psychology .nv-psy-skeleton__line,
+  .nv-page--psychology .nv-psy-skeleton__grid > span {
+    animation: none;
+  }
+}
+/* ---------- کارت‌های تصویری معیارها در صفحه‌ی آزمون‌ها ---------- */
+
+.nv-page--psychology .nv-cat--media {
+  position: relative;
+  isolation: isolate;
+  gap: 12px;
+  min-height: 320px;
+  padding: 18px;
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--nv-accent) 20%, var(--glass-border));
+  background: color-mix(in srgb, var(--surface) 72%, #1c1426 28%);
+}
+
+.nv-page--psychology .nv-cat--media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(18, 13, 28, 0.08) 0%,
+    rgba(18, 13, 28, 0.2) 52%,
+    rgba(18, 13, 28, 0.52) 100%
+  );
+}
+
+.nv-page--psychology .nv-cat--media .nv-cat__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  overflow: hidden;
+}
+
+.nv-page--psychology .nv-cat--media .nv-cat__image {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nv-page--psychology .nv-cat--media:hover .nv-cat__image {
+  transform: scale(1.045);
+}
+
+.nv-page--psychology .nv-cat--media .nv-cat__icon {
+  position: relative;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 14px;
+  background: rgba(24, 17, 36, 0.5);
+  color: #f4fffb;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+.nv-page--psychology .nv-cat--media .nv-cat__index {
+  position: absolute;
+  z-index: 2;
+  top: 22px;
+  inset-inline-end: 22px;
+  padding: 3px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(24, 17, 36, 0.44);
+  color: #fff;
+  opacity: 1;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.nv-page--psychology .nv-cat--media .nv-cat__body {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 8px;
+  margin-top: auto;
+  padding: 15px 16px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 18px;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 255, 255, 0.76) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 18px 34px -24px rgba(18, 13, 28, 0.55);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+.dark .nv-page--psychology .nv-cat--media .nv-cat__body {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: linear-gradient(
+    160deg,
+    rgba(28, 20, 38, 0.8) 0%,
+    rgba(24, 17, 34, 0.66) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 18px 34px -22px rgba(0, 0, 0, 0.7);
+}
+
+.nv-page--psychology .nv-cat--media .nv-cat__title {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.nv-page--psychology .nv-cat--media .nv-cat__text {
+  font-size: 0.78rem;
+  line-height: 1.95;
+}
+
+.nv-page--psychology .nv-cat--media .nv-cat__foot {
+  padding-top: 4px;
+}
+
+@media (max-width: 640px) {
+  .nv-page--psychology .nv-cat--media {
+    min-height: 290px;
+    padding: 15px;
+  }
+
+  .nv-page--psychology .nv-cat--media .nv-cat__body {
+    padding: 13px 14px 12px;
+    border-radius: 16px;
+  }
+
+  .nv-page--psychology .nv-cat--media .nv-cat__icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
+
+  .nv-page--psychology .nv-cat--media .nv-cat__index {
+    top: 18px;
+    inset-inline-end: 18px;
+  }
+}
+
+/* =====================================================================
+   آزمون DASS-42 — پنل معرفی، پرسش‌نامه‌ی تک‌سؤالی و نتیجه‌ی سه‌حوزه‌ای
+   ===================================================================== */
+
+.nv-page--psychology .nv-dass {
+  display: grid;
+  gap: clamp(44px, 6.4vw, 84px);
+  width: 100%;
+  min-width: 0;
+}
+
+.nv-page--psychology .nv-dass-hero {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 1040px;
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: 32px;
+  background: var(--glass-bg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 44px 88px -48px rgba(24, 14, 34, 0.6),
+    0 20px 44px -32px rgba(24, 14, 34, 0.45);
+  backdrop-filter: var(--nv-blur);
+  -webkit-backdrop-filter: var(--nv-blur);
+}
+
+.dark .nv-page--psychology .nv-dass-hero {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 44px 88px -44px rgba(0, 0, 0, 0.82),
+    0 20px 44px -30px rgba(0, 0, 0, 0.55);
+}
+
+.nv-page--psychology .nv-dass-hero__frame {
+  position: relative;
+  width: 100%;
+  height: clamp(290px, 42vw, 440px);
+  overflow: hidden;
+  border-bottom: 1px solid var(--glass-border);
+  background:
+    radial-gradient(60% 80% at 50% 42%, rgba(255, 255, 255, 0.65), transparent 72%),
+    linear-gradient(180deg, #f0eeec 0%, #ece7e8 100%);
+}
+
+.nv-page--psychology .nv-dass-hero__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.nv-page--psychology .nv-dass-hero__image {
+  z-index: 0;
+  object-fit: cover;
+  object-position: 50% 42%;
+  padding: 0;
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nv-page--psychology .nv-dass-hero:hover .nv-dass-hero__image {
+  transform: scale(1.012);
+}
+
+.nv-page--psychology .nv-dass-hero__plaque {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: clamp(16px, 5%, 28px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: max-content;
+  max-width: 88%;
+  padding: 10px 18px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 18px;
+  background: linear-gradient(
+    155deg,
+    rgba(28, 20, 38, 0.62) 0%,
+    rgba(28, 20, 38, 0.42) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 22px 44px -18px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  color: #fff;
+  text-align: start;
+}
+
+.nv-page--psychology .nv-dass-hero__plaqueIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  color: color-mix(in srgb, var(--nv-accent) 42%, #ffffff);
+}
+
+.nv-page--psychology .nv-dass-hero__plaqueText {
+  display: grid;
+  gap: 1px;
+}
+
+.nv-page--psychology .nv-dass-hero__plaqueLabel {
+  color: color-mix(in srgb, var(--nv-accent) 42%, #ffffff);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+}
+
+.nv-page--psychology .nv-dass-hero__plaqueTitle {
+  color: #fff;
+  font-size: clamp(0.95rem, 1.7vw, 1.12rem);
+  font-weight: 800;
+  line-height: 1.55;
+  letter-spacing: 0.03em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+
+.nv-page--psychology .nv-dass-hero__panel {
+  display: grid;
+  gap: clamp(14px, 2vw, 18px);
+  padding: clamp(22px, 4vw, 40px) clamp(20px, 4.4vw, 48px)
+    clamp(24px, 4vw, 38px);
+  border-radius: 0 0 32px 32px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--glass-bg) 96%, transparent) 0%,
+    color-mix(in srgb, var(--surface) 56%, transparent) 100%
+  );
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+}
+
+.nv-page--psychology .nv-dass-hero__identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nv-page--psychology .nv-dass-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 5px 12px;
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 22%, var(--glass-border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--nv-accent-soft) 72%, transparent);
+  color: var(--nv-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.nv-page--psychology .nv-dass-hero__chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: fit-content;
+  max-width: 100%;
+  padding: 5px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #47766d 0%, #345c54 100%);
+  color: #f4fffb;
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1.8;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 10px 20px -14px rgba(31, 62, 56, 0.75);
+}
+
+.dark .nv-page--psychology .nv-dass-hero__chip {
+  border-color: rgba(158, 212, 198, 0.36);
+  background: linear-gradient(135deg, #3b6c62 0%, #2a5049 100%);
+  color: #f4fffb;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 10px 20px -12px rgba(0, 0, 0, 0.7);
+}
+
+.nv-page--psychology .nv-dass-hero__title {
+  margin: 0;
+  color: var(--foreground);
+  font-size: clamp(1.55rem, 3.1vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.65;
+  text-wrap: balance;
+}
+
+.nv-page--psychology .nv-dass-hero__lead {
+  max-width: 72ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 2.2;
+  text-wrap: pretty;
+}
+
+.nv-page--psychology .nv-dass-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nv-page--psychology .nv-dass-hero__meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border: 1px solid color-mix(in srgb, var(--glass-border) 86%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 58%, transparent);
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.8;
+}
+
+.nv-page--psychology .nv-dass-hero__meta li svg {
+  flex: none;
+  color: var(--nv-accent);
+}
+
+.nv-page--psychology .nv-dass-hero__meta strong {
+  color: var(--foreground);
+  font-weight: 800;
+}
+
+.nv-page--psychology .nv-dass-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* ---------- دکمه‌های آزمون ---------- */
+
+.nv-page--psychology .nv-dass-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 22px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.6;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.nv-page--psychology .nv-dass-btn svg {
+  flex: none;
+}
+
+.nv-page--psychology .nv-dass-btn--primary {
+  border-color: rgba(255, 255, 255, 0.26);
+  background: linear-gradient(135deg, #47766d 0%, #345c54 100%);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 14px 28px -18px rgba(31, 62, 56, 0.75);
+}
+
+.dark .nv-page--psychology .nv-dass-btn--primary {
+  border-color: rgba(158, 212, 198, 0.34);
+  background: linear-gradient(135deg, #3b6c62 0%, #2a5049 100%);
+  color: #f4fffb;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 14px 28px -16px rgba(0, 0, 0, 0.7);
+}
+
+.nv-page--psychology .nv-dass-btn--ghost {
+  background: color-mix(in srgb, var(--surface) 62%, transparent);
+  color: var(--nv-accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.dark .nv-page--psychology .nv-dass-btn--ghost {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.nv-page--psychology .nv-dass-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.nv-page--psychology .nv-dass-btn--primary:hover:not(:disabled) {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 18px 32px -16px rgba(31, 62, 56, 0.75);
+}
+
+.nv-page--psychology .nv-dass-btn--ghost:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--nv-accent) 45%, var(--glass-border));
+}
+
+.nv-page--psychology .nv-dass-btn:focus-visible {
+  outline: 2px solid var(--nv-accent);
+  outline-offset: 3px;
+}
+
+.nv-page--psychology .nv-dass-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ---------- پنل معرفی ---------- */
+
+.nv-page--psychology .nv-dass-intro {
+  display: grid;
+  gap: clamp(16px, 2.2vw, 22px);
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+  padding: clamp(22px, 4vw, 40px);
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 18%, var(--glass-border));
+  border-radius: 28px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.3) 0%,
+      rgba(255, 255, 255, 0) 46%
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--nv-accent-soft) 75%, transparent) 0%,
+      transparent 56%
+    ),
+    color-mix(in srgb, var(--glass-bg) 92%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    0 26px 54px -40px rgba(35, 28, 46, 0.5);
+  backdrop-filter: var(--nv-blur);
+  -webkit-backdrop-filter: var(--nv-blur);
+}
+
+.dark .nv-page--psychology .nv-dass-intro {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0) 46%
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--nv-accent-soft) 80%, transparent) 0%,
+      transparent 56%
+    ),
+    color-mix(in srgb, var(--glass-bg) 94%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 26px 54px -38px rgba(0, 0, 0, 0.7);
+}
+
+.nv-page--psychology .nv-dass-intro__head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0;
+}
+
+.nv-page--psychology .nv-dass-intro__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 24%, var(--glass-border));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--nv-accent-soft) 82%, transparent);
+  color: var(--nv-accent);
+}
+
+.nv-page--psychology .nv-dass-intro__title {
+  margin: 0;
+  color: var(--foreground);
+  font-size: clamp(1.14rem, 2.2vw, 1.46rem);
+  font-weight: 800;
+  line-height: 1.75;
+  text-wrap: balance;
+}
+
+.nv-page--psychology .nv-dass-intro__text {
+  margin: 0;
+  color: color-mix(in srgb, var(--foreground) 82%, var(--muted));
+  font-size: 0.92rem;
+  line-height: 2.2;
+  text-wrap: pretty;
+}
+
+.nv-page--psychology .nv-dass-domains-preview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.nv-page--psychology .nv-dass-domain-preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid color-mix(in srgb, var(--dass-domain-accent) 24%, var(--glass-border));
+  border-radius: 16px;
+  background:
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--dass-domain-soft) 85%, transparent) 0%,
+      transparent 68%
+    ),
+    color-mix(in srgb, var(--surface) 52%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.dark .nv-page--psychology .nv-dass-domain-preview {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.nv-page--psychology .nv-dass-domain-preview__icon,
+.nv-page--psychology .nv-dass-domain__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid color-mix(in srgb, var(--dass-domain-accent) 28%, var(--glass-border));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--dass-domain-soft) 90%, transparent);
+  color: var(--dass-domain-accent);
+}
+
+.nv-page--psychology .nv-dass-domain-preview__copy {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.nv-page--psychology .nv-dass-domain-preview__copy strong {
+  color: var(--foreground);
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.8;
+}
+
+.nv-page--psychology .nv-dass-domain-preview__copy small {
+  color: var(--muted);
+  font-size: 0.7rem;
+  line-height: 1.85;
+}
+
+.nv-page--psychology .nv-dass-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 24%, var(--glass-border));
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--nv-accent-soft) 72%, transparent);
+  color: color-mix(in srgb, var(--foreground) 86%, var(--muted));
+}
+
+.nv-page--psychology .nv-dass-note svg {
+  flex: none;
+  margin-top: 0.28em;
+  color: var(--nv-accent);
+}
+
+.nv-page--psychology .nv-dass-note p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 2.05;
+}
+
+/* ---------- رنگ معنایی سه حوزه ---------- */
+
+.nv-page--psychology .nv-dass-domain-preview--depression,
+.nv-page--psychology .nv-dass-domain--depression {
+  --dass-domain-accent: #6f5aa8;
+  --dass-domain-soft: rgba(111, 90, 168, 0.12);
+}
+
+.nv-page--psychology .nv-dass-domain-preview--anxiety,
+.nv-page--psychology .nv-dass-domain--anxiety {
+  --dass-domain-accent: #a85d7f;
+  --dass-domain-soft: rgba(168, 93, 127, 0.12);
+}
+
+.nv-page--psychology .nv-dass-domain-preview--stress,
+.nv-page--psychology .nv-dass-domain--stress {
+  --dass-domain-accent: #3d7d75;
+  --dass-domain-soft: rgba(61, 125, 117, 0.12);
+}
+
+.dark .nv-page--psychology .nv-dass-domain--depression {
+  --dass-domain-accent: #b9a9ef;
+  --dass-domain-soft: rgba(185, 169, 239, 0.14);
+}
+
+.dark .nv-page--psychology .nv-dass-domain--anxiety {
+  --dass-domain-accent: #e7a6c1;
+  --dass-domain-soft: rgba(231, 166, 193, 0.14);
+}
+
+.dark .nv-page--psychology .nv-dass-domain--stress {
+  --dass-domain-accent: #8bc9bf;
+  --dass-domain-soft: rgba(139, 201, 191, 0.14);
+}
+
+/* ---------- بخش پرسش‌نامه ---------- */
+
+.nv-page--psychology .nv-dass-section {
+  display: grid;
+  gap: clamp(24px, 3.2vw, 34px);
+  width: 100%;
+  max-width: 960px;
+  min-width: 0;
+  margin-inline: auto;
+  scroll-margin-top: 96px;
+}
+
+.nv-page--psychology .nv-dass-section__head {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.nv-page--psychology .nv-dass-section__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 5px 13px;
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 22%, var(--glass-border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--nv-accent-soft) 72%, transparent);
+  color: var(--nv-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.nv-page--psychology .nv-dass-section__title {
+  margin: 0;
+  color: var(--foreground);
+  font-size: clamp(1.34rem, 2.8vw, 1.86rem);
+  font-weight: 800;
+  line-height: 1.7;
+  text-wrap: balance;
+}
+
+.nv-page--psychology .nv-dass-section__lead {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 2.15;
+  text-wrap: pretty;
+}
+
+.nv-page--psychology .nv-dass-legend {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  max-width: 760px;
+  margin-top: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface) 54%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  text-align: start;
+}
+
+.dark .nv-page--psychology .nv-dass-legend {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.nv-page--psychology .nv-dass-legend__title {
+  color: var(--nv-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.nv-page--psychology .nv-dass-legend__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nv-page--psychology .nv-dass-legend__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.9;
+}
+
+.nv-page--psychology .nv-dass-legend__score {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 0.26em;
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 24%, var(--glass-border));
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--nv-accent-soft) 82%, transparent);
+  color: var(--nv-accent);
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.nv-page--psychology .nv-dass-runner {
+  width: 100%;
+  min-width: 0;
+  scroll-margin-top: 96px;
+}
+
+.nv-page--psychology .nv-dass-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: clamp(18px, 2.6vw, 26px);
+  min-width: 0;
+  padding: clamp(20px, 4vw, 38px);
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 16%, var(--glass-border));
+  border-radius: 28px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0) 44%
+    ),
+    color-mix(in srgb, var(--glass-bg) 92%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 28px 58px -40px rgba(35, 28, 46, 0.5);
+  backdrop-filter: var(--nv-blur);
+  -webkit-backdrop-filter: var(--nv-blur);
+  animation: nv-dass-rise 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dark .nv-page--psychology .nv-dass-stage {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0) 44%
+    ),
+    color-mix(in srgb, var(--glass-bg) 94%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 28px 58px -38px rgba(0, 0, 0, 0.74);
+}
+
+.nv-page--psychology .nv-dass-stage__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+
+.nv-page--psychology .nv-dass-stage__count {
+  margin: 0;
+  color: var(--nv-accent);
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.8;
+}
+
+.nv-page--psychology .nv-dass-stage__answered {
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.8;
+}
+
+.nv-page--psychology .nv-dass-progress {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 68%, transparent);
+  box-shadow: inset 0 1px 2px rgba(35, 28, 46, 0.1);
+}
+
+.nv-page--psychology .nv-dass-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--nv-accent), var(--nv-accent-2));
+  transition: width 0.35s ease;
+}
+
+.nv-page--psychology .nv-dass-question {
+  display: grid;
+  gap: clamp(18px, 2.6vw, 24px);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.nv-page--psychology .nv-dass-question__legend {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  float: none;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.nv-page--psychology .nv-dass-question__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  margin-top: 2px;
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 26%, var(--glass-border));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--nv-accent-soft) 85%, transparent);
+  color: var(--nv-accent);
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.nv-page--psychology .nv-dass-question__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 4.1em;
+  color: var(--foreground);
+  font-size: clamp(1.02rem, 1.9vw, 1.24rem);
+  font-weight: 800;
+  line-height: 2.05;
+  text-wrap: pretty;
+}
+
+.nv-page--psychology .nv-dass-options {
+  display: grid;
+  gap: 11px;
+  min-width: 0;
+}
+
+.nv-page--psychology .nv-dass-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 58px;
+  padding: 13px 16px;
+  border: 1px solid color-mix(in srgb, var(--glass-border) 92%, transparent);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 54%, transparent);
+  color: color-mix(in srgb, var(--foreground) 86%, var(--muted));
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  transition:
+    transform 0.22s ease,
+    border-color 0.22s ease,
+    background 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.dark .nv-page--psychology .nv-dass-option {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.nv-page--psychology .nv-dass-option:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--nv-accent) 48%, var(--glass-border));
+  background: color-mix(
+    in srgb,
+    var(--nv-accent-soft) 58%,
+    color-mix(in srgb, var(--surface) 60%, transparent)
+  );
+}
+
+.nv-page--psychology .nv-dass-option:has(input:focus-visible) {
+  outline: 2px solid var(--nv-accent);
+  outline-offset: 3px;
+}
+
+.nv-page--psychology .nv-dass-option.is-selected {
+  border-color: color-mix(in srgb, var(--nv-accent) 62%, var(--glass-border));
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--nv-accent-soft) 92%, transparent) 0%,
+      transparent 70%
+    ),
+    color-mix(in srgb, var(--surface) 62%, transparent);
+  color: var(--foreground);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 14px 28px -24px rgba(35, 28, 46, 0.55);
+}
+
+.dark .nv-page--psychology .nv-dass-option.is-selected {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 14px 28px -22px rgba(0, 0, 0, 0.7);
+}
+
+.nv-page--psychology .nv-dass-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nv-page--psychology .nv-dass-option__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid color-mix(in srgb, var(--nv-accent) 46%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  color: #fff;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.nv-page--psychology .nv-dass-option.is-selected .nv-dass-option__mark {
+  border-color: var(--nv-accent);
+  background: var(--nv-accent);
+  color: #fff;
+}
+
+.dark .nv-page--psychology .nv-dass-option.is-selected .nv-dass-option__mark {
+  background: #9ed4c6;
+  border-color: #9ed4c6;
+  color: #17322d;
+}
+
+.nv-page--psychology .nv-dass-option__score {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 20%, var(--glass-border));
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--nv-accent-soft) 70%, transparent);
+  color: var(--nv-accent);
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.nv-page--psychology .nv-dass-option__label {
+  min-width: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.95;
+}
+
+.nv-page--psychology .nv-dass-option.is-selected .nv-dass-option__label {
+  font-weight: 700;
+}
+
+.nv-page--psychology .nv-dass-error {
+  margin: 0;
+  padding: 11px 14px;
+  border: 1px solid color-mix(in srgb, #b4553f 38%, var(--glass-border));
+  border-radius: 14px;
+  background: color-mix(in srgb, #b4553f 10%, transparent);
+  color: #8f3e2b;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.9;
+}
+
+.dark .nv-page--psychology .nv-dass-error {
+  border-color: color-mix(in srgb, #e08a72 38%, var(--glass-border));
+  background: color-mix(in srgb, #e08a72 12%, transparent);
+  color: #f0b4a3;
+}
+
+.nv-page--psychology .nv-dass-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.nv-page--psychology .nv-dass-actions > .nv-dass-btn--primary {
+  margin-inline-start: auto;
+}
+
+.nv-page--psychology .nv-dass-actions__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.9;
+}
+
+.nv-page--psychology .nv-dass-actions__hint svg {
+  flex: none;
+  color: var(--nv-accent);
+}
+
+/* ---------- نتیجه‌ی آزمون ---------- */
+
+.nv-page--psychology .nv-dass-result {
+  display: grid;
+  gap: clamp(20px, 3vw, 28px);
+  min-width: 0;
+  padding: clamp(20px, 4vw, 38px);
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 18%, var(--glass-border));
+  border-radius: 28px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0) 42%
+    ),
+    color-mix(in srgb, var(--glass-bg) 92%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 28px 58px -40px rgba(35, 28, 46, 0.5);
+  backdrop-filter: var(--nv-blur);
+  -webkit-backdrop-filter: var(--nv-blur);
+  animation: nv-dass-rise 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dark .nv-page--psychology .nv-dass-result {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0) 42%
+    ),
+    color-mix(in srgb, var(--glass-bg) 94%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 28px 58px -38px rgba(0, 0, 0, 0.74);
+}
+
+.nv-page--psychology .nv-dass-result__head {
+  display: grid;
+  gap: 9px;
+}
+
+.nv-page--psychology .nv-dass-result__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  color: var(--nv-accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.nv-page--psychology .nv-dass-result__title {
+  margin: 0;
+  color: var(--foreground);
+  font-size: clamp(1.28rem, 2.6vw, 1.72rem);
+  font-weight: 800;
+  line-height: 1.7;
+  text-wrap: balance;
+}
+
+.nv-page--psychology .nv-dass-result__lead {
+  max-width: 70ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.87rem;
+  line-height: 2.15;
+}
+
+.nv-page--psychology .nv-dass-domains {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: clamp(14px, 2.4vw, 22px);
+  min-width: 0;
+}
+
+.nv-page--psychology .nv-dass-domain {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  height: 100%;
+  padding: clamp(18px, 2.8vw, 24px);
+  border: 1px solid color-mix(in srgb, var(--dass-domain-accent) 28%, var(--glass-border));
+  border-radius: 22px;
+  background:
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--dass-domain-soft) 88%, transparent) 0%,
+      transparent 64%
+    ),
+    color-mix(in srgb, var(--surface) 60%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.46),
+    0 22px 44px -36px rgba(35, 28, 46, 0.48);
+}
+
+.dark .nv-page--psychology .nv-dass-domain {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 22px 44px -34px rgba(0, 0, 0, 0.7);
+}
+
+.nv-page--psychology .nv-dass-domain__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.nv-page--psychology .nv-dass-domain__title {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 1.04rem;
+  font-weight: 800;
+  line-height: 1.7;
+}
+
+.nv-page--psychology .nv-dass-domain__desc {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.95;
+}
+
+.nv-page--psychology .nv-dass-domain__score-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.nv-page--psychology .nv-dass-domain__score {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+.nv-page--psychology .nv-dass-domain__score strong {
+  color: var(--dass-domain-accent);
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.nv-page--psychology .nv-dass-domain__badge {
+  flex: none;
+  padding: 5px 12px;
+  border: 1px solid color-mix(in srgb, var(--dass-domain-accent) 32%, var(--glass-border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--dass-domain-soft) 90%, transparent);
+  color: var(--dass-domain-accent);
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.7;
+}
+
+.nv-page--psychology .nv-dass-domain__bar {
+  height: 9px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--dass-domain-accent) 16%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 66%, transparent);
+}
+
+.nv-page--psychology .nv-dass-domain__bar span {
+  display: block;
+  height: 100%;
+  min-width: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--dass-domain-accent) 80%, #fff 6%),
+    var(--dass-domain-accent)
+  );
+  transition: width 0.5s ease;
+}
+
+.nv-page--psychology .nv-dass-domain__range {
+  margin: -4px 0 0;
+  color: var(--muted);
+  font-size: 0.7rem;
+  line-height: 1.85;
+}
+
+.nv-page--psychology .nv-dass-domain__text {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--dass-domain-accent) 16%, transparent);
+  color: color-mix(in srgb, var(--foreground) 84%, var(--muted));
+  font-size: 0.82rem;
+  line-height: 2.05;
+}
+
+/* ---------- برداشت کلی، گام‌های بعدی و مطالعه‌ی بیشتر ---------- */
+
+.nv-page--psychology .nv-dass-report,
+.nv-page--psychology .nv-dass-next,
+.nv-page--psychology .nv-dass-reading {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding-top: clamp(18px, 2.6vw, 24px);
+  border-top: 1px solid color-mix(in srgb, var(--nv-accent) 16%, var(--glass-border));
+}
+
+.nv-page--psychology .nv-dass-report__head {
+  display: grid;
+  gap: 8px;
+}
+
+.nv-page--psychology .nv-dass-report__title {
+  margin: 0;
+  color: var(--foreground);
+  font-size: clamp(1.06rem, 2vw, 1.26rem);
+  font-weight: 800;
+  line-height: 1.75;
+  text-wrap: balance;
+}
+
+.nv-page--psychology .nv-dass-report__intro {
+  max-width: 74ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 2.1;
+  text-wrap: pretty;
+}
+
+.nv-page--psychology .nv-dass-report__grid,
+.nv-page--psychology .nv-dass-next__grid {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.nv-page--psychology .nv-dass-report__item {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 16px 17px;
+  border: 1px solid color-mix(in srgb, var(--dass-domain-accent) 24%, var(--glass-border));
+  border-radius: 18px;
+  background:
+    linear-gradient(
+      150deg,
+      color-mix(in srgb, var(--dass-domain-soft) 80%, transparent) 0%,
+      transparent 62%
+    ),
+    color-mix(in srgb, var(--surface) 52%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.dark .nv-page--psychology .nv-dass-report__item {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.nv-page--psychology .nv-dass-report__item-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.nv-page--psychology .nv-dass-report__item-title {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.7;
+}
+
+.nv-page--psychology .nv-dass-report__item-band {
+  display: block;
+  margin-top: 2px;
+  color: var(--dass-domain-accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.nv-page--psychology .nv-dass-report__text {
+  margin: 0;
+  color: color-mix(in srgb, var(--foreground) 84%, var(--muted));
+  font-size: 0.81rem;
+  line-height: 2.05;
+}
+
+.nv-page--psychology .nv-dass-next__item {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+  padding: 15px 17px;
+  border: 1px solid color-mix(in srgb, var(--dass-domain-accent) 22%, var(--glass-border));
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface) 48%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+.dark .nv-page--psychology .nv-dass-next__item {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.nv-page--psychology .nv-dass-next__title {
+  margin: 0;
+  color: var(--dass-domain-accent);
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.7;
+}
+
+.nv-page--psychology .nv-dass-next__list {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nv-page--psychology .nv-dass-next__list li {
+  position: relative;
+  padding-inline-start: 16px;
+  color: color-mix(in srgb, var(--foreground) 84%, var(--muted));
+  font-size: 0.79rem;
+  line-height: 2;
+}
+
+.nv-page--psychology .nv-dass-next__list li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 2px;
+  top: 0.82em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dass-domain-accent);
+}
+
+.nv-page--psychology .nv-dass-reading__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+
+.nv-page--psychology .nv-dass-reading__card {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 14px 15px;
+  border: 1px solid color-mix(in srgb, var(--dass-domain-accent) 24%, var(--glass-border));
+  border-radius: 16px;
+  background:
+    linear-gradient(
+      150deg,
+      color-mix(in srgb, var(--dass-domain-soft) 78%, transparent) 0%,
+      transparent 68%
+    ),
+    color-mix(in srgb, var(--surface) 52%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform 0.22s ease,
+    border-color 0.22s ease,
+    background 0.22s ease;
+}
+
+.dark .nv-page--psychology .nv-dass-reading__card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.nv-page--psychology .nv-dass-reading__card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--dass-domain-accent) 52%, var(--glass-border));
+}
+
+.nv-page--psychology .nv-dass-reading__card:focus-visible {
+  outline: 2px solid var(--nv-accent);
+  outline-offset: 3px;
+}
+
+.nv-page--psychology .nv-dass-reading__label {
+  color: var(--foreground);
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1.8;
+}
+
+.nv-page--psychology .nv-dass-reading__desc {
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.9;
+}
+
+.nv-page--psychology .nv-dass-reading__arrow {
+  position: absolute;
+  top: 14px;
+  inset-inline-end: 14px;
+  color: var(--dass-domain-accent);
+  font-size: 0.92rem;
+  transition: transform 0.22s ease;
+}
+
+.nv-page--psychology .nv-dass-reading__card:hover .nv-dass-reading__arrow {
+  transform: translateX(-3px);
+}
+
+.nv-page--psychology .nv-dass-result__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 22%, var(--glass-border));
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--nv-accent-soft) 70%, transparent);
+}
+
+.nv-page--psychology .nv-dass-result__note svg {
+  flex: none;
+  margin-top: 0.26em;
+  color: var(--nv-accent);
+}
+
+.nv-page--psychology .nv-dass-result__note p {
+  margin: 0;
+  color: color-mix(in srgb, var(--foreground) 86%, var(--muted));
+  font-size: 0.8rem;
+  line-height: 2.05;
+}
+
+.nv-page--psychology .nv-dass-back {
+  display: flex;
+  justify-content: center;
+  margin-top: -8px;
+}
+
+@keyframes nv-dass-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- واکنش‌گرای DASS-42 ---------- */
+
+@media (max-width: 767px) {
+  .nv-page--psychology .nv-dass-domains-preview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nv-page--psychology .nv-dass-legend__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .nv-page--psychology .nv-dass {
+    gap: 48px;
+  }
+
+  .nv-page--psychology .nv-dass-hero {
+    border-radius: 24px;
+  }
+
+  .nv-page--psychology .nv-dass-hero__frame {
+    height: clamp(260px, 76vw, 330px);
+  }
+
+  .nv-page--psychology .nv-dass-hero__image {
+    padding: 0;
+    object-position: 50% 40%;
+  }
+
+  .nv-page--psychology .nv-dass-hero__plaque {
+    bottom: 12px;
+    gap: 9px;
+    padding: 8px 14px 9px;
+    border-radius: 15px;
+  }
+
+  .nv-page--psychology .nv-dass-hero__plaqueIcon {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+
+  .nv-page--psychology .nv-dass-hero__plaqueTitle {
+    font-size: 0.9rem;
+  }
+
+  .nv-page--psychology .nv-dass-hero__panel {
+    gap: 13px;
+    padding: 20px 18px 22px;
+    border-radius: 0 0 24px 24px;
+  }
+
+  .nv-page--psychology .nv-dass-hero__chip {
+    width: fit-content;
+    max-width: 100%;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.66rem;
+    line-height: 1.8;
+  }
+
+  .nv-page--psychology .nv-dass-hero__title {
+    font-size: 1.38rem;
+    line-height: 1.7;
+  }
+
+  .nv-page--psychology .nv-dass-hero__lead {
+    font-size: 0.86rem;
+    line-height: 2.15;
+  }
+
+  .nv-page--psychology .nv-dass-hero__meta li {
+    font-size: 0.7rem;
+    padding: 6px 11px;
+  }
+
+  .nv-page--psychology .nv-dass-hero__actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nv-page--psychology .nv-dass-intro {
+    gap: 16px;
+    padding: 20px 18px;
+    border-radius: 22px;
+  }
+
+  .nv-page--psychology .nv-dass-intro__icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+  }
+
+  .nv-page--psychology .nv-dass-intro__title {
+    font-size: 1.1rem;
+  }
+
+  .nv-page--psychology .nv-dass-intro__text {
+    font-size: 0.86rem;
+    line-height: 2.15;
+  }
+
+  .nv-page--psychology .nv-dass-section {
+    gap: 24px;
+  }
+
+  .nv-page--psychology .nv-dass-section__title {
+    font-size: 1.3rem;
+  }
+
+  .nv-page--psychology .nv-dass-section__lead {
+    font-size: 0.84rem;
+  }
+
+  .nv-page--psychology .nv-dass-legend {
+    padding: 13px 14px;
+    border-radius: 16px;
+  }
+
+  .nv-page--psychology .nv-dass-stage,
+  .nv-page--psychology .nv-dass-result {
+    gap: 18px;
+    padding: 18px 16px;
+    border-radius: 22px;
+  }
+
+  .nv-page--psychology .nv-dass-question__legend {
+    gap: 10px;
+  }
+
+  .nv-page--psychology .nv-dass-question__num {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+
+  .nv-page--psychology .nv-dass-question__text {
+    min-height: 4em;
+    font-size: 0.98rem;
+    line-height: 2;
+  }
+
+  .nv-page--psychology .nv-dass-option {
+    gap: 10px;
+    min-height: 54px;
+    padding: 12px 12px;
+    border-radius: 14px;
+  }
+
+  .nv-page--psychology .nv-dass-option__label {
+    font-size: 0.82rem;
+    line-height: 1.95;
+  }
+
+  .nv-page--psychology .nv-dass-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nv-page--psychology .nv-dass-actions .nv-dass-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .nv-page--psychology .nv-dass-actions > .nv-dass-btn--primary {
+    order: -1;
+    margin-inline-start: 0;
+  }
+
+  .nv-page--psychology .nv-dass-actions__hint {
+    justify-content: center;
+    margin-inline-start: 0;
+  }
+
+  .nv-page--psychology .nv-dass-domain {
+    padding: 18px 16px;
+    border-radius: 20px;
+  }
+
+  .nv-page--psychology .nv-dass-report__item,
+  .nv-page--psychology .nv-dass-next__item {
+    padding: 14px 14px;
+    border-radius: 16px;
+  }
+
+  .nv-page--psychology .nv-dass-back {
+    margin-top: -12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-page--psychology .nv-dass-hero__image,
+  .nv-page--psychology .nv-dass-btn,
+  .nv-page--psychology .nv-dass-option,
+  .nv-page--psychology .nv-dass-edit,
+  .nv-page--psychology .nv-dass-progress span,
+  .nv-page--psychology .nv-dass-domain__bar span {
+    transition: none;
+  }
+
+  .nv-page--psychology .nv-dass-stage,
+  .nv-page--psychology .nv-dass-result {
+    animation: none;
+  }
+}
+
+/* =====================================================================
+   کارت آزمون‌ها: نشان، متادیتا و دکمه‌ی شروع
+   ===================================================================== */
+
+.nv-page--psychology .nv-psy-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nv-page--psychology .nv-psy-card__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: fit-content;
+  padding: 3px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #47766d 0%, #345c54 100%);
+  color: #f4fffb;
+  font-size: 0.64rem;
+  font-weight: 800;
+  line-height: 1.8;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 8px 16px -12px rgba(31, 62, 56, 0.7);
+}
+
+.dark .nv-page--psychology .nv-psy-card__badge {
+  border-color: rgba(158, 212, 198, 0.36);
+  background: linear-gradient(135deg, #3b6c62 0%, #2a5049 100%);
+  color: #f4fffb;
+}
+
+.nv-page--psychology .nv-psy-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--nv-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.8;
+  white-space: nowrap;
+}
+
+/* =====================================================================
+   آزمون‌های غربالگری تک‌مقیاسی (CES-D و GAD-7)
+   ===================================================================== */
+
+.nv-page--psychology .nv-test-guide-section {
+  display: grid;
+  gap: clamp(18px, 2.6vw, 26px);
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.nv-page--psychology .nv-test-guide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+
+.nv-page--psychology .nv-test-guide__card {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  min-width: 0;
+  padding: clamp(16px, 2.4vw, 22px);
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 18%, var(--glass-border));
+  border-radius: 20px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0) 44%
+    ),
+    color-mix(in srgb, var(--glass-bg) 92%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 20px 40px -34px rgba(35, 28, 46, 0.45);
+  backdrop-filter: var(--nv-blur);
+  -webkit-backdrop-filter: var(--nv-blur);
+}
+
+.dark .nv-page--psychology .nv-test-guide__card {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0) 44%
+    ),
+    color-mix(in srgb, var(--glass-bg) 94%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 20px 40px -32px rgba(0, 0, 0, 0.7);
+}
+
+.nv-page--psychology .nv-test-guide__card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.nv-page--psychology .nv-test-guide__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.nv-page--psychology .nv-test-guide__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 24%, var(--glass-border));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--nv-accent-soft) 82%, transparent);
+  color: var(--nv-accent);
+}
+
+.nv-page--psychology .nv-test-guide__title {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 0.94rem;
+  font-weight: 800;
+  line-height: 1.85;
+  text-wrap: balance;
+}
+
+.nv-page--psychology .nv-test-guide__text {
+  margin: 0;
+  color: color-mix(in srgb, var(--foreground) 84%, var(--muted));
+  font-size: 0.82rem;
+  line-height: 2.1;
+  text-wrap: pretty;
+}
+
+.nv-page--psychology .nv-test-instructions {
+  max-width: 70ch;
+  margin: 0;
+  padding: 14px 18px;
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 20%, var(--glass-border));
+  border-radius: 18px;
+  background: color-mix(
+    in srgb,
+    var(--nv-accent-soft) 55%,
+    color-mix(in srgb, var(--surface) 45%, transparent)
+  );
+  color: color-mix(in srgb, var(--foreground) 86%, var(--muted));
+  font-size: 0.86rem;
+  line-height: 2.15;
+  text-align: start;
+  text-wrap: pretty;
+}
+
+/* ---------- پرسش تکمیلی GAD-7 ---------- */
+
+.nv-page--psychology .nv-dass-question--supplementary {
+  gap: 14px;
+  padding: clamp(14px, 2.4vw, 20px);
+  border: 1px dashed color-mix(in srgb, var(--nv-accent) 36%, var(--glass-border));
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--nv-accent-soft) 38%, transparent);
+}
+
+.nv-page--psychology .nv-dass-question__note {
+  margin: 0;
+  padding-inline-start: 52px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 2;
+}
+
+/* ---------- کارت امتیاز و بازه‌های تفسیر ---------- */
+
+.nv-page--psychology .nv-screening-score {
+  display: grid;
+  gap: 13px;
+  min-width: 0;
+  padding: clamp(18px, 3vw, 26px);
+  border: 1px solid color-mix(in srgb, var(--dass-domain-accent) 26%, var(--glass-border));
+  border-radius: 22px;
+  background:
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--dass-domain-soft) 86%, transparent) 0%,
+      transparent 64%
+    ),
+    color-mix(in srgb, var(--surface) 60%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.46),
+    0 22px 44px -36px rgba(35, 28, 46, 0.48);
+}
+
+.dark .nv-page--psychology .nv-screening-score {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 22px 44px -34px rgba(0, 0, 0, 0.7);
+}
+
+.nv-page--psychology .nv-screening-score__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nv-page--psychology .nv-screening-score__value {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.nv-page--psychology .nv-screening-score__value strong {
+  color: var(--dass-domain-accent);
+  font-size: clamp(2.2rem, 4.4vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.nv-page--psychology .nv-screening-score__badge {
+  flex: none;
+  max-width: 100%;
+  padding: 5px 13px;
+  border: 1px solid color-mix(in srgb, var(--dass-domain-accent) 34%, var(--glass-border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--dass-domain-soft) 90%, transparent);
+  color: var(--dass-domain-accent);
+  font-size: 0.74rem;
+  font-weight: 800;
+  line-height: 1.8;
+}
+
+.nv-page--psychology .nv-screening-bar {
+  position: relative;
+  padding-block: 4px;
+}
+
+.nv-page--psychology .nv-screening-score__bar {
+  height: 12px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--dass-domain-accent) 16%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 68%, transparent);
+}
+
+.nv-page--psychology .nv-screening-score__bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--dass-domain-accent) 78%, #fff 8%),
+    var(--dass-domain-accent)
+  );
+  transition: width 0.5s ease;
+}
+
+.nv-page--psychology .nv-screening-score__marker {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 2px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--foreground) 58%, var(--dass-domain-accent));
+  transform: translateX(50%);
+  pointer-events: none;
+}
+
+.nv-page--psychology .nv-screening-score__threshold {
+  margin: -4px 0 0;
+  color: var(--dass-domain-accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.9;
+}
+
+.nv-page--psychology .nv-screening-ranges {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nv-page--psychology .nv-screening-ranges__item {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--glass-border) 88%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 48%, transparent);
+}
+
+.nv-page--psychology .nv-screening-ranges__item.is-active {
+  border-color: color-mix(in srgb, var(--dass-domain-accent) 48%, var(--glass-border));
+  background:
+    linear-gradient(
+      150deg,
+      color-mix(in srgb, var(--dass-domain-soft) 88%, transparent) 0%,
+      transparent 70%
+    ),
+    color-mix(in srgb, var(--surface) 58%, transparent);
+}
+
+.nv-page--psychology .nv-screening-ranges__label {
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.85;
+}
+
+.nv-page--psychology .nv-screening-ranges__item.is-active .nv-screening-ranges__label {
+  color: var(--dass-domain-accent);
+}
+
+.nv-page--psychology .nv-screening-ranges__range {
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.8;
+}
+
+.nv-page--psychology .nv-screening-score__note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 2.05;
+  text-wrap: pretty;
+}
+
+.nv-page--psychology .nv-screening-impact {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px 17px;
+  border: 1px solid color-mix(in srgb, var(--dass-domain-accent) 24%, var(--glass-border));
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface) 50%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.dark .nv-page--psychology .nv-screening-impact {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.nv-page--psychology .nv-screening-impact__answer {
+  margin: 0;
+  color: color-mix(in srgb, var(--foreground) 80%, var(--muted));
+  font-size: 0.8rem;
+  line-height: 2;
+}
+
+.nv-page--psychology .nv-screening-impact__answer strong {
+  color: var(--dass-domain-accent);
+  font-weight: 800;
+}
+
+.nv-page--psychology .nv-screening-impact__note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.9;
+}
+
+.nv-page--psychology .nv-screening-crisis {
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid color-mix(in srgb, #b4553f 24%, var(--glass-border));
+  border-radius: 16px;
+  background: color-mix(in srgb, #b4553f 7%, transparent);
+  color: color-mix(in srgb, var(--foreground) 82%, var(--muted));
+  font-size: 0.78rem;
+  line-height: 2;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.dark .nv-page--psychology .nv-screening-crisis {
+  border-color: color-mix(in srgb, #e08a72 26%, var(--glass-border));
+  background: color-mix(in srgb, #e08a72 9%, transparent);
+}
+
+@media (max-width: 767px) {
+  .nv-page--psychology .nv-test-guide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nv-page--psychology .nv-test-guide__card:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .nv-page--psychology .nv-test-guide__card {
+    padding: 15px 14px;
+    border-radius: 18px;
+  }
+
+  .nv-page--psychology .nv-test-guide__icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+
+  .nv-page--psychology .nv-test-guide__title {
+    font-size: 0.88rem;
+  }
+
+  .nv-page--psychology .nv-test-guide__text {
+    font-size: 0.78rem;
+  }
+
+  .nv-page--psychology .nv-test-instructions {
+    padding: 12px 14px;
+    border-radius: 16px;
+    font-size: 0.8rem;
+  }
+
+  .nv-page--psychology .nv-dass-question--supplementary {
+    padding: 13px 12px;
+    border-radius: 16px;
+  }
+
+  .nv-page--psychology .nv-dass-question__note {
+    padding-inline-start: 0;
+    font-size: 0.72rem;
+  }
+
+  .nv-page--psychology .nv-screening-score {
+    gap: 11px;
+    padding: 16px 14px;
+    border-radius: 18px;
+  }
+
+  .nv-page--psychology .nv-screening-ranges {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nv-page--psychology .nv-screening-impact {
+    padding: 14px 14px;
+    border-radius: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-page--psychology .nv-screening-score__bar span {
+    transition: none;
+  }
+}

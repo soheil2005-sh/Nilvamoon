@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "./fortunes.css";
 import "./sections.css";
+import "./psychology.css";
 import { SITE_NAME_EN, SITE_URL, IS_LIVE } from "@/lib/site";
 
 const iranSans = localFont({
@@ -72,7 +73,7 @@ export const metadata: Metadata = {
 };
 
 // قبل از نمایش صفحه تم را اعمال می‌کند تا چشمک سفید نبینیم
-const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d)}catch(e){}`;
+const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d);document.documentElement.style.colorScheme=d?"dark":"light";document.documentElement.dataset.theme=d?"dark":"light"}catch(e){}`;
 
 export default function RootLayout({
   children,

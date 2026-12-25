@@ -245,7 +245,8 @@ export default function HafezGuide() {
       <style>{DECOR_CSS}</style>
 
       <section
-        className="relative isolate mx-auto w-full max-w-4xl overflow-hidden rounded-[1.8rem] border p-5 sm:rounded-[2.1rem] sm:p-9"
+        id="hafez-guide"
+        className="relative isolate mx-auto w-full max-w-4xl scroll-mt-28 overflow-hidden rounded-[1.8rem] border p-5 sm:rounded-[2.1rem] sm:p-9"
         aria-labelledby="hafez-about"
         style={{
           background: "var(--glass-bg)",

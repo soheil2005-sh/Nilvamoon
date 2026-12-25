@@ -1,6 +1,11 @@
 import type { CSSProperties } from "react";
+import Image from "next/image";
 
-import TarotArt, { tarotRankLabel, tarotSuitLabel, tarotIdentity } from "./TarotArt";
+import {
+  tarotImageAlt,
+  tarotImageSrc,
+} from "@/data/fortunes/tarot-images";
+import { tarotIdentity } from "./TarotArt";
 import type { DrawnTarotCard } from "./interpretation";
 
 type TarotCardProps = {
@@ -30,16 +35,13 @@ export default function TarotCard({ drawn, revealed, delay = 0 }: TarotCardProps
               data-suit={identity.isMajor ? "major" : identity.suit}
               style={reversed ? { transform: "rotate(180deg)" } : undefined}
             >
-              <div className="fe-tarot__frame">
-                <span className="fe-tarot__num" aria-hidden="true">
-                  {tarotRankLabel(card)}
-                </span>
-
-                <TarotArt card={card} />
-
-                <span className="fe-tarot__name">{card.name}</span>
-                <span className="fe-tarot__suit">{tarotSuitLabel(card)}</span>
-              </div>
+              <Image
+                src={tarotImageSrc(card)}
+                alt={tarotImageAlt(card)}
+                fill
+                sizes="(max-width: 560px) 34vw, (max-width: 900px) 180px, 200px"
+                className="fe-tarot__image"
+              />
             </div>
           </div>
         </div>

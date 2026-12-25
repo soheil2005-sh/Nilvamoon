@@ -10,6 +10,8 @@ type MediaCardProps = {
   kind: string;
   image?: string;
   imageAlt?: string;
+  /** نقطه‌ی تمرکز تصویر (object-position) برای قاب‌بندی درست سوژه. */
+  imagePosition?: string;
   meta?: string[];
   icon?: string;
   priority?: boolean;
@@ -28,6 +30,7 @@ export default function MediaCard({
   kind,
   image,
   imageAlt,
+  imagePosition,
   meta,
   icon = "book",
   priority = false,
@@ -44,6 +47,11 @@ export default function MediaCard({
               priority={priority}
               sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 300px"
               className="nv-media-card__image"
+              style={
+                imagePosition
+                  ? ({ objectPosition: imagePosition } satisfies React.CSSProperties)
+                  : undefined
+              }
             />
             <span className="nv-media-card__veil" aria-hidden="true" />
           </>

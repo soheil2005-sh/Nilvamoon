@@ -13,6 +13,7 @@ import FortunePageShell from "@/components/fortune/shared/FortunePageShell";
 import { publishedPsychologyTests } from "@/data/psychology";
 import { faNumber } from "@/lib/calendar";
 import { breadcrumbJsonLd, webPageJsonLd } from "@/lib/seo";
+import PsychologyArticleCard from "@/components/psychology/PsychologyArticleCard";
 
 const TITLE = "آزمون‌های روان‌شناسی معتبر";
 const DESCRIPTION =
@@ -34,21 +35,27 @@ export const metadata: Metadata = {
 const CRITERIA = [
   {
     icon: "clipboard",
-    title: "پرسش‌نامه‌ی مشخص",
+    title: "پرسشنامه‌ی مشخص",
     description:
       "نام آزمون، سازنده، نسخه و منبع پرسش‌نامه باید مشخص باشد؛ متن پرسش‌ها حدس زده نمی‌شود.",
+    image: "/images/psychology/tests/tests-overview-source.webp",
+    imageAlt: "تصویر منبع و مشخصات پرسش‌نامه‌ی آزمون روان‌شناسی",
   },
   {
     icon: "balance",
     title: "نمره‌گذاری شفاف",
     description:
       "هر گزینه نمره‌ی مشخصی دارد و روش جمع‌بندی و بازه‌های تفسیر از پیش تعریف شده است.",
+    image: "/images/psychology/tests/tests-overview-scoring.webp",
+    imageAlt: "تصویر نمره‌گذاری شفاف و جمع‌بندی پاسخ‌های پرسش‌نامه",
   },
   {
     icon: "shield",
     title: "تفسیر محتاطانه",
     description:
-      "نتیجه به‌عنوان «امتیاز در این پرسش‌نامه» بیان می‌شود، نه تشخیص بیماری یا برچسب شخصیتی.",
+      "نتیجه به‌عنوان «امتیاز در این پرسشنامه» بیان می‌شود، نه تشخیص بیماری یا برچسب شخصیتی.",
+    image: "/images/psychology/tests/tests-overview-interpretation.webp",
+    imageAlt: "تصویر تفسیر محتاطانه‌ی نتیجه‌ی آزمون روان‌شناسی",
   },
 ];
 
@@ -80,9 +87,9 @@ export default function PsychologyTestsPage() {
 
       <div className="nv-page nv-page--psychology">
         <SectionBanner
-          eyebrow="ارزیابی روان‌شناختی"
+          eyebrow="آزمون‌ها و پرسش‌نامه‌ها"
           title="آزمون‌های روان‌شناسی"
-          lead="اینجا آزمون‌هایی منتشر می‌شوند که پرسش‌نامه و روش نمره‌گذاری آن‌ها مشخص است. تا آماده شدن آن‌ها، به‌جای نمایش آزمون نیمه‌کاره، معیارها و ساختار را می‌بینی."
+          lead="گاهی پاسخ دادن به چند سؤال درست و هدفمند می‌تواند شروع خوبی برای شناخت بهتر ویژگی‌ها، احساسات و الگوهای رفتاری خودتان باشد. اینجا هر آزمون با توضیح هدف، منبع و روش تفسیر منتشر می‌شود."
         />
 
         <div className="nv-cats nv-cats--three">
@@ -95,6 +102,8 @@ export default function PsychologyTestsPage() {
               title={item.title}
               description={item.description}
               meta="معیار انتشار"
+              image={item.image}
+              imageAlt={item.imageAlt}
             />
           ))}
         </div>
@@ -103,41 +112,39 @@ export default function PsychologyTestsPage() {
           {tests.length === 0 ? (
             <SectionEmpty
               icon="clipboard"
-              title="در حال آماده‌سازی"
-              description="پرسش‌نامه‌های نهایی هنوز دریافت و تأیید نشده‌اند. به همین دلیل هیچ آزمونی در سایت فعال نیست و هیچ نمره یا تفسیری نمایش داده نمی‌شود. به‌محض آماده شدن متن معتبر، آزمون‌ها در همین صفحه و با همان قالب اجرا می‌شوند."
+              title="هنوز آزمونی منتشر نشده"
+              description="آزمون‌های این بخش فقط با پرسشنامه‌ی معتبر، منبع مشخص و روش تفسیر شفاف منتشر می‌شوند. تا آماده شدن آن‌ها، هیچ پرسش، نمره یا نتیجه‌ای نمایش داده نمی‌شود."
             >
               <Link href="/psychology" className="nv-button">
                 بازگشت به کتابخانه‌ی روان‌شناسی
               </Link>
             </SectionEmpty>
           ) : (
-            <ul className="nv-index">
+            <div className="nv-psy-grid">
               {tests.map((test) => (
-                <li key={test.slug}>
-                  <Link
-                    href={`/psychology/tests/${test.slug}`}
-                    className="nv-index__item"
-                  >
-                    <span className="nv-index__body">
-                      <strong>{test.title}</strong>
-                      <small>{test.summary}</small>
-                    </span>
-                    <span className="nv-index__cat">
-                      {faNumber(test.questions.length)} پرسش
-                    </span>
-                  </Link>
-                </li>
+                <PsychologyArticleCard
+                  key={test.slug}
+                  href={`/psychology/tests/${test.slug}`}
+                  title={test.title}
+                  summary={test.summary}
+                  categoryTitle="آزمون روان‌شناسی"
+                  badge={test.badge}
+                  icon="clipboard"
+                  image={`/images/psychology/tests/${test.slug}-card.webp`}
+                  imageAlt={test.title}
+                  metaText={test.cardMeta}
+                  readingMinutes={test.estimatedMinutes}
+                  ctaLabel="شروع آزمون"
+                />
               ))}
-            </ul>
+            </div>
           )}
         </section>
 
-        <SectionNote title="این آزمون‌ها چه چیزی نیستند" tone="warn">
+        <SectionNote title="در صورت نیاز به کمک فوری" tone="warn">
           <p>
-            هیچ آزمونی در نیلوا‌مون تشخیص افسردگی، اضطراب یا اختلال روانی
-            نمی‌دهد. نتیجه‌ی یک پرسش‌نامه فقط یک امتیاز است و تفسیر آن باید
-            کنار ارزیابی متخصص خوانده شود. اگر در وضعیت بحرانی هستی، همین حالا
-            با اورژانس اجتماعی (۱۲۳) یا یک متخصص سلامت روان تماس بگیر.
+            اگر احساس می‌کنی در خطر فوری هستی یا ممکن است به خودت آسیب بزنی، با
+            اورژانس اجتماعی ۱۲۳ تماس بگیر.
           </p>
         </SectionNote>
 

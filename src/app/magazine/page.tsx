@@ -4,6 +4,7 @@ import Link from "next/link";
 import FortuneIntro from "@/components/fortune/shared/FortuneIntro";
 import FortunePageShell from "@/components/fortune/shared/FortunePageShell";
 import PageLinks from "@/components/shared/PageLinks";
+import { MAGAZINE_TOPICS } from "@/data/magazine";
 
 export const metadata: Metadata = {
   title: "مجله نیلوا‌مون",
@@ -13,37 +14,6 @@ export const metadata: Metadata = {
     canonical: "/magazine",
   },
 };
-
-const TOPICS = [
-  {
-    title: "روان‌شناسی و خودشناسی",
-    tag: "ذهن و احساس",
-    description:
-      "از شناخت احساسات و عزت‌نفس تا عادت‌ها و رشد فردی؛ موضوع‌هایی برای شناخت بهتر خود.",
-    href: "/psychology",
-  },
-  {
-    title: "تعبیر خواب و نمادها",
-    tag: "دنیای خواب",
-    description:
-      "از نمادهای رایج خواب تا بررسی تصویرهای تکرارشونده و آشنایی با نمادها.",
-    href: "/tabir-khab",
-  },
-  {
-    title: "رابطه‌ها و هوش هیجانی",
-    tag: "دنیای رابطه‌ها",
-    description:
-      "نگاهی به ارتباط سالم، مرزبندی عاطفی و شناخت نیازها و احساسات.",
-    href: "/psychology",
-  },
-  {
-    title: "سبک زندگی و آشپزی",
-    tag: "زندگی روزمره",
-    description:
-      "از دستورهای ساده و ایده‌های خوشمزه تا نظم خانه و عادت‌های روزانه.",
-    href: "/cooking",
-  },
-];
 
 export default function MagazinePage() {
   return (
@@ -74,7 +44,7 @@ export default function MagazinePage() {
           </p>
 
           <ul className="mt-5 grid gap-4 sm:grid-cols-2">
-            {TOPICS.map((topic) => (
+            {MAGAZINE_TOPICS.map((topic) => (
               <li key={topic.title}>
                 <Link
                   href={topic.href}

@@ -300,8 +300,7 @@ export default function LoveReading() {
             </div>
 
             <p className="fe-note">
-              این فال بر اساس حساب ابجد اسم‌هاست و جنبهٔ سرگرمی دارد؛ سرنوشت
-              رابطه‌ی شما به خودتان بستگی دارد.
+              سرنوشت رابطه‌ی شما به خودتان بستگی دارد.
             </p>
 
             <div className="fe-actions">

@@ -68,10 +68,6 @@ export default function LovePage() {
             شناخت بیشتر می‌تواند کمک کند. تصمیم واقعی درباره‌ی رابطه همیشه با
             خود دو نفر است.
           </p>
-
-          <p className="mt-6 text-xs leading-7" style={{ color: "var(--muted)" }}>
-            این فال بر اساس حساب ابجد اسم‌هاست و جنبه‌ی سرگرمی دارد.
-          </p>
         </FortuneNotes>
 
         <FortuneRelatedLinks current="/fal/love" />

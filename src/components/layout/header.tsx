@@ -3,6 +3,9 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
+import { SEARCH_INDEX } from "@/data/search-index";
+import { normalizeSearch, searchEntries } from "@/lib/search";
+
 import "./header-nav.css";
 
 function MenuIcon() {
@@ -157,212 +160,25 @@ const NAV_ITEMS: NavItem[] = [
   { label: "ارتباط با ما", href: "/#contact" },
 ];
 
-type SearchItem = {
-  title: string;
-  description: string;
-  href: string;
-  keywords: string;
-  group: string;
-};
-
-/*
-  فهرست جستجو. هر صفحه‌ی مهم سایت اینجا هست.
-  برای اضافه کردن صفحه‌ی تازه، یک بلوک جدید به همین شکل پایین فهرست بگذار.
-*/
-const SEARCH_ITEMS: SearchItem[] = [
-  // فال‌ها
-  {
-    group: "فال‌ها",
-    title: "همه‌ی فال‌ها",
-    description: "فهرست کامل فال‌ها و تجربه‌های نیلوا‌مون",
-    href: "/fal",
-    keywords: "فال همه فالها تجربه‌ها فهرست",
-  },
-  {
-    group: "فال‌ها",
-    title: "فال حافظ",
-    description: "فال حافظ همراه شعر، معنی و تفسیر",
-    href: "/fal/hafez",
-    keywords: "حافظ شعر غزل دیوان نیت",
-  },
-  {
-    group: "فال‌ها",
-    title: "فال تاروت",
-    description: "کشف پیام کارت‌های تاروت",
-    href: "/fal/tarot",
-    keywords: "تاروت کارت پیشگویی عشق آینده",
-  },
-  {
-    group: "فال‌ها",
-    title: "فال قهوه",
-    description: "تعبیر نقش‌های فنجان قهوه",
-    href: "/fal/coffee",
-    keywords: "قهوه فنجان نقش ته نشین",
-  },
-  {
-    group: "فال‌ها",
-    title: "فال شمع",
-    description: "نمادها و نشانه‌های شمع",
-    href: "/fal/candle",
-    keywords: "شمع آتش شعله فال شمع",
-  },
-  {
-    group: "فال‌ها",
-    title: "فال چای",
-    description: "خواندن نشانه‌های فنجان چای",
-    href: "/fal/tea",
-    keywords: "چای فنجان نقش برگ",
-  },
-  {
-    group: "فال‌ها",
-    title: "فال روزانه",
-    description: "پیام و فال روزانه",
-    href: "/fal/daily",
-    keywords: "روزانه امروز طالع روز",
-  },
-  {
-    group: "فال‌ها",
-    title: "فال عشق",
-    description: "دنیای احساسات و روابط",
-    href: "/fal/love",
-    keywords: "عشق عاشقانه رابطه احساسات",
-  },
-  {
-    group: "فال‌ها",
-    title: "فال ماه تولد",
-    description: "ویژگی‌ها و نشانه‌های ماه تولد",
-    href: "/fal/birth-month",
-    keywords: "ماه تولد برج طالع بینی شخصیت",
-  },
-  {
-    group: "فال‌ها",
-    title: "استخاره",
-    description: "تجربه استخاره و راهنمایی قرآنی",
-    href: "/fal/istikhara",
-    keywords: "استخاره قرآن قرآنی",
-  },
-
-  // تعبیر خواب
-  {
-    group: "تعبیر خواب",
-    title: "تعبیر خواب با هوش مصنوعی",
-    description: "خوابت را بنویس و تعبیر نمادینش را بخوان",
-    href: "/tabir-khab/ai",
-    keywords: "خواب رویا تعبیر رویا معبر رؤیا ai هوش مصنوعی چت",
-  },
-  {
-    group: "تعبیر خواب",
-    title: "دنیای خواب و نمادها",
-    description: "دو مسیر تعبیر خواب: همراه هوشمند نیلوا‌مون یا کتابخانه‌ی نمادها",
-    href: "/tabir-khab",
-    keywords: "تعبیر خواب خواب دیدن نماد رویا",
-  },
-  {
-    group: "تعبیر خواب",
-    title: "کتابخانه‌ی تعبیر خواب",
-    description: "نمادهای خواب بر اساس حروف الفبا و موضوع",
-    href: "/tabir-khab/library",
-    keywords: "کتابخانه نماد خواب حروف الفبا تعبیر",
-  },
-
-  // هوش مصنوعی
-  {
-    group: "هوش مصنوعی",
-    title: "هوش مصنوعی نیلوا‌مون",
-    description: "قابلیت‌ها و تجربه‌های هوش مصنوعی",
-    href: "/ai",
-    keywords: "ai هوش مصنوعی دستیار هوشمند نیلوا",
-  },
-
-  // تقویم
-  {
-    group: "تقویم",
-    title: "تقویم سه‌گانه",
-    description: "تاریخ امروز در تقویم شمسی، قمری و میلادی",
-    href: "/calendar",
-    keywords: "تقویم شمسی قمری میلادی تاریخ امروز مناسبت",
-  },
-  {
-    group: "تقویم",
-    title: "تبدیل تاریخ",
-    description: "تبدیل تاریخ شمسی به میلادی و قمری، زیر تقویم",
-    href: "/calendar#date-converter",
-    keywords: "تبدیل تاریخ شمسی میلادی قمری تاریخ تولد",
-  },
-
-  // روان‌شناسی
-  {
-    group: "روان‌شناسی",
-    title: "روان‌شناسی و خودشناسی",
-    description: "مقاله‌های روان‌شناسی و شناخت خود",
-    href: "/psychology",
-    keywords: "روانشناسی خودشناسی ذهن شخصیت رشد فردی سلامت روان",
-  },
-  {
-    group: "روان‌شناسی",
-    title: "آزمون‌های روان‌شناسی",
-    description: "ساختار و معیارهای آزمون‌های معتبر",
-    href: "/psychology/tests",
-    keywords: "آزمون تست روانشناسی افسردگی اضطراب",
-  },
-  {
-    group: "روان‌شناسی",
-    title: "روابط و احساسات",
-    description: "شناخت روابط و دنیای عاطفی",
-    href: "/psychology",
-    keywords: "رابطه عاطفی احساسات عشق ارتباط هوش هیجانی",
-  },
-
-  // آشپزی
-  {
-    group: "آشپزی",
-    title: "آشپزی و دستور پخت",
-    description: "دستور پخت غذاها و تجربه‌های روزمره",
-    href: "/cooking",
-    keywords: "آشپزی غذا دستور پخت سبک زندگی خانه آشپز",
-  },
-
-  // سایر
-  {
-    group: "مجله",
-    title: "مجله نیلوا‌مون",
-    description: "مطالب تازه، یادگیری و سبک زندگی",
-    href: "/magazine",
-    keywords: "مجله مقاله مطالب تازه یادگیری",
-  },
-  {
-    group: "نمادها",
-    title: "اطلس نمادها",
-    description: "شناخت ریشه و مفهوم نمادها",
-    href: "/atlas",
-    keywords: "نماد نشانه اطلس دانشنامه نمادشناسی معنی سمبل",
-  },
-  {
-    group: "نیلوا‌مون",
-    title: "درباره نیلوا‌مون",
-    description: "آشنایی با دنیای نیلوا‌مون",
-    href: "/#about",
-    keywords: "درباره ما معرفی نیلوا مون",
-  },
-];
-
-const MAX_RESULTS = 8;
-
-function normalizeSearch(value: string) {
-  return value
-    .toLowerCase()
-    .replace(/ي/g, "ی")
-    .replace(/ك/g, "ک")
-    .replace(/ۀ/g, "ه")
-    .replace(/ة/g, "ه")
-    .replace(/[أإآ]/g, "ا")
-    .replace(/[\u200c\u200f\u200e\s]+/g, " ")
-    .trim();
-}
+const MAX_RESULTS = 12;
 
 function subscribeToTheme(onStoreChange: () => void) {
+  function syncFromStorage(event: StorageEvent) {
+    if (event.key !== "theme") return;
+
+    document.documentElement.classList.toggle("dark", event.newValue === "dark");
+    document.documentElement.style.colorScheme =
+      event.newValue === "dark" ? "dark" : "light";
+    onStoreChange();
+  }
+
   document.addEventListener("theme-change", onStoreChange);
-  return () => document.removeEventListener("theme-change", onStoreChange);
+  window.addEventListener("storage", syncFromStorage);
+
+  return () => {
+    document.removeEventListener("theme-change", onStoreChange);
+    window.removeEventListener("storage", syncFromStorage);
+  };
 }
 
 function getThemeSnapshot() {
@@ -380,18 +196,7 @@ export default function Header() {
   const [searchQuery, setSearchQuery] = useState("");
 
   const normalizedQuery = normalizeSearch(searchQuery);
-  const tokens = normalizedQuery.split(" ").filter(Boolean);
-
-  // همه‌ی کلمه‌های جستجو باید جایی در عنوان، توضیح یا کلیدواژه‌ها باشند
-  const searchResults =
-    normalizedQuery.length >= 2
-      ? SEARCH_ITEMS.filter((item) => {
-          const text = normalizeSearch(
-            `${item.title} ${item.description} ${item.keywords} ${item.group}`
-          );
-          return tokens.every((token) => text.includes(token));
-        }).slice(0, MAX_RESULTS)
-      : [];
+  const searchResults = searchEntries(SEARCH_INDEX, searchQuery, MAX_RESULTS);
 
   const isDark = useSyncExternalStore(
     subscribeToTheme,
@@ -426,6 +231,7 @@ export default function Header() {
   function toggleTheme() {
     const nextTheme = !isDark;
     document.documentElement.classList.toggle("dark", nextTheme);
+    document.documentElement.style.colorScheme = nextTheme ? "dark" : "light";
     document.dispatchEvent(new Event("theme-change"));
     try {
       localStorage.setItem("theme", nextTheme ? "dark" : "light");
@@ -613,7 +419,7 @@ export default function Header() {
 
                   <ul className="nm-search-list">
                     {searchResults.map((item) => (
-                      <li key={item.title}>
+                      <li key={`${item.href}-${item.title}`}>
                         <a
                           href={item.href}
                           className="nm-search-item"

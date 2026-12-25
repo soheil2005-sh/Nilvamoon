@@ -1,0 +1,1262 @@
+/* =========================================================
+   NILVAMOON — COOKING SECTION
+   همه‌ی استایل‌ها با پیشوند nv-cook محدود شده‌اند و فقط در
+   مسیرهای /cooking بارگذاری می‌شوند.
+========================================================= */
+
+.nv-page.nv-cook {
+  --nv-accent: #8f4a6a;
+  --nv-accent-2: #b07a4e;
+  --nv-accent-soft: rgba(143, 74, 106, 0.12);
+  --cook-glass-bg: var(--glass-bg);
+  --cook-glass-border: var(--glass-border);
+  --cook-glass-shadow: var(--glass-shadow);
+  --cook-glass-highlight: rgba(255, 255, 255, 0.55);
+  --cook-chip-bg: rgba(255, 255, 255, 0.48);
+}
+
+.dark .nv-page.nv-cook {
+  --nv-accent: #e9b3ca;
+  --nv-accent-2: #e8c47c;
+  --nv-accent-soft: rgba(233, 179, 202, 0.13);
+  --cook-glass-bg: rgba(57, 45, 78, 0.62);
+  --cook-glass-border: rgba(255, 255, 255, 0.24);
+  --cook-glass-shadow:
+    0 16px 44px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --cook-glass-highlight: rgba(255, 255, 255, 0.14);
+  --cook-chip-bg: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------------- دکمه‌ی شیشه‌ای مشترک ---------------- */
+
+.nv-cook-btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 999px;
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.68),
+    rgba(255, 246, 250, 0.34) 55%,
+    rgba(233, 214, 235, 0.34)
+  );
+  color: #54233f;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 10px 24px -12px rgba(84, 35, 63, 0.35);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease,
+    background 0.28s ease;
+}
+
+.nv-cook-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 16px 30px -14px rgba(84, 35, 63, 0.42);
+}
+
+.nv-cook-btn:focus-visible {
+  outline: 2px solid var(--nv-accent);
+  outline-offset: 3px;
+}
+
+.nv-cook-btn span[aria-hidden="true"] {
+  transition: transform 0.28s ease;
+}
+
+.nv-cook-btn:hover span[aria-hidden="true"] {
+  transform: translateX(-3px);
+}
+
+.nv-cook-btn--primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, #7d3a60 0%, #a06a45 100%);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 14px 30px -14px rgba(125, 58, 96, 0.7);
+}
+
+.nv-cook-btn--primary:hover {
+  background: linear-gradient(135deg, #6d3054 0%, #8f5b39 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 18px 34px -14px rgba(125, 58, 96, 0.75);
+}
+
+.dark .nv-cook-btn {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.2),
+    rgba(255, 255, 255, 0.08)
+  );
+  color: #fff7fb;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 10px 24px -12px rgba(0, 0, 0, 0.55);
+}
+
+.dark .nv-cook-btn--primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, #e9b3ca 0%, #e8c47c 100%);
+  color: #241b31;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 14px 30px -14px rgba(0, 0, 0, 0.55);
+}
+
+.dark .nv-cook-btn--primary:hover {
+  background: linear-gradient(135deg, #f0c2d7 0%, #f4d494 100%);
+}
+
+/* ---------------- سربرگ صفحه‌ی آشپزی ---------------- */
+
+.nv-cook-hero {
+  overflow: hidden;
+  margin-bottom: clamp(38px, 5.4vw, 68px);
+  border: 1px solid var(--cook-glass-border);
+  border-radius: clamp(24px, 3vw, 36px);
+  background: var(--cook-glass-bg);
+  box-shadow:
+    var(--cook-glass-shadow),
+    0 26px 60px -38px rgba(44, 26, 48, 0.5);
+}
+
+.nv-cook-hero__media {
+  position: relative;
+  isolation: isolate;
+  height: clamp(15rem, 32vw, 23rem);
+  overflow: hidden;
+  background: #2b1e2c;
+}
+
+.nv-cook-hero__image {
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.03);
+  filter: brightness(0.96) saturate(0.97);
+}
+
+.nv-cook-hero__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(24, 14, 30, 0.02) 0%,
+    rgba(24, 14, 30, 0.08) 42%,
+    rgba(24, 14, 30, 0.46) 80%,
+    rgba(20, 12, 26, 0.74) 100%
+  );
+}
+
+.nv-cook-hero__plate {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 1rem 1.1rem;
+}
+
+.nv-cook-hero__plate-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 11.5rem;
+  max-width: 100%;
+  padding: 0.65rem 1.3rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 1.2rem;
+  background: rgba(24, 16, 32, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 14px 36px rgba(0, 0, 0, 0.28);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  text-align: center;
+}
+
+.nv-cook-hero__star {
+  color: #f0c46c;
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
+.nv-cook-hero__name {
+  margin: 0.2rem 0 0;
+  color: #fff;
+  font-size: clamp(1.02rem, 2.2vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.7;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+
+.nv-cook-hero__rule {
+  display: block;
+  width: 3.6rem;
+  height: 1px;
+  margin: 0.35rem 0;
+  background: linear-gradient(90deg, transparent, #f0c46c, transparent);
+}
+
+.nv-cook-hero__sub {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.68rem;
+  font-weight: 500;
+}
+
+.nv-cook-hero__body {
+  padding: clamp(1.35rem, 3vw, 2.6rem) clamp(1.15rem, 3vw, 2.6rem);
+  border-top: 1px solid var(--cook-glass-border);
+  background:
+    radial-gradient(120% 130% at 50% -10%, rgba(212, 154, 176, 0.14), transparent 60%),
+    var(--cook-glass-bg);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  text-align: center;
+}
+
+.dark .nv-cook-hero__body {
+  background:
+    radial-gradient(120% 130% at 50% -10%, rgba(190, 130, 165, 0.14), transparent 60%),
+    var(--cook-glass-bg);
+}
+
+.nv-cook-hero__eyebrow {
+  margin: 0 0 0.6rem;
+  color: var(--nv-accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.nv-cook-hero__title {
+  max-width: 720px;
+  margin-inline: auto;
+  color: var(--foreground);
+  font-size: clamp(1.55rem, 3.4vw, 2.45rem);
+  font-weight: 800;
+  line-height: 1.65;
+}
+
+.nv-cook-hero__lead {
+  max-width: 660px;
+  margin: 14px auto 0;
+  color: var(--muted);
+  font-size: clamp(0.86rem, 1.1vw, 0.98rem);
+  line-height: 2.2;
+}
+
+.nv-cook-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nv-cook-hero__meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border: 1px solid var(--cook-glass-border);
+  border-radius: 999px;
+  background: var(--cook-chip-bg);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 var(--cook-glass-highlight);
+}
+
+.dark .nv-cook-hero__meta li {
+  color: #ded3e6;
+}
+
+.nv-cook-hero__meta li span {
+  color: #b8863b;
+  font-size: 0.62rem;
+}
+
+.dark .nv-cook-hero__meta li span {
+  color: #f0c46c;
+}
+
+.nv-cook-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+/* ---------------- بخش‌ها ---------------- */
+
+.nv-cook-section {
+  margin-block: clamp(42px, 6vw, 72px);
+  scroll-margin-top: 104px;
+}
+
+.nv-cook .nv-head__lead {
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+/* ---------------- شبکه‌ی کارت‌ها ---------------- */
+
+.nv-cook-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(18px, 2.4vw, 28px);
+  align-items: stretch;
+}
+
+@media (min-width: 640px) {
+  .nv-cook-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1040px) {
+  .nv-cook-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------------- کارت دسته‌بندی (تصویر تمام‌کارت + پوشش شیشه‌ای) ---------------- */
+
+.nv-cook-card {
+  --cook-veil: 250, 244, 247;
+  --cook-card-accent: #b06a2c;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  min-height: clamp(270px, 24vw, 300px);
+  overflow: hidden;
+  border: 1px solid var(--cook-glass-border);
+  border-radius: clamp(24px, 2.4vw, 28px);
+  background: var(--cook-glass-bg);
+  box-shadow:
+    var(--cook-glass-shadow),
+    0 18px 42px rgba(49, 32, 48, 0.12),
+    inset 0 1px 0 var(--cook-glass-highlight);
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s ease,
+    border-color 0.42s ease;
+}
+
+.nv-cook-card[data-category="iranian"] { --cook-card-accent: #b06a2c; }
+.nv-cook-card[data-category="international"] { --cook-card-accent: #4f6f9a; }
+.nv-cook-card[data-category="desserts"] { --cook-card-accent: #b5477a; }
+.nv-cook-card[data-category="healthy"] { --cook-card-accent: #4f7a4c; }
+.nv-cook-card[data-category="drinks"] { --cook-card-accent: #3f7a86; }
+.nv-cook-card[data-category="breakfast"] { --cook-card-accent: #a9782a; }
+
+.dark .nv-cook-card {
+  --cook-veil: 27, 19, 41;
+  border-color: var(--cook-glass-border);
+  background: var(--cook-glass-bg);
+  box-shadow:
+    var(--cook-glass-shadow),
+    0 18px 42px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 var(--cook-glass-highlight);
+}
+
+.dark .nv-cook-card[data-category="iranian"] { --cook-card-accent: #f0b272; }
+.dark .nv-cook-card[data-category="international"] { --cook-card-accent: #a9b8ee; }
+.dark .nv-cook-card[data-category="desserts"] { --cook-card-accent: #f29ab8; }
+.dark .nv-cook-card[data-category="healthy"] { --cook-card-accent: #a9cf92; }
+.dark .nv-cook-card[data-category="drinks"] { --cook-card-accent: #84c7d1; }
+.dark .nv-cook-card[data-category="breakfast"] { --cook-card-accent: #f0c46c; }
+
+.nv-cook-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 28px 58px rgba(49, 32, 48, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.dark .nv-cook-card:hover {
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow:
+    0 30px 62px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.nv-cook-card:focus-within {
+  outline: 2px solid var(--nv-accent);
+  outline-offset: 3px;
+}
+
+/* تصویر پس‌زمینه‌ی تمام کارت */
+.nv-cook-card__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.nv-cook-card__image {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nv-cook-card:hover .nv-cook-card__image {
+  transform: scale(1.07);
+}
+
+/* پوشش شیشه‌ای محو: سمت متن مات و خوانا، سمت تصویر شفاف */
+.nv-cook-card__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      270deg,
+      rgba(var(--cook-veil), 0.88) 0%,
+      rgba(var(--cook-veil), 0.76) 42%,
+      rgba(var(--cook-veil), 0.38) 72%,
+      rgba(var(--cook-veil), 0.1) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(var(--cook-veil), 0.16) 0%,
+      transparent 38%,
+      rgba(var(--cook-veil), 0.2) 100%
+    );
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  mask-image: linear-gradient(
+    270deg,
+    #000 0%,
+    rgba(0, 0, 0, 0.9) 42%,
+    rgba(0, 0, 0, 0.35) 75%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    270deg,
+    #000 0%,
+    rgba(0, 0, 0, 0.9) 42%,
+    rgba(0, 0, 0, 0.35) 75%,
+    transparent 100%
+  );
+}
+
+.nv-cook-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 1px 0 var(--cook-glass-highlight);
+}
+
+.nv-cook-card__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: clamp(20px, 2.2vw, 26px) clamp(18px, 2vw, 24px);
+  text-align: start;
+}
+
+.nv-cook-card__head {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.nv-cook-card__icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.46);
+  color: var(--cook-card-accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.46),
+    0 10px 22px -14px rgba(58, 35, 51, 0.35);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+.dark .nv-cook-card__icon {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--cook-card-accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 10px 22px -14px rgba(0, 0, 0, 0.5);
+}
+
+.nv-cook-card__title {
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(1.12rem, 1.7vw, 1.32rem);
+  font-weight: 700;
+  line-height: 1.65;
+}
+
+.nv-cook-card__title-link {
+  color: #2b1f2e;
+  text-decoration: none;
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.28);
+}
+
+/* کل کارت با لینک عنوان قابل کلیک است؛ دکمه بالای آن می‌ماند. */
+.nv-cook-card__title-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.nv-cook-card__title-link:focus-visible {
+  outline: none;
+}
+
+.dark .nv-cook-card__title-link {
+  color: #fff6fb;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.35);
+}
+
+.nv-cook-card__desc {
+  flex: 1;
+  margin: 0;
+  color: #3f3245;
+  font-size: 0.85rem;
+  line-height: 2;
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.22);
+}
+
+.dark .nv-cook-card__desc {
+  color: #e9ddea;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+}
+
+.nv-cook-card__actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.nv-cook-card__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 21px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 999px;
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.82),
+    rgba(255, 247, 251, 0.52) 55%,
+    rgba(243, 228, 240, 0.56)
+  );
+  color: #54233f;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 10px 22px -12px rgba(58, 35, 51, 0.42);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  transition:
+    transform 0.26s ease,
+    box-shadow 0.26s ease,
+    background 0.26s ease;
+}
+
+.nv-cook-card__btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 14px 26px -12px rgba(58, 35, 51, 0.48);
+}
+
+.nv-cook-card__btn:focus-visible {
+  outline: 2px solid var(--nv-accent);
+  outline-offset: 3px;
+}
+
+.nv-cook-card__btn span[aria-hidden="true"] {
+  transition: transform 0.26s ease;
+}
+
+.nv-cook-card:hover .nv-cook-card__btn span[aria-hidden="true"] {
+  transform: translateX(-3px);
+}
+
+.dark .nv-cook-card__btn {
+  border-color: rgba(255, 255, 255, 0.34);
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.26),
+    rgba(255, 255, 255, 0.1)
+  );
+  color: #fff7fb;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 10px 22px -12px rgba(0, 0, 0, 0.55);
+}
+
+.dark .nv-cook-card__btn:hover {
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.34),
+    rgba(255, 255, 255, 0.14)
+  );
+}
+
+/* ---------------- حالت خالی ---------------- */
+
+.nv-cook-empty {
+  position: relative;
+  overflow: hidden;
+  max-width: 760px;
+  margin-inline: auto;
+  padding: clamp(28px, 4vw, 44px) clamp(20px, 3vw, 34px);
+  border: 1px dashed rgba(190, 142, 74, 0.48);
+  border-radius: clamp(22px, 3vw, 30px);
+  background:
+    radial-gradient(110% 120% at 50% 0%, rgba(212, 154, 176, 0.14), transparent 62%),
+    var(--cook-glass-bg);
+  box-shadow:
+    var(--cook-glass-shadow),
+    inset 0 1px 0 var(--cook-glass-highlight);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  text-align: center;
+}
+
+.dark .nv-cook-empty {
+  border-color: rgba(240, 196, 108, 0.32);
+  background:
+    radial-gradient(110% 120% at 50% 0%, rgba(190, 130, 165, 0.14), transparent 62%),
+    var(--cook-glass-bg);
+}
+
+.nv-cook-empty__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(214, 174, 102, 0.4);
+  border-radius: 50%;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.24));
+  color: var(--plum);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 12px 24px -14px rgba(58, 35, 51, 0.4);
+}
+
+.dark .nv-cook-empty__icon {
+  background: rgba(255, 255, 255, 0.07);
+  color: #f0c46c;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.nv-cook-empty__title {
+  margin: 0;
+  color: var(--foreground);
+  font-size: clamp(1.04rem, 1.6vw, 1.22rem);
+  font-weight: 800;
+  line-height: 1.9;
+}
+
+.nv-cook-empty__text {
+  max-width: 540px;
+  margin: 10px auto 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 2.12;
+}
+
+.nv-cook-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* ---------------- کارت فشرده‌ی دستور پخت ---------------- */
+
+.nv-cook-recipe-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--cook-glass-border);
+  border-radius: 24px;
+  background:
+    radial-gradient(120% 100% at 100% 0%, rgba(212, 154, 176, 0.12), transparent 58%),
+    var(--cook-glass-bg);
+  color: var(--foreground);
+  text-decoration: none;
+  box-shadow:
+    0 18px 40px -28px rgba(44, 26, 48, 0.52),
+    inset 0 1px 0 var(--cook-glass-highlight);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.36s ease,
+    border-color 0.36s ease;
+}
+
+.dark .nv-cook-recipe-card {
+  border-color: var(--cook-glass-border);
+  background:
+    radial-gradient(120% 100% at 100% 0%, rgba(190, 130, 165, 0.14), transparent 58%),
+    var(--cook-glass-bg);
+  box-shadow:
+    0 20px 44px -28px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 var(--cook-glass-highlight);
+}
+
+.nv-cook-recipe-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(214, 174, 102, 0.6);
+  box-shadow: 0 26px 50px -28px rgba(44, 26, 48, 0.6);
+}
+
+.nv-cook-recipe-card:focus-visible {
+  outline: 2px solid var(--nv-accent);
+  outline-offset: 3px;
+}
+
+.nv-cook-recipe-card__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #2a1e2e;
+}
+
+.nv-cook-recipe-card__image {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nv-cook-recipe-card:hover .nv-cook-recipe-card__image {
+  transform: scale(1.06);
+}
+
+.nv-cook-recipe-card__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(24, 14, 28, 0.4) 100%);
+}
+
+.nv-cook-recipe-card__glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(100% 100% at 50% 0%, rgba(212, 154, 176, 0.4), transparent 65%),
+    linear-gradient(160deg, #f3e6eb, #e4d7eb);
+  color: var(--plum);
+}
+
+.dark .nv-cook-recipe-card__glyph {
+  background:
+    radial-gradient(100% 100% at 50% 0%, rgba(190, 120, 160, 0.3), transparent 65%),
+    linear-gradient(160deg, #3a2c46, #241b35);
+}
+
+.nv-cook-recipe-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 7px;
+  padding: 18px;
+  text-align: start;
+}
+
+.nv-cook-recipe-card__title {
+  color: var(--foreground);
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.85;
+}
+
+.nv-cook-recipe-card__text {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 2.05;
+}
+
+.nv-cook-recipe-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.nv-cook-recipe-card__meta span {
+  padding: 4px 10px;
+  border: 1px solid var(--cook-glass-border);
+  border-radius: 999px;
+  background: var(--cook-chip-bg);
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.nv-cook-recipe-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 12px;
+  color: var(--nv-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.nv-cook-recipe-card__cta span {
+  transition: transform 0.26s ease;
+}
+
+.nv-cook-recipe-card:hover .nv-cook-recipe-card__cta span {
+  transform: translateX(-3px);
+}
+
+/* ---------------- صفحه‌ی دستور پخت ---------------- */
+
+.nv-cook-recipe {
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.nv-cook-recipe__hero {
+  overflow: hidden;
+  border: 1px solid var(--cook-glass-border);
+  border-radius: clamp(24px, 3vw, 34px);
+  background: var(--cook-glass-bg);
+  box-shadow: var(--cook-glass-shadow);
+}
+
+.nv-cook-recipe__media {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 240px;
+  overflow: hidden;
+  background: #2a1e2e;
+}
+
+.nv-cook-recipe__image {
+  object-fit: cover;
+  object-position: center;
+}
+
+.nv-cook-recipe__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(24, 14, 30, 0.02) 35%,
+    rgba(24, 14, 30, 0.42) 78%,
+    rgba(20, 12, 26, 0.72) 100%
+  );
+}
+
+.nv-cook-recipe__plate {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px 18px;
+}
+
+.nv-cook-recipe__plate-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.7rem 1.5rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 1.2rem;
+  background: rgba(24, 16, 32, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 14px 36px rgba(0, 0, 0, 0.28);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  text-align: center;
+}
+
+.nv-cook-recipe__star {
+  color: #f0c46c;
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
+.nv-cook-recipe__title {
+  max-width: 100%;
+  margin: 0.2rem 0 0;
+  color: #fff;
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  font-weight: 800;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.38);
+}
+
+.nv-cook-recipe__head {
+  display: grid;
+  gap: 10px;
+  padding: clamp(1.2rem, 2.6vw, 2rem);
+  border-top: 1px solid var(--cook-glass-border);
+  background:
+    radial-gradient(120% 130% at 100% 0%, rgba(212, 154, 176, 0.14), transparent 58%),
+    var(--cook-glass-bg);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+}
+
+.dark .nv-cook-recipe__head {
+  background:
+    radial-gradient(120% 130% at 100% 0%, rgba(190, 130, 165, 0.16), transparent 58%),
+    var(--cook-glass-bg);
+}
+
+.nv-cook-recipe__head .nv-cook-recipe__title {
+  color: var(--foreground);
+  text-shadow: none;
+}
+
+.nv-cook-recipe__badge {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 13px;
+  border: 1px solid var(--cook-glass-border);
+  border-radius: 999px;
+  background: var(--nv-accent-soft);
+  color: var(--nv-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nv-cook-recipe__summary {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 2.1;
+}
+
+.nv-cook-recipe__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 6px 0 0;
+}
+
+@media (min-width: 640px) {
+  .nv-cook-recipe__facts {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  }
+}
+
+.nv-cook-recipe__facts div {
+  padding: 11px 12px;
+  border: 1px solid var(--cook-glass-border);
+  border-radius: 15px;
+  background: var(--cook-chip-bg);
+  text-align: center;
+}
+
+.nv-cook-recipe__facts dt {
+  color: var(--muted);
+  font-size: 0.66rem;
+}
+
+.nv-cook-recipe__facts dd {
+  margin: 4px 0 0;
+  color: var(--foreground);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.nv-cook-recipe__intro {
+  margin: 22px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 2.15;
+}
+
+.nv-cook-recipe__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(18px, 2.6vw, 28px);
+  margin-top: 26px;
+}
+
+@media (min-width: 820px) {
+  .nv-cook-recipe__body {
+    grid-template-columns: 300px minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.nv-cook-recipe__panel {
+  margin-top: 26px;
+  padding: clamp(18px, 2.4vw, 26px);
+  border: 1px solid var(--cook-glass-border);
+  border-radius: 24px;
+  background:
+    radial-gradient(120% 100% at 100% 0%, rgba(212, 154, 176, 0.12), transparent 56%),
+    var(--cook-glass-bg);
+  box-shadow:
+    var(--cook-glass-shadow),
+    inset 0 1px 0 var(--cook-glass-highlight);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+.dark .nv-cook-recipe__panel {
+  background:
+    radial-gradient(120% 100% at 100% 0%, rgba(190, 130, 165, 0.14), transparent 56%),
+    var(--cook-glass-bg);
+}
+
+.nv-cook-recipe__body .nv-cook-recipe__panel {
+  margin-top: 0;
+}
+
+.nv-cook-recipe__panel h2 {
+  margin: 0 0 12px;
+  color: var(--foreground);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.8;
+}
+
+.nv-cook-recipe__group + .nv-cook-recipe__group {
+  margin-top: 14px;
+}
+
+.nv-cook-recipe__group h3 {
+  margin: 0;
+  color: var(--nv-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.nv-cook-recipe__panel ul,
+.nv-cook-recipe__panel ol {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding-inline-start: 18px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 2.05;
+}
+
+.nv-cook-recipe__panel--steps ol {
+  gap: 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.nv-cook-recipe__panel--steps li {
+  display: flex;
+  gap: 10px;
+}
+
+.nv-cook-recipe__num {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  background: var(--nv-accent-soft);
+  color: var(--nv-accent);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.nv-cook-recipe__panel--steps li p {
+  margin: 0;
+}
+
+.nv-cook-recipe__panel li::marker {
+  color: var(--nv-accent);
+}
+
+.nv-cook-recipe__panel--nutrition dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.nv-cook-recipe__panel--nutrition div {
+  padding: 10px 12px;
+  border: 1px solid var(--cook-glass-border);
+  border-radius: 13px;
+  background: var(--cook-chip-bg);
+}
+
+.nv-cook-recipe__panel--nutrition dt {
+  color: var(--muted);
+  font-size: 0.66rem;
+}
+
+.nv-cook-recipe__panel--nutrition dd {
+  margin: 3px 0 0;
+  color: var(--foreground);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.nv-cook-recipe__note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.9;
+}
+
+/* ---------------- پایان‌بند کوچک دستور ---------------- */
+
+.nv-cook-recipe__closing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 26px;
+  padding: clamp(18px, 2.4vw, 24px) clamp(18px, 2.4vw, 26px);
+  border: 1px solid var(--cook-glass-border);
+  border-radius: 24px;
+  background:
+    radial-gradient(110% 120% at 50% 0%, rgba(212, 154, 176, 0.14), transparent 62%),
+    var(--cook-glass-bg);
+  box-shadow:
+    var(--cook-glass-shadow),
+    inset 0 1px 0 var(--cook-glass-highlight);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  text-align: center;
+}
+
+.dark .nv-cook-recipe__closing {
+  background:
+    radial-gradient(110% 120% at 50% 0%, rgba(190, 130, 165, 0.14), transparent 62%),
+    var(--cook-glass-bg);
+}
+
+.nv-cook-recipe__closing-star {
+  color: var(--gold-text);
+  font-size: 0.78rem;
+  line-height: 1;
+}
+
+.nv-cook-recipe__closing-title {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.8;
+}
+
+.nv-cook-recipe__closing-text {
+  max-width: 560px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 2.1;
+}
+
+/* ---------------- موبایل ---------------- */
+
+@media (max-width: 639px) {
+  .nv-cook-hero__media {
+    height: clamp(13rem, 56vw, 17rem);
+  }
+
+  .nv-cook-hero__body {
+    padding: 1.25rem 1.05rem 1.5rem;
+  }
+
+  .nv-cook-hero__actions .nv-cook-btn {
+    flex: 1 1 auto;
+  }
+
+  .nv-cook-card__actions .nv-cook-card__btn {
+    flex: 1 1 auto;
+  }
+
+  .nv-cook-recipe__plate {
+    padding: 0 10px 12px;
+  }
+
+  .nv-cook-recipe__plate-inner {
+    padding: 0.6rem 0.9rem 0.7rem;
+  }
+
+  .nv-cook-recipe__title {
+    font-size: clamp(1.02rem, 4.4vw, 1.2rem);
+    line-height: 1.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-cook *,
+  .nv-cook *::before,
+  .nv-cook *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+  }
+}
