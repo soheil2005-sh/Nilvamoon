@@ -67,11 +67,6 @@ export default function BirthMonthPage() {
             را میلادی می‌دانی، اول آن را به تاریخ شمسی تبدیل کن و بعد ماه را
             انتخاب کن.
           </p>
-
-          <p className="mt-6 text-xs leading-7" style={{ color: "var(--muted)" }}>
-            این توصیف‌ها جنبه‌ی نمادین و سرگرمی دارند و جای مشورت تخصصی را
-            نمی‌گیرند.
-          </p>
         </FortuneNotes>
 
         <FortuneRelatedLinks current="/fal/birth-month" />

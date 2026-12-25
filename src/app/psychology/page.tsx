@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import JsonLd from "@/components/sections/JsonLd";
-import MediaCard from "@/components/sections/MediaCard";
 import SectionHero from "@/components/sections/SectionHero";
+import PsychIcon from "@/components/psychology/PsychIcon";
+import PsychologyArticleCard from "@/components/psychology/PsychologyArticleCard";
+import PsychologyCategoryCard from "@/components/psychology/PsychologyCategoryCard";
 import {
-  SectionCardLink,
   SectionEmpty,
-  SectionFeature,
   SectionHeading,
   SectionNote,
   SectionTrail,
@@ -16,15 +16,15 @@ import FortunePageShell from "@/components/fortune/shared/FortunePageShell";
 import {
   psychologyArticles,
   psychologyCategories,
-  psychologyArticlesInCategory,
+  psychologyCategoryHref,
   publishedPsychologyTests,
 } from "@/data/psychology";
 import { faNumber } from "@/lib/calendar";
 import { breadcrumbJsonLd, webPageJsonLd } from "@/lib/seo";
 
-const TITLE = "روان‌شناسی، سلامت روان و خودشناسی";
+const TITLE = "روان‌شناسی و خودشناسی";
 const DESCRIPTION =
-  "کتابخانه‌ی روان‌شناسی نیلوا‌مون؛ مقاله‌های آموزشی درباره‌ی اضطراب، افسردگی، رابطه‌ها، عزت‌نفس و رشد فردی، همراه با ساختار آزمون‌های معتبر روان‌شناسی.";
+  "دنیای روان‌شناسی نیلوا‌مون؛ مقاله‌ها و راهنماهایی ساده و معتبر درباره‌ی ذهن، احساسات، اضطراب، افسردگی، رابطه‌ها، اعتمادبه‌نفس و رشد فردی.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -45,6 +45,10 @@ const crumbs = [
 ];
 
 export default function PsychologyPage() {
+  const testsCategory = psychologyCategories.find(
+    (category) => category.slug === "testhaye-ravanshenasi"
+  );
+
   return (
     <FortunePageShell breadcrumbs={[{ label: "روان‌شناسی" }]}>
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
@@ -61,143 +65,228 @@ export default function PsychologyPage() {
         <SectionHero
           tone="psychology"
           eyebrow="روان‌شناسی و خودشناسی"
-          title="جایی آرام برای فهمیدن ذهن خودت"
-          lead="مقاله‌های آموزشی درباره‌ی احساسات، اضطراب، رابطه‌ها و رشد فردی؛ با زبانی روشن و بدون وعده‌های بزرگ. آزمون‌ها فقط با پرسش‌نامه‌ی معتبر و روش نمره‌گذاری شفاف منتشر می‌شوند."
+          title="دنیای روان‌شناسی نیلوا‌مون؛ جایی برای شناخت بهتر خودت و زندگی آرام‌تر"
+          lead="اینجا می‌تونی درباره ذهن، احساسات و رفتارهای خودت بیشتر بدونی. از شناخت و مدیریت اضطراب و افسردگی گرفته تا افزایش اعتمادبه‌نفس، بهبود روابط عاطفی، سلامت روان و رشد فردی."
           meta={[
             `${faNumber(psychologyCategories.length)} دسته‌بندی`,
             `${faNumber(psychologyArticles.length)} مقاله منتشرشده`,
-            "آزمون‌های معتبر",
+            "آزمون‌های روان‌شناسی",
           ]}
           actions={[
             { label: "مقاله‌ها", href: "#psychology-articles", primary: true },
             { label: "آزمون‌های روان‌شناسی", href: "/psychology/tests" },
           ]}
-        />
+        >
+          <p className="nv-hero__lead">
+            در نیلوا‌مون تلاش می‌کنیم مفاهیم روان‌شناسی رو با زبانی ساده، صمیمی
+            و بر پایه اطلاعات معتبر توضیح بدیم؛ تا بتونی خودت، احساساتت و
+            الگوهای رفتاری‌ات رو بهتر بشناسی و برای تغییرهای مثبت قدم برداری.
+          </p>
+          <p className="nv-hero__lead">
+            همچنین می‌تونی با آزمون‌ها و پرسش‌نامه‌های روان‌شناسی معتبر، شناخت
+            بیشتری از ویژگی‌ها و وضعیت خودت به دست بیاری.
+          </p>
+        </SectionHero>
 
-        <section className="nv-block">
+        <section className="nv-block" id="psychology-categories">
           <SectionHeading
-            eyebrow="کتابخانه‌ی موضوعی"
-            title="موضوع‌ها را انتخاب کن"
-            lead="ساختار دسته‌ها مستقل از طراحی است؛ می‌توانیم موضوعی اضافه، حذف یا تغییر نام بدهیم بدون اینکه صفحه بازطراحی شود."
+            eyebrow="کتابخانه روان‌شناسی"
+            icon={<PsychIcon name="book" size={14} strokeWidth={1.9} />}
+            title="بخشی رو انتخاب کن که دوست داری بیشتر درباره‌اش بدونی"
+            lead="از شناخت ذهن و شخصیت گرفته تا رابطه‌ها، اضطراب، اعتمادبه‌نفس و رشد فردی؛ هر بخش فرصتیه برای اینکه موضوعات مختلف زندگی رو از نگاه روان‌شناسی بهتر بشناسی."
             id="psychology-categories-title"
           />
 
           <div className="nv-cats">
             {psychologyCategories.map((category, index) => {
-              const count = psychologyArticlesInCategory(category.slug).length;
+              const count = psychologyArticles.filter(
+                (article) => article.category === category.slug
+              ).length;
 
               return (
-                <SectionCardLink
+                <PsychologyCategoryCard
                   key={category.slug}
-                  href={
-                    category.slug === "testhaye-ravanshenasi"
-                      ? "/psychology/tests"
-                      : `/psychology/${category.slug}`
-                  }
+                  href={psychologyCategoryHref(category.slug)}
                   icon={category.icon}
                   index={index}
                   title={category.title}
+                  short={category.short}
                   description={category.description}
-                  meta={count > 0 ? `${faNumber(count)} مقاله` : "به‌زودی"}
+                  meta={count > 0 ? `${faNumber(count)} مقاله` : undefined}
+                  image={category.image}
+                  imageAlt={category.imageAlt}
+                  imagePosition={category.imagePosition}
                 />
               );
             })}
           </div>
+
+          <p className="nv-section-quote">
+            گاهی اولین قدم برای بهتر شدن، اینه که بفهمیم دقیقاً چه چیزی درون ما
+            می‌گذره.
+          </p>
         </section>
 
-        <SectionFeature
-          image="/images/sections/psychology-calm.jpg"
-          imageAlt="فرم‌های نرم و شیشه‌ای در فضایی آرام با رنگ‌های ملایم"
-          eyebrow="روان‌شناسی، با احتیاط"
-          title="متن آموزشی، نه تشخیص"
-          text="مطالب این بخش برای فهم بهتر مفاهیم روان‌شناختی نوشته می‌شوند. هیچ مقاله‌ای ادعا نمی‌کند وضعیت تو را تشخیص می‌دهد و جای ارزیابی تخصصی را نمی‌گیرد."
-          href="/psychology/salamat-ravan"
-          hrefLabel="دیدن دسته‌ی سلامت روان"
-        />
+        <section className="nv-block" aria-labelledby="psychology-ethics-title">
+          <div className="nv-psy-panel nv-psy-panel--ethics">
+            <span className="nv-psy-panel__icon" aria-hidden="true">
+              <PsychIcon name="shield" size={22} strokeWidth={1.7} />
+            </span>
+            <p className="nv-psy-panel__eyebrow">مسئولیت آموزشی</p>
+            <h2 id="psychology-ethics-title" className="nv-psy-panel__title">
+              روان‌شناسی، برای شناخت بهتر؛ نه قضاوت کردن خودت
+            </h2>
+            <span className="nv-psy-panel__rule" aria-hidden="true" />
 
-        <section className="nv-block" id="psychology-tests">
-          <SectionHeading
-            eyebrow="آزمون‌ها"
-            title="آزمون‌های روان‌شناسی، با پرسش‌نامه‌ی معتبر"
-            lead="آزمون‌های این بخش فقط وقتی منتشر می‌شوند که پرسش‌نامه، منبع و روش نمره‌گذاری آن‌ها مشخص و تأییدشده باشد."
-          />
-
-          <div className="nv-callout">
-            <div className="nv-callout__body">
-              <h3>ساختار آزمون‌ها آماده است</h3>
+            <div className="nv-psy-panel__body">
               <p>
-                صفحه‌ی آزمون‌ها، قالب اجرای پرسش‌ها و محاسبه‌ی نمره ساخته
-                شده‌اند؛ اما هیچ پرسش، کلید نمره‌گذاری یا تفسیر ساختگی در سایت
-                وجود ندارد. پرسش‌نامه‌های واقعی پس از دریافت متن معتبر از سوی
-                متخصص، در همین ساختار منتشر می‌شوند.
+                مطالب نیلوا‌مون با هدف افزایش آگاهی و شناخت بهتر مفاهیم
+                روان‌شناسی منتشر می‌شن. این مطالب می‌تونن بهت کمک کنن احساسات و
+                رفتارهای خودت رو بهتر درک کنی، اما جای تشخیص، مشاوره یا درمان
+                تخصصی رو نمی‌گیرن.
+              </p>
+              <p>
+                اگر با مشکلی طولانی‌مدت یا نشانه‌هایی روبه‌رو هستی که زندگی
+                روزمره‌ات رو تحت تأثیر قرار داده، کمک گرفتن از روان‌شناس یا
+                روان‌پزشک می‌تونه قدم مهمی باشه.
               </p>
             </div>
 
-            <Link href="/psychology/tests" className="nv-button nv-button--primary">
-              وضعیت آزمون‌ها
-            </Link>
+            <div className="nv-psy-panel__actions">
+              <Link
+                href="/psychology/salamat-ravan"
+                className="nv-button nv-button--primary"
+              >
+                مشاهده مطالب سلامت روان
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="nv-block" id="psychology-tests">
+          <div className="nv-psy-panel nv-psy-panel--tests">
+            <span className="nv-psy-panel__icon" aria-hidden="true">
+              <PsychIcon name="clipboard" size={22} strokeWidth={1.7} />
+            </span>
+            <p className="nv-psy-panel__eyebrow">آزمون‌ها و پرسش‌نامه‌ها</p>
+            <h2 className="nv-psy-panel__title">
+              با آزمون‌های روان‌شناسی، شناخت بیشتری از خودت پیدا کن
+            </h2>
+            <span className="nv-psy-panel__rule" aria-hidden="true" />
+            <div className="nv-psy-panel__body">
+              <p>
+                گاهی پاسخ دادن به چند سؤال درست و هدفمند می‌تونه شروع خوبی برای
+                شناخت بهتر ویژگی‌ها، احساسات و الگوهای رفتاری خودت باشه.
+              </p>
+              <p>
+                در این بخش آزمون‌ها و پرسش‌نامه‌های روان‌شناسی همراه با توضیح
+                هدف، منبع و روش تفسیر ارائه می‌شن تا بدونی هر آزمون دقیقاً چه
+                چیزی رو بررسی می‌کنه و نتیجه‌اش چه معنایی داره.
+              </p>
+            </div>
           </div>
 
-          {publishedPsychologyTests().length === 0 && (
-            <SectionEmpty
-              icon="clipboard"
-              title="هنوز آزمونی منتشر نشده"
-              description="تا زمانی که پرسش‌نامه‌ی معتبر و روش نمره‌گذاری مشخصی آماده نشود، هیچ آزمونی نمایش داده نمی‌شود. این تصمیم عمدی است تا نتیجه‌ای گمراه‌کننده به دست کاربر نرسد."
-            />
-          )}
+          <div className="nv-psy-tests-wrap">
+            {testsCategory?.image && (
+              <PsychologyCategoryCard
+                href="/psychology/tests"
+                icon="clipboard"
+                title="آزمون‌ها و پرسش‌نامه‌های معتبر"
+                short="تست‌های روان‌شناسی"
+                description="هر آزمون با منبع مشخص، روش نمره‌گذاری و توضیح تفسیر منتشر می‌شود؛ نه یک نتیجه‌ی سرگرم‌کننده بدون پشتوانه."
+                meta="معیارهای انتشار"
+                image={testsCategory.image}
+                imageAlt={testsCategory.imageAlt ?? testsCategory.title}
+                imagePosition={testsCategory.imagePosition}
+              />
+            )}
+
+            {publishedPsychologyTests().length === 0 && (
+              <SectionEmpty
+                icon="clipboard"
+                title="هنوز آزمونی منتشر نشده"
+                description="آزمون‌های این بخش فقط با پرسش‌نامه‌ی معتبر، منبع مشخص و روش تفسیر شفاف منتشر می‌شن. تا آماده شدن آن‌ها، هیچ پرسش، نمره یا نتیجه‌ای نمایش داده نمی‌شود. یک آزمون آنلاین هم جای ارزیابی تخصصی را نمی‌گیرد."
+              >
+                <Link href="/psychology/tests" className="nv-button">
+                  معیارهای انتشار آزمون‌ها
+                </Link>
+              </SectionEmpty>
+            )}
+          </div>
         </section>
 
         <section className="nv-block" id="psychology-articles">
           <SectionHeading
             eyebrow="تازه‌ترین مقاله‌ها"
-            title="مقاله‌های منتشرشده"
-            lead="هر مقاله‌ی تازه اول در همین فهرست دیده می‌شود."
+            icon={<PsychIcon name="book" size={14} strokeWidth={1.9} />}
+            title="تازه‌ترین مقاله‌های روان‌شناسی"
+            lead="اینجا می‌تونی مقاله‌های تازه نیلوا‌مون درباره روان‌شناسی، سلامت روان، روابط عاطفی، خودشناسی و رشد فردی رو دنبال کنی."
           />
 
           {psychologyArticles.length === 0 ? (
             <SectionEmpty
               icon="mind"
-              title="اولین مقاله در راه است"
-              description="دسته‌بندی‌ها و قالب مقاله آماده‌اند. به‌جای پر کردن صفحه با متن بی‌محتوا، مقاله‌های واقعی یکی‌یکی منتشر می‌شوند."
+              title="اولین مقاله‌ها در راه‌اند"
+              description="داریم مطالب این بخش رو با دقت آماده می‌کنیم تا هر مقاله اطلاعات مفید و قابل اعتمادی برای شناخت بهتر خودت در اختیارت بذاره."
             />
           ) : (
-            <div className="nv-card-grid">
-              {psychologyArticles.map((article) => (
-                <MediaCard
-                  key={article.slug}
-                  href={`/psychology/articles/${article.slug}`}
-                  kind="مقاله"
-                  icon="mind"
-                  title={article.title}
-                  summary={article.summary}
-                  image={article.image}
-                  imageAlt={article.imageAlt}
-                  meta={
-                    article.readingMinutes
-                      ? [`${faNumber(article.readingMinutes)} دقیقه مطالعه`]
-                      : undefined
-                  }
-                />
-              ))}
+            <div className="nv-psy-grid">
+              {psychologyArticles.map((article, index) => {
+                const category = psychologyCategories.find(
+                  (item) => item.slug === article.category
+                );
+
+                return (
+                  <PsychologyArticleCard
+                    key={article.slug}
+                    href={`/psychology/articles/${article.slug}`}
+                    title={article.title}
+                    summary={article.summary}
+                    categoryTitle={category?.title}
+                    icon={category?.icon}
+                    image={article.image}
+                    imageAlt={article.imageAlt}
+                    readingMinutes={article.readingMinutes}
+                    priority={index < 2}
+                  />
+                );
+              })}
             </div>
           )}
         </section>
 
-        <SectionNote title="اگر حالت نگرانت می‌کند">
-          <p>
-            مطالب روان‌شناسی نیلوا‌مون آموزشی‌اند و جای مشاوره یا درمان را
-            نمی‌گیرند. اگر نشانه‌هایی مثل افت شدید خلق، بی‌خوابی طولانی،
-            اضطراب شدید یا فکر آسیب به خود داری، با یک متخصص سلامت روان یا
-            اورژانس اجتماعی (۱۲۳) تماس بگیر. این صفحه جای کمک فوری نیست.
-          </p>
-        </SectionNote>
+        <section className="nv-block" aria-labelledby="psychology-support-title">
+          <SectionHeading
+            id="psychology-support-title"
+            icon={<PsychIcon name="heart" size={14} strokeWidth={1.9} />}
+            title="اگر این روزها حالت خوب نیست، لازم نیست تنهایی از پسش بربیای"
+          />
+
+          <div className="nv-psy-panel nv-psy-panel--soft">
+            <div className="nv-psy-panel__body">
+              <p>
+                اگر مدتیه با اضطراب شدید، افت خلق، بی‌خوابی طولانی یا افکاری
+                روبه‌رو هستی که کنترلشون برات دشواره، صحبت با یک متخصص سلامت
+                روان می‌تونه کمک‌کننده باشه.
+              </p>
+            </div>
+          </div>
+
+          <SectionNote title="در موقعیت فوری" tone="warn">
+            <p>
+              اگر احتمال می‌دی به خودت یا فرد دیگری آسیب برسونی، منتظر بهتر
+              شدن شرایط نمون و از خدمات اورژانسی محل زندگی‌ات کمک بگیر. در
+              ایران می‌تونی با اورژانس اجتماعی (۱۲۳) هم تماس بگیری.
+            </p>
+          </SectionNote>
+        </section>
 
         <SectionTrail
           title="بخش‌های دیگر نیلوا‌مون"
           items={[
             {
               label: "آزمون‌ها",
-              title: "ساختار آزمون‌های روان‌شناسی",
+              title: "آزمون‌های روان‌شناسی معتبر",
               description: "توضیح می‌دهیم آزمون معتبر چه ویژگی‌هایی دارد.",
               href: "/psychology/tests",
             },

@@ -63,10 +63,6 @@ export default function DailyPage() {
             می‌شود. هیچ نام یا اطلاعات شخصی‌ای لازم نیست و چیزی به سرور فرستاده
             نمی‌شود.
           </p>
-
-          <p className="mt-6 text-xs leading-7" style={{ color: "var(--muted)" }}>
-            این فال برای سرگرمی و تأمل است و جای مشورت تخصصی را نمی‌گیرد.
-          </p>
         </FortuneNotes>
 
         <FortuneRelatedLinks current="/fal/daily" />

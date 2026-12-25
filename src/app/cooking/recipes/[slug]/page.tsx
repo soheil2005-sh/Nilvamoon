@@ -3,12 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import JsonLd from "@/components/sections/JsonLd";
-import { SectionNote, SectionTrail } from "@/components/sections/SectionParts";
 import FortunePageShell from "@/components/fortune/shared/FortunePageShell";
+import JsonLd from "@/components/sections/JsonLd";
+import { SectionTrail } from "@/components/sections/SectionParts";
 import {
   getCookingCategory,
   getRecipe,
+  recipes,
   relatedRecipes,
 } from "@/data/cooking";
 import {
@@ -17,18 +18,17 @@ import {
   recipeJsonLd,
 } from "@/lib/seo";
 
-/* مسیر بدون محتوای منتشرشده به‌صورت درخواستی رندر می‌شود. */
+/* این مسیر پیش‌ساخته می‌شود؛ با فعال بودن Cache Components،
+   render کامل مسیر مجاز است. */
 export const instant = false;
 
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
-/*
-  تا وقتی حداقل یک دستور واقعی منتشر نشده، این مسیر به‌صورت درخواستی
-  رندر می‌شود. Next 16 با Cache Components اجازه‌ی generateStaticParams
-  خالی نمی‌دهد و ما هم برای راضی کردن بیلد، محتوای ساختگی اضافه نمی‌کنیم.
-*/
+export function generateStaticParams() {
+  return recipes.map((recipe) => ({ slug: recipe.slug }));
+}
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
@@ -36,17 +36,21 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!recipe) return {};
 
+  const description = recipe.summary ?? recipe.intro ?? recipe.title;
+
   return {
     title: `${recipe.title} | دستور پخت نیلوا‌مون`,
-    description: recipe.summary,
+    description,
     alternates: { canonical: `/cooking/recipes/${recipe.slug}` },
     openGraph: {
       title: recipe.title,
-      description: recipe.summary,
+      description,
       url: `/cooking/recipes/${recipe.slug}`,
       locale: "fa_IR",
       type: "article",
-      images: [{ url: recipe.image, alt: recipe.imageAlt }],
+      ...(recipe.image
+        ? { images: [{ url: recipe.image, alt: recipe.imageAlt ?? recipe.title }] }
+        : {}),
     },
   };
 }
@@ -60,8 +64,31 @@ export default async function RecipePage({ params }: PageProps) {
   const category = getCookingCategory(recipe.category);
   const related = relatedRecipes(recipe);
   const path = `/cooking/recipes/${recipe.slug}`;
+  const description = recipe.summary ?? recipe.intro ?? recipe.title;
 
-  const ingredients = recipe.ingredients.flatMap((group) => group.items);
+  const ingredients = (recipe.ingredients ?? []).flatMap((group) => group.items);
+  const steps = recipe.steps ?? [];
+
+  const facts = [
+    { label: "آماده‌سازی", value: recipe.prepTime },
+    { label: "پخت", value: recipe.cookTime },
+    { label: "زمان کل", value: recipe.totalTime },
+    { label: "به اندازه‌ی", value: recipe.servings },
+    { label: "سطح", value: recipe.difficulty },
+  ].filter(
+    (item): item is { label: string; value: string } => Boolean(item.value),
+  );
+
+  const nutrition = recipe.nutrition
+    ? [
+        { label: "انرژی", value: recipe.nutrition.calories },
+        { label: "پروتئین", value: recipe.nutrition.protein },
+        { label: "کربوهیدرات", value: recipe.nutrition.carbs },
+        { label: "چربی", value: recipe.nutrition.fat },
+      ].filter(
+        (item): item is { label: string; value: string } => Boolean(item.value),
+      )
+    : [];
 
   return (
     <FortunePageShell
@@ -86,97 +113,131 @@ export default async function RecipePage({ params }: PageProps) {
       <JsonLd
         data={recipeJsonLd({
           title: recipe.title,
-          description: recipe.summary,
+          description,
           path,
-          image: recipe.image,
-          prepTime: persianDurationToIso(recipe.prepTime) ?? "",
-          cookTime: persianDurationToIso(recipe.cookTime) ?? "",
-          servings: recipe.servings,
+          image: recipe.image ?? "",
+          prepTime: persianDurationToIso(recipe.prepTime ?? ""),
+          cookTime: persianDurationToIso(recipe.cookTime ?? ""),
+          totalTime: persianDurationToIso(recipe.totalTime ?? ""),
+          servings: recipe.servings ?? "",
           ingredients,
-          steps: recipe.steps,
+          steps,
           publishedAt: recipe.publishedAt,
         })}
       />
 
-      <div className="nv-page nv-page--cooking">
-        <article className="nv-recipe">
-          <header className="nv-recipe__head">
-            {category && (
-              <Link href={`/cooking/${category.slug}`} className="nv-badge">
-                {category.title}
-              </Link>
+      <div className="nv-page nv-page--cooking nv-cook">
+        <article className="nv-cook-recipe">
+          <header className="nv-cook-recipe__hero">
+            {recipe.image && (
+              <div className="nv-cook-recipe__media">
+                <Image
+                  src={recipe.image}
+                  alt={recipe.imageAlt ?? recipe.title}
+                  fill
+                  priority
+                  sizes="(max-width: 1152px) 92vw, 1088px"
+                  className="nv-cook-recipe__image"
+                />
+                <span className="nv-cook-recipe__veil" aria-hidden="true" />
+                <div className="nv-cook-recipe__plate">
+                  <div className="nv-cook-recipe__plate-inner">
+                    <span className="nv-cook-recipe__star" aria-hidden="true">
+                      ✦
+                    </span>
+                    <h1 className="nv-cook-recipe__title">{recipe.title}</h1>
+                  </div>
+                </div>
+              </div>
             )}
 
-            <h1 className="nv-recipe__title">{recipe.title}</h1>
-            <p className="nv-recipe__summary">{recipe.summary}</p>
+            <div className="nv-cook-recipe__head">
+              {category && (
+                <Link
+                  href={`/cooking/${category.slug}`}
+                  className="nv-cook-recipe__badge"
+                >
+                  {category.title}
+                </Link>
+              )}
 
-            <dl className="nv-facts">
-              <div>
-                <dt>آماده‌سازی</dt>
-                <dd>{recipe.prepTime}</dd>
-              </div>
-              <div>
-                <dt>پخت</dt>
-                <dd>{recipe.cookTime}</dd>
-              </div>
-              <div>
-                <dt>به اندازه‌ی</dt>
-                <dd>{recipe.servings}</dd>
-              </div>
-              <div>
-                <dt>سطح</dt>
-                <dd>{recipe.difficulty}</dd>
-              </div>
-            </dl>
+              {!recipe.image && (
+                <h1 className="nv-cook-recipe__title">{recipe.title}</h1>
+              )}
+
+              {recipe.summary && (
+                <p className="nv-cook-recipe__summary">{recipe.summary}</p>
+              )}
+
+              {facts.length > 0 && (
+                <dl className="nv-cook-recipe__facts">
+                  {facts.map((fact) => (
+                    <div key={fact.label}>
+                      <dt>{fact.label}</dt>
+                      <dd>{fact.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+            </div>
           </header>
 
-          <div className="nv-recipe__media">
-            <Image
-              src={recipe.image}
-              alt={recipe.imageAlt}
-              fill
-              priority
-              sizes="(max-width: 767px) 92vw, 900px"
-              className="nv-recipe__image"
-            />
-          </div>
+          {recipe.intro && (
+            <p className="nv-cook-recipe__intro">{recipe.intro}</p>
+          )}
 
-          <p className="nv-recipe__intro">{recipe.intro}</p>
+          {(ingredients.length > 0 || steps.length > 0) && (
+            <div className="nv-cook-recipe__body">
+              {ingredients.length > 0 && (
+                <aside
+                  className="nv-cook-recipe__panel nv-cook-recipe__panel--ingredients"
+                  aria-labelledby="ingredients-title"
+                >
+                  <h2 id="ingredients-title">مواد اولیه</h2>
 
-          <div className="nv-recipe__body">
-            <aside className="nv-ingredients" aria-labelledby="ingredients-title">
-              <h2 id="ingredients-title">مواد اولیه</h2>
+                  {(recipe.ingredients ?? []).map((group, index) => (
+                    <div
+                      key={group.title ?? index}
+                      className="nv-cook-recipe__group"
+                    >
+                      {group.title && <h3>{group.title}</h3>}
+                      <ul>
+                        {group.items.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </aside>
+              )}
 
-              {recipe.ingredients.map((group, index) => (
-                <div key={group.title ?? index} className="nv-ingredients__group">
-                  {group.title && <h3>{group.title}</h3>}
-                  <ul>
-                    {group.items.map((item) => (
-                      <li key={item}>{item}</li>
+              {steps.length > 0 && (
+                <section
+                  className="nv-cook-recipe__panel nv-cook-recipe__panel--steps"
+                  aria-labelledby="steps-title"
+                >
+                  <h2 id="steps-title">مراحل پخت</h2>
+
+                  <ol>
+                    {steps.map((step, index) => (
+                      <li key={step}>
+                        <span className="nv-cook-recipe__num" aria-hidden="true">
+                          {(index + 1).toLocaleString("fa-IR")}
+                        </span>
+                        <p>{step}</p>
+                      </li>
                     ))}
-                  </ul>
-                </div>
-              ))}
-            </aside>
-
-            <section className="nv-steps" aria-labelledby="steps-title">
-              <h2 id="steps-title">مراحل پخت</h2>
-
-              <ol>
-                {recipe.steps.map((step, index) => (
-                  <li key={step}>
-                    <span className="nv-steps__num" aria-hidden="true">
-                      {(index + 1).toLocaleString("fa-IR")}
-                    </span>
-                    <p>{step}</p>
-                  </li>
-                ))}
-              </ol>
-            </section>
-          </div>
+                  </ol>
+                </section>
+              )}
+            </div>
+          )}
 
           {recipe.tips && recipe.tips.length > 0 && (
-            <section className="nv-recipe__tips" aria-labelledby="tips-title">
+            <section
+              className="nv-cook-recipe__panel nv-cook-recipe__panel--tips"
+              aria-labelledby="tips-title"
+            >
               <h2 id="tips-title">نکته‌های پخت</h2>
               <ul>
                 {recipe.tips.map((tip) => (
@@ -186,48 +247,41 @@ export default async function RecipePage({ params }: PageProps) {
             </section>
           )}
 
-          {recipe.nutrition && (
-            <section className="nv-nutrition" aria-labelledby="nutrition-title">
+          {nutrition.length > 0 && (
+            <section
+              className="nv-cook-recipe__panel nv-cook-recipe__panel--nutrition"
+              aria-labelledby="nutrition-title"
+            >
               <h2 id="nutrition-title">اطلاعات تغذیه‌ای</h2>
               <dl>
-                {recipe.nutrition.calories && (
-                  <div>
-                    <dt>انرژی</dt>
-                    <dd>{recipe.nutrition.calories}</dd>
+                {nutrition.map((item) => (
+                  <div key={item.label}>
+                    <dt>{item.label}</dt>
+                    <dd>{item.value}</dd>
                   </div>
-                )}
-                {recipe.nutrition.protein && (
-                  <div>
-                    <dt>پروتئین</dt>
-                    <dd>{recipe.nutrition.protein}</dd>
-                  </div>
-                )}
-                {recipe.nutrition.carbs && (
-                  <div>
-                    <dt>کربوهیدرات</dt>
-                    <dd>{recipe.nutrition.carbs}</dd>
-                  </div>
-                )}
-                {recipe.nutrition.fat && (
-                  <div>
-                    <dt>چربی</dt>
-                    <dd>{recipe.nutrition.fat}</dd>
-                  </div>
-                )}
+                ))}
               </dl>
 
-              {recipe.nutrition.note && (
-                <p className="nv-nutrition__note">{recipe.nutrition.note}</p>
+              {recipe.nutrition?.note && (
+                <p className="nv-cook-recipe__note">{recipe.nutrition.note}</p>
               )}
             </section>
           )}
 
-          <SectionNote title="یادآوری">
-            <p>
-              این دستور جنبه‌ی آموزشی دارد. اگر محدودیت غذایی یا بیماری خاصی
-              داری، درباره‌ی مواد اولیه با پزشک یا متخصص تغذیه مشورت کن.
+          <aside
+            className="nv-cook-recipe__closing"
+            aria-label="از آشپزخانه‌ی نیلوامون"
+          >
+            <span className="nv-cook-recipe__closing-star" aria-hidden="true">
+              ✦
+            </span>
+            <p className="nv-cook-recipe__closing-title">از آشپزخانه‌ی نیلوامون</p>
+            <p className="nv-cook-recipe__closing-text">
+              آشپزی فقط رسیدن به یک بشقاب خوشمزه نیست؛ فرصتی است برای آزمودن
+              طعم‌های تازه، یاد گرفتن یک مهارت ساده و لذت بردن از لحظه‌های
+              آرام کنار سفره.
             </p>
-          </SectionNote>
+          </aside>
         </article>
 
         {related.length > 0 && (
@@ -236,7 +290,7 @@ export default async function RecipePage({ params }: PageProps) {
             items={related.map((item) => ({
               label: "دستور پخت",
               title: item.title,
-              description: item.summary,
+              description: item.summary ?? item.intro ?? "",
               href: `/cooking/recipes/${item.slug}`,
             }))}
           />

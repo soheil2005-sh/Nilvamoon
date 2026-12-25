@@ -1,9 +1,10 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import type { SymbolEntry } from "@/data/fortunes/symbols";
+import { shuffleForNewReading, useIsClient } from "@/lib/deck";
 import { toFa } from "@/lib/fortune";
 
 import { CardBack, CardFace, type CardVariant } from "./CardArt";
@@ -74,17 +75,6 @@ const COPY: Record<CardVariant, VariantCopy> = {
   },
 };
 
-function shuffleCards(cards: SymbolEntry[]): SymbolEntry[] {
-  const copy = [...cards];
-
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-
-  return copy;
-}
-
 type CardFortuneSpreadProps = {
   variant: CardVariant;
   symbols: SymbolEntry[];
@@ -102,11 +92,28 @@ export default function CardFortuneSpread({
 }: CardFortuneSpreadProps) {
   const copy = COPY[variant];
   const [spreadSize, setSpreadSize] = useState<SpreadSize>(3);
-  const [deck, setDeck] = useState<SymbolEntry[]>(symbols);
+  const [dealVersion, setDealVersion] = useState(0);
   const [picked, setPicked] = useState<string[]>([]);
   const [revealed, setRevealed] = useState(false);
   const [hint, setHint] = useState<string | null>(null);
   const resultRef = useRef<HTMLDivElement>(null);
+  const isClient = useIsClient();
+
+  // هر خوانش تازه یک دست تصادفی می‌گیرد. رندر اول (سرور و هیدریشن) همان
+  // ترتیب داده را نشان می‌دهد و دست تصادفی فقط بعد از نصب ساخته می‌شود.
+  const deck = useMemo(() => {
+    void dealVersion;
+
+    if (!isClient) return symbols;
+
+    return shuffleForNewReading(
+      symbols,
+      (entry) => entry.name,
+      `${variant}:${spreadSize}`,
+      spreadSize,
+    );
+    // dealVersion هر «شروع دوباره» را به یک دست تازه تبدیل می‌کند.
+  }, [isClient, symbols, variant, spreadSize, dealVersion]);
 
   useEffect(() => {
     if (!revealed) return;
@@ -126,7 +133,7 @@ export default function CardFortuneSpread({
     setPicked([]);
     setRevealed(false);
     setHint(null);
-    setDeck(shuffleCards(symbols));
+    setDealVersion((version) => version + 1);
   }
 
   function finish() {
@@ -164,7 +171,7 @@ export default function CardFortuneSpread({
     setPicked([]);
     setRevealed(false);
     setHint(null);
-    setDeck(shuffleCards(symbols));
+    setDealVersion((version) => version + 1);
   }
 
   const isComplete = picked.length === spreadSize;
@@ -392,9 +399,9 @@ export default function CardFortuneSpread({
               </div>
 
               <p className="fe-note">
-                این تعبیر برداشتی نمادین است و می‌تواند فرصتی برای تأمل دربارهٔ
-                شرایط و انتخاب‌هایت باشد. این دست {toFa(symbols.length)} کارت
-                دارد.
+                {variant !== "coffee" &&
+                  "این تعبیر برداشتی نمادین است و می‌تواند فرصتی برای تأمل دربارهٔ شرایط و انتخاب‌هایت باشد. "}
+                این دست {toFa(symbols.length)} کارت دارد.
               </p>
 
               <div className="fe-actions">

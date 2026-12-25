@@ -67,7 +67,8 @@ export default function HafezHowTo() {
   return (
     
 <section
-  className="mx-auto w-full max-w-5xl rounded-[1.8rem] border p-5 sm:rounded-[2.25rem] sm:p-8 md:p-10"
+  id="hafez-howto-guide"
+  className="mx-auto w-full max-w-5xl scroll-mt-28 rounded-[1.8rem] border p-5 sm:rounded-[2.25rem] sm:p-8 md:p-10"
   aria-labelledby="hafez-howto"
   style={{
     background: "var(--glass-bg)",

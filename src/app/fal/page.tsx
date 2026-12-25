@@ -56,6 +56,13 @@ export default function FortunePage() {
           </div>
 
           <div className="fal-hero__stack" aria-hidden="true">
+            <span className="fal-hero__aura" />
+            <span className="fal-hero__orbit fal-hero__orbit--a" />
+            <span className="fal-hero__orbit fal-hero__orbit--b" />
+            <span className="fal-hero__dot fal-hero__dot--a" />
+            <span className="fal-hero__dot fal-hero__dot--b" />
+            <span className="fal-hero__dot fal-hero__dot--c" />
+
             <span className="fal-hero__card fal-hero__card--back">✧</span>
             <span className="fal-hero__card fal-hero__card--mid">❖</span>
             <span className="fal-hero__card fal-hero__card--front">

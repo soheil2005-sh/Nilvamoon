@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { tarotCards, tarotReversedNote, type TarotCardData } from "@/data/fortunes/tarot";
+import { shuffleForNewReading, useIsClient } from "@/lib/deck";
 import { toFa } from "@/lib/fortune";
 
 import TarotCard from "./TarotCard";
@@ -21,25 +22,29 @@ const SPREAD_OPTIONS: { size: SpreadSize; label: string; description: string }[]
   { size: 7, label: "هفت‌کارتی", description: "بررسی کامل از هفت زاویه" },
 ];
 
-function shuffleCards(cards: TarotCardData[]): TarotCardData[] {
-  const copy = [...cards];
-
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-
-  return copy;
-}
-
 export default function TarotSpread() {
   const [spreadSize, setSpreadSize] = useState<SpreadSize>(3);
-  const [deck, setDeck] = useState<TarotCardData[]>(tarotCards);
+  const [dealVersion, setDealVersion] = useState(0);
   const [picked, setPicked] = useState<string[]>([]);
   const [drawn, setDrawn] = useState<DrawnTarotCard[] | null>(null);
   const [revealed, setRevealed] = useState(false);
   const [hint, setHint] = useState<string | null>(null);
   const resultRef = useRef<HTMLDivElement>(null);
+  const isClient = useIsClient();
+
+  // دست تاروت بعد از نصب بُر می‌خورد تا انتخاب‌ها هر بار تصادفی باشند.
+  const deck = useMemo(() => {
+    void dealVersion;
+
+    if (!isClient) return tarotCards;
+
+    return shuffleForNewReading(
+      tarotCards,
+      (card) => card.id,
+      `tarot:${spreadSize}`,
+      spreadSize,
+    );
+  }, [isClient, spreadSize, dealVersion]);
 
   useEffect(() => {
     if (!revealed || !drawn) return;
@@ -60,7 +65,7 @@ export default function TarotSpread() {
     setDrawn(null);
     setRevealed(false);
     setHint(null);
-    setDeck(shuffleCards(tarotCards));
+    setDealVersion((version) => version + 1);
   }
 
   function togglePick(card: TarotCardData) {
@@ -113,7 +118,7 @@ export default function TarotSpread() {
     setDrawn(null);
     setRevealed(false);
     setHint(null);
-    setDeck(shuffleCards(tarotCards));
+    setDealVersion((version) => version + 1);
   }
 
   const isComplete = picked.length === spreadSize;

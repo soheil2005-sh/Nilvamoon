@@ -11,13 +11,16 @@
   --nv-accent: #7d3a60;
   --nv-accent-2: #b07a4e;
   --nv-accent-soft: rgba(125, 58, 96, 0.12);
-  --nv-hero-1: rgba(255, 255, 255, 0.78);
-  --nv-hero-2: rgba(212, 154, 176, 0.28);
-  --nv-hero-3: rgba(159, 147, 196, 0.26);
+  --nv-hero-1: rgba(255, 255, 255, 0.76);
+  --nv-hero-2: rgba(212, 154, 176, 0.26);
+  --nv-hero-3: rgba(159, 147, 196, 0.24);
   --nv-radius: 28px;
   --nv-glass: var(--glass-bg);
   --nv-line: var(--glass-border);
   --nv-blur: saturate(155%) blur(18px);
+  --nv-space-section: clamp(56px, 7vw, 96px);
+  --nv-space-head: clamp(28px, 3.6vw, 44px);
+  --nv-space-grid: clamp(18px, 2.2vw, 26px);
 
   position: relative;
   isolation: isolate;
@@ -27,27 +30,46 @@
   --nv-accent: #8a6220;
   --nv-accent-2: #6c5a94;
   --nv-accent-soft: rgba(201, 164, 92, 0.16);
-  --nv-hero-1: rgba(255, 253, 246, 0.82);
-  --nv-hero-2: rgba(201, 164, 92, 0.2);
-  --nv-hero-3: rgba(108, 90, 148, 0.24);
+  --nv-hero-1: rgba(255, 255, 255, 0.76);
+  --nv-hero-2: rgba(212, 154, 176, 0.24);
+  --nv-hero-3: rgba(159, 147, 196, 0.24);
 }
 
 .nv-page--cooking {
   --nv-accent: #a1582c;
-  --nv-accent-2: #7c7b3a;
+  --nv-accent-2: #7d3a60;
   --nv-accent-soft: rgba(161, 88, 44, 0.13);
-  --nv-hero-1: rgba(255, 250, 242, 0.82);
-  --nv-hero-2: rgba(224, 160, 92, 0.24);
-  --nv-hero-3: rgba(150, 156, 94, 0.22);
+  --nv-hero-1: rgba(255, 255, 255, 0.76);
+  --nv-hero-2: rgba(212, 154, 176, 0.26);
+  --nv-hero-3: rgba(159, 147, 196, 0.24);
 }
 
 .nv-page--psychology {
   --nv-accent: #3f6b62;
   --nv-accent-2: #6a6a9c;
-  --nv-accent-soft: rgba(63, 107, 98, 0.12);
-  --nv-hero-1: rgba(247, 252, 250, 0.84);
-  --nv-hero-2: rgba(126, 176, 160, 0.22);
-  --nv-hero-3: rgba(142, 156, 198, 0.2);
+  --nv-accent-soft: rgba(63, 107, 98, 0.11);
+  --nv-hero-1: rgba(255, 255, 255, 0.76);
+  --nv-hero-2: rgba(212, 154, 176, 0.24);
+  --nv-hero-3: rgba(159, 147, 196, 0.24);
+}
+
+/* سامانه‌ی فاصله‌ی صفحه‌های روان‌شناسی و تجربه‌ها (هم‌ریتم با صفحه‌ی اصلی):
+   موبایل ~۵۲px، تبلت ~۶۴-۷۶px، دسکتاپ ~۸۸-۱۰۴px بین بخش‌های اصلی؛
+   شبکه‌ی کارت‌ها ~۲۴px در موبایل، ~۲۸px تبلت و ۳۲-۴۰px در دسکتاپ. */
+.nv-page--psychology,
+.nv-page--experiences {
+  --nv-space-section: clamp(52px, 8vw, 76px);
+  --nv-space-head: clamp(32px, 4vw, 46px);
+  --nv-space-grid: clamp(24px, 3.4vw, 38px);
+}
+
+@media (min-width: 1024px) {
+  .nv-page--psychology,
+  .nv-page--experiences {
+    --nv-space-section: clamp(88px, 7vw, 104px);
+    --nv-space-head: clamp(40px, 3.4vw, 48px);
+    --nv-space-grid: clamp(32px, 3vw, 40px);
+  }
 }
 
 .nv-page--dream {
@@ -70,24 +92,24 @@
 
 .dark .nv-page--calendar {
   --nv-accent: #e8c47c;
-  --nv-hero-1: rgba(58, 48, 40, 0.65);
-  --nv-hero-2: rgba(180, 140, 70, 0.22);
+  --nv-hero-1: rgba(52, 42, 66, 0.62);
+  --nv-hero-2: rgba(160, 100, 140, 0.24);
   --nv-hero-3: rgba(110, 92, 160, 0.28);
   --nv-accent-soft: rgba(232, 196, 124, 0.14);
 }
 
 .dark .nv-page--cooking {
   --nv-accent: #eab183;
-  --nv-hero-1: rgba(58, 44, 36, 0.66);
-  --nv-hero-2: rgba(180, 116, 60, 0.24);
-  --nv-hero-3: rgba(120, 130, 70, 0.22);
+  --nv-hero-1: rgba(52, 42, 66, 0.62);
+  --nv-hero-2: rgba(170, 104, 120, 0.24);
+  --nv-hero-3: rgba(120, 100, 170, 0.24);
   --nv-accent-soft: rgba(234, 177, 131, 0.13);
 }
 
 .dark .nv-page--psychology {
   --nv-accent: #9ed4c6;
-  --nv-hero-1: rgba(36, 50, 50, 0.66);
-  --nv-hero-2: rgba(64, 124, 112, 0.26);
+  --nv-hero-1: rgba(42, 38, 58, 0.64);
+  --nv-hero-2: rgba(120, 100, 150, 0.26);
   --nv-hero-3: rgba(108, 112, 168, 0.24);
   --nv-accent-soft: rgba(158, 212, 198, 0.12);
 }
@@ -118,7 +140,7 @@
 
 .nv-head {
   max-width: 760px;
-  margin: 0 auto clamp(20px, 3vw, 32px);
+  margin: 0 auto var(--nv-space-head);
   text-align: center;
 }
 
@@ -128,6 +150,20 @@
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.04em;
+}
+
+.nv-head__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-inline-end: 8px;
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 22%, var(--glass-border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--nv-accent-soft) 80%, transparent);
+  color: var(--nv-accent);
+  vertical-align: middle;
 }
 
 .nv-head__title {
@@ -145,7 +181,7 @@
 }
 
 .nv-block {
-  margin-block: clamp(40px, 6vw, 72px);
+  margin-block: var(--nv-space-section);
   scroll-margin-top: 96px;
 }
 
@@ -215,11 +251,16 @@
 .nv-hero {
   position: relative;
   overflow: hidden;
-  margin-bottom: clamp(28px, 4vw, 52px);
+  margin-bottom: clamp(36px, 5vw, 60px);
   padding: clamp(26px, 4.6vw, 58px) clamp(20px, 4vw, 56px);
-  border: 1px solid var(--nv-line);
+  border: 1px solid var(--glass-border);
   border-radius: clamp(24px, 3vw, 36px);
   background:
+    radial-gradient(
+      120% 90% at 50% -18%,
+      var(--nv-accent-soft) 0%,
+      transparent 62%
+    ),
     linear-gradient(
       150deg,
       var(--nv-hero-1) 0%,
@@ -228,9 +269,11 @@
     ),
     var(--surface);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 24px 60px -32px rgba(35, 28, 46, 0.4);
+    inset 0 1px 0 rgba(255, 255, 255, 0.58),
+    0 30px 66px -38px rgba(35, 28, 46, 0.45),
+    0 8px 20px -16px rgba(35, 28, 46, 0.25);
   backdrop-filter: var(--nv-blur);
+  -webkit-backdrop-filter: var(--nv-blur);
   color: var(--foreground);
 }
 
@@ -435,18 +478,23 @@
 .nv-banner {
   position: relative;
   max-width: 820px;
-  margin: 0 auto clamp(26px, 4vw, 40px);
+  margin: 0 auto clamp(32px, 4.4vw, 48px);
   padding: clamp(22px, 3.4vw, 34px) clamp(18px, 3vw, 34px);
-  border: 1px solid var(--nv-line);
+  border: 1px solid var(--glass-border);
   border-radius: var(--nv-radius);
-  background: linear-gradient(
-    150deg,
-    var(--nv-hero-1),
-    var(--nv-hero-2) 70%,
-    var(--nv-hero-3)
-  );
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  background:
+    linear-gradient(
+      150deg,
+      var(--nv-hero-1),
+      var(--nv-hero-2) 70%,
+      var(--nv-hero-3)
+    ),
+    var(--surface);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 26px 58px -38px rgba(35, 28, 46, 0.42);
   backdrop-filter: var(--nv-blur);
+  -webkit-backdrop-filter: var(--nv-blur);
   text-align: center;
 }
 
@@ -477,7 +525,7 @@
 .nv-cats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: 14px;
+  gap: var(--nv-space-grid);
 }
 
 .nv-cats--three {
@@ -704,6 +752,96 @@
   margin-top: 18px;
 }
 
+/* ---------- موضوع‌های دسته‌بندی ---------- */
+
+.nv-topic {
+  display: flex;
+  padding: 15px 18px;
+  border: 1px solid var(--nv-line);
+  border-radius: 18px;
+  background: var(--nv-glass);
+  backdrop-filter: var(--nv-blur);
+}
+
+/* ---------- پرسش‌های رایج ---------- */
+
+.nv-faq {
+  display: grid;
+  gap: 10px;
+  max-width: 780px;
+  margin-inline: auto;
+}
+
+.nv-faq__item {
+  overflow: hidden;
+  border: 1px solid var(--nv-line);
+  border-radius: 18px;
+  background: var(--nv-glass);
+  backdrop-filter: var(--nv-blur);
+}
+
+.nv-faq__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 18px;
+  color: var(--foreground);
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.9;
+  cursor: pointer;
+  list-style: none;
+}
+
+.nv-faq__q::-webkit-details-marker {
+  display: none;
+}
+
+.nv-faq__q::after {
+  content: "+";
+  flex: 0 0 auto;
+  color: var(--nv-accent);
+  font-size: 1.05rem;
+  font-weight: 700;
+  transition: transform 0.25s ease;
+}
+
+.nv-faq__item[open] .nv-faq__q::after {
+  transform: rotate(45deg);
+}
+
+.nv-faq__q:focus-visible {
+  outline: 2px solid var(--nv-accent);
+  outline-offset: -3px;
+}
+
+.nv-faq__a {
+  padding: 0 18px 16px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 2.1;
+}
+
+/* ---------- بازگشت و جمله‌ی تکمیلی ---------- */
+
+.nv-back {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: clamp(20px, 3vw, 30px);
+}
+
+.nv-section-quote {
+  max-width: 620px;
+  margin: clamp(20px, 3vw, 28px) auto 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 2.1;
+  text-align: center;
+}
+
 /* ---------- یادداشت ---------- */
 
 .nv-note {
@@ -921,7 +1059,7 @@
 }
 
 .nv-trail {
-  margin-top: clamp(40px, 6vw, 64px);
+  margin-top: var(--nv-space-section);
 }
 
 .nv-trail__title {
@@ -934,7 +1072,7 @@
 .nv-trail__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
-  gap: 12px;
+  gap: var(--nv-space-grid);
 }
 
 .nv-trail__item {
@@ -2666,44 +2804,64 @@
    ===================================================================== */
 
 .nv-page {
-  overflow: clip;
-  padding-bottom: 4px;
+  padding-bottom: 8px;
 }
 
+/*
+  لایه‌ی جوی صفحه: دقیقاً داخل کادر صفحه می‌ماند، گوشه‌هایش گرد است و
+  با ماسک محو می‌شود؛ بنابراین هیچ مستطیل رنگی پشت گوشه‌ی کارت‌ها و
+  هیروهای گرد بیرون نمی‌زند.
+*/
 .nv-page::before {
   content: "";
   position: absolute;
-  inset: -90px -160px 0;
+  inset: 0;
   z-index: -2;
+  border-radius: clamp(24px, 3vw, 36px);
   pointer-events: none;
   background:
     radial-gradient(
-      ellipse 60% 45% at 78% 2%,
+      ellipse 62% 44% at 78% 0%,
       var(--nv-accent-soft),
       transparent 70%
     ),
     radial-gradient(
-      ellipse 55% 40% at 12% 32%,
+      ellipse 56% 38% at 12% 18%,
       var(--nv-hero-3),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 50% 34% at 50% 100%,
+      var(--nv-hero-2),
       transparent 72%
     );
   opacity: 0.85;
+  -webkit-mask-image: radial-gradient(
+    ellipse 100% 88% at 50% 0%,
+    #000 0%,
+    transparent 82%
+  );
+  mask-image: radial-gradient(
+    ellipse 100% 88% at 50% 0%,
+    #000 0%,
+    transparent 82%
+  );
 }
 
 .nv-page::after {
   content: "";
   position: absolute;
-  inset: 0 -160px 0;
+  inset: 0;
   z-index: -1;
+  border-radius: clamp(24px, 3vw, 36px);
   pointer-events: none;
-  opacity: 0.5;
   background-image: radial-gradient(
     currentColor 0.7px,
     transparent 0.8px
   );
   background-size: 34px 34px;
   color: var(--nv-accent);
-  opacity: 0.16;
+  opacity: 0.12;
   mask-image: linear-gradient(
     180deg,
     #000 0%,
@@ -2712,81 +2870,9 @@
   );
 }
 
-/* تقویم: آسمان و ستاره‌ها */
-.nv-page--calendar::before {
-  background:
-    radial-gradient(
-      ellipse 55% 42% at 82% 0%,
-      rgba(201, 164, 92, 0.26),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 60% 45% at 10% 18%,
-      rgba(108, 90, 148, 0.22),
-      transparent 72%
-    );
-}
-
-.nv-page--calendar::after {
-  background-image:
-    radial-gradient(circle at 18% 22%, currentColor 1px, transparent 1.6px),
-    radial-gradient(circle at 62% 8%, currentColor 0.8px, transparent 1.4px),
-    radial-gradient(circle at 88% 34%, currentColor 1.2px, transparent 1.8px),
-    radial-gradient(circle at 38% 52%, currentColor 0.7px, transparent 1.2px);
-  background-size:
-    220px 220px,
-    280px 280px,
-    340px 340px,
-    180px 180px;
-  mask-image: linear-gradient(
-    180deg,
-    #000 0%,
-    rgba(0, 0, 0, 0.5) 18%,
-    transparent 42%
-  );
-  opacity: 0.55;
-}
-
-/* آشپزی: بافت گرم و طبیعی */
-.nv-page--cooking::before {
-  background:
-    radial-gradient(
-      ellipse 50% 38% at 84% 0%,
-      rgba(224, 160, 92, 0.3),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 55% 42% at 8% 24%,
-      rgba(150, 156, 94, 0.2),
-      transparent 72%
-    );
-}
-
-.nv-page--cooking::after {
-  background-image:
-    radial-gradient(circle at 24% 18%, currentColor 1.1px, transparent 1.7px),
-    radial-gradient(circle at 70% 40%, currentColor 0.9px, transparent 1.5px);
-  background-size:
-    160px 160px,
-    240px 240px;
-  opacity: 0.2;
-}
-
-/* روان‌شناسی: هاله‌های آرام و ارگانیک */
-.nv-page--psychology::before {
-  background:
-    radial-gradient(
-      ellipse 58% 46% at 50% -6%,
-      rgba(126, 176, 160, 0.22),
-      transparent 72%
-    ),
-    radial-gradient(
-      ellipse 48% 36% at 90% 20%,
-      rgba(142, 156, 198, 0.2),
-      transparent 74%
-    );
-}
-
+/* بخش‌های هدف فقط همان هاله‌ی هماهنگ را دارند؛ بدون بافت یا لکه‌ی رنگی اضافه */
+.nv-page--calendar::after,
+.nv-page--cooking::after,
 .nv-page--psychology::after {
   display: none;
 }
@@ -2854,7 +2940,7 @@
 .nv-card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
-  gap: 16px;
+  gap: var(--nv-space-grid);
 }
 
 .nv-media-card {
@@ -3108,12 +3194,9 @@
 }
 
 @media (max-width: 767px) {
-  .nv-page::before {
-    inset-inline: -60px;
-  }
-
+  .nv-page::before,
   .nv-page::after {
-    inset-inline: -60px;
+    inset: 0;
   }
 
   .nv-hero {
@@ -3277,4 +3360,705 @@
     #000 0%,
     transparent 70%
   );
+}
+
+/* =====================================================================
+   بخش تحریریه‌ای تقویم — هم‌خانواده با پنل‌های روان‌شناسی
+   ===================================================================== */
+
+.nv-page--calendar .nv-cal-guide {
+  margin-top: var(--nv-space-section);
+  scroll-margin-top: 100px;
+}
+
+.nv-cal-guide__grid {
+  display: grid;
+  gap: var(--nv-space-grid);
+}
+
+@media (min-width: 820px) {
+  .nv-cal-guide__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.nv-editorial {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(20px, 2.6vw, 28px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.3) 0%,
+      rgba(255, 255, 255, 0) 46%
+    ),
+    color-mix(in srgb, var(--glass-bg) 92%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    0 26px 52px -38px rgba(35, 28, 46, 0.48);
+  backdrop-filter: var(--nv-blur);
+  -webkit-backdrop-filter: var(--nv-blur);
+}
+
+.dark .nv-editorial {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.07) 0%,
+      rgba(255, 255, 255, 0) 46%
+    ),
+    color-mix(in srgb, var(--glass-bg) 94%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 26px 52px -36px rgba(0, 0, 0, 0.7);
+}
+
+.nv-editorial::before {
+  content: "";
+  position: absolute;
+  inset-block: 16px;
+  inset-inline-start: 0;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    var(--nv-accent),
+    color-mix(in srgb, var(--nv-accent) 15%, transparent)
+  );
+  opacity: 0.75;
+}
+
+.nv-editorial--wide {
+  margin-top: var(--nv-space-grid);
+}
+
+.nv-editorial__head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 12px;
+}
+
+.nv-editorial__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 22%, var(--glass-border));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--nv-accent-soft) 80%, transparent);
+  color: var(--nv-accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.dark .nv-editorial__icon {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.nv-editorial h3 {
+  margin: 0;
+  color: var(--foreground);
+  font-size: clamp(1rem, 1.8vw, 1.12rem);
+  font-weight: 800;
+  line-height: 1.85;
+  text-wrap: balance;
+}
+
+.nv-editorial p {
+  margin: 0;
+  color: color-mix(in srgb, var(--foreground) 80%, var(--muted));
+  font-size: 0.92rem;
+  line-height: 2.2;
+}
+
+.nv-editorial p + p {
+  margin-top: 10px;
+}
+
+.nv-cal-steps {
+  display: grid;
+  gap: 10px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: cal-step;
+}
+
+.nv-cal-steps li {
+  counter-increment: cal-step;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: start;
+  gap: 11px;
+  padding: 11px 13px;
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 15%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 48%, transparent);
+  color: color-mix(in srgb, var(--foreground) 86%, var(--muted));
+  font-size: 0.86rem;
+  line-height: 2.05;
+}
+
+.dark .nv-cal-steps li {
+  background: color-mix(in srgb, var(--surface) 44%, transparent);
+}
+
+.nv-cal-steps li::before {
+  content: counter(cal-step, persian);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-top: 0.3em;
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 26%, transparent);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--nv-accent) 12%, transparent);
+  color: var(--nv-accent);
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.nv-page--calendar .nv-cal-table-panel .nv-table-wrap {
+  margin-top: 14px;
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 14%, var(--glass-border));
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 52%, transparent);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.nv-page--calendar .nv-cal-table-panel .nv-table {
+  font-size: 0.82rem;
+}
+
+.nv-page--calendar .nv-cal-table-panel .nv-table caption {
+  padding: 13px 16px 6px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.nv-page--calendar .nv-cal-table-panel .nv-table th,
+.nv-page--calendar .nv-cal-table-panel .nv-table td {
+  padding: 12px 16px;
+}
+
+.nv-page--calendar .nv-cal-table-panel .nv-table thead th {
+  border-bottom: 1px solid color-mix(in srgb, var(--nv-accent) 18%, transparent);
+  background: color-mix(in srgb, var(--nv-accent-soft) 55%, transparent);
+}
+
+.nv-page--calendar .nv-cal-table-panel .nv-table tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--surface) 32%, transparent);
+}
+
+.nv-page--calendar .nv-note {
+  margin-block: var(--nv-space-grid);
+  padding: 20px 22px;
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 20%, var(--glass-border));
+  border-inline-start: 3px solid var(--nv-accent);
+  border-radius: 20px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0) 48%
+    ),
+    color-mix(in srgb, var(--glass-bg) 92%, transparent);
+}
+
+.dark .nv-page--calendar .nv-note {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0) 48%
+    ),
+    color-mix(in srgb, var(--glass-bg) 94%, transparent);
+}
+
+.nv-page--calendar .nv-note__title {
+  font-size: 0.88rem;
+}
+
+.nv-page--calendar .nv-note__body p {
+  font-size: 0.88rem;
+  line-height: 2.15;
+}
+
+@media (max-width: 640px) {
+  .nv-editorial {
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  .nv-editorial--wide {
+    margin-top: 16px;
+  }
+
+  .nv-cal-steps li {
+    grid-template-columns: 25px minmax(0, 1fr);
+    gap: 9px;
+    padding: 10px 11px;
+  }
+
+  .nv-cal-steps li::before {
+    width: 25px;
+    height: 25px;
+  }
+
+  .nv-page--calendar .nv-cal-table-panel .nv-table th,
+  .nv-page--calendar .nv-cal-table-panel .nv-table td {
+    padding: 10px 12px;
+  }
+}
+
+/* =====================================================================
+   آشپزی — همان زبان شیشه‌ای، با لهجه‌ی گرم و کنترل‌شده
+   ===================================================================== */
+
+.nv-page--cooking .nv-block {
+  scroll-margin-top: 96px;
+}
+
+.nv-page--cooking .nv-cats {
+  gap: var(--nv-space-grid);
+}
+
+.nv-page--cooking .nv-cat {
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  background:
+    linear-gradient(
+      165deg,
+      rgba(255, 255, 255, 0.36) 0%,
+      rgba(255, 255, 255, 0) 52%
+    ),
+    color-mix(in srgb, var(--glass-bg) 92%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 24px 50px -38px rgba(35, 28, 46, 0.45);
+  backdrop-filter: var(--nv-blur);
+  -webkit-backdrop-filter: var(--nv-blur);
+}
+
+.dark .nv-page--cooking .nv-cat {
+  background:
+    linear-gradient(
+      165deg,
+      rgba(255, 255, 255, 0.07) 0%,
+      rgba(255, 255, 255, 0) 52%
+    ),
+    color-mix(in srgb, var(--glass-bg) 94%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 24px 50px -36px rgba(0, 0, 0, 0.7);
+}
+
+.nv-page--cooking .nv-cat:hover {
+  border-color: color-mix(in srgb, var(--nv-accent) 38%, var(--glass-border));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 32px 58px -34px rgba(35, 28, 46, 0.48);
+}
+
+.nv-page--cooking .nv-cat__icon {
+  width: 44px;
+  height: 44px;
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 22%, var(--glass-border));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--nv-accent-soft) 85%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.nv-page--cooking .nv-cat__index {
+  top: 18px;
+  inset-inline-end: 18px;
+  padding: 3px 9px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  font-size: 0.64rem;
+  opacity: 0.85;
+}
+
+.nv-page--cooking .nv-cat__title {
+  font-size: 1.02rem;
+  line-height: 1.85;
+}
+
+.nv-page--cooking .nv-cat__text {
+  font-size: 0.84rem;
+  line-height: 2;
+}
+
+.nv-page--cooking .nv-cat__foot {
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--nv-accent) 14%, transparent);
+}
+
+.nv-page--cooking .nv-media-card {
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  background:
+    linear-gradient(
+      170deg,
+      rgba(255, 255, 255, 0.32) 0%,
+      rgba(255, 255, 255, 0) 50%
+    ),
+    color-mix(in srgb, var(--glass-bg) 92%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 24px 50px -38px rgba(35, 28, 46, 0.45);
+  backdrop-filter: var(--nv-blur);
+  -webkit-backdrop-filter: var(--nv-blur);
+}
+
+.dark .nv-page--cooking .nv-media-card {
+  background:
+    linear-gradient(
+      170deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0) 50%
+    ),
+    color-mix(in srgb, var(--glass-bg) 94%, transparent);
+}
+
+.nv-page--cooking .nv-media-card:hover {
+  border-color: color-mix(in srgb, var(--nv-accent) 38%, var(--glass-border));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    0 32px 58px -34px rgba(35, 28, 46, 0.48);
+}
+
+.nv-page--cooking .nv-media-card__media {
+  aspect-ratio: 4 / 3;
+}
+
+.nv-page--cooking .nv-media-card__kind {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  color: var(--nv-accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+}
+
+.dark .nv-page--cooking .nv-media-card__kind {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.nv-page--cooking .nv-media-card__body {
+  gap: 8px;
+  padding: 18px 18px 17px;
+}
+
+.nv-page--cooking .nv-media-card__title {
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+.nv-page--cooking .nv-feature {
+  margin-block: var(--nv-space-section);
+  border: 1px solid var(--glass-border);
+  border-radius: 28px;
+  background:
+    linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.3) 0%,
+      rgba(255, 255, 255, 0) 52%
+    ),
+    color-mix(in srgb, var(--glass-bg) 92%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 28px 58px -38px rgba(35, 28, 46, 0.46);
+  backdrop-filter: var(--nv-blur);
+  -webkit-backdrop-filter: var(--nv-blur);
+}
+
+.dark .nv-page--cooking .nv-feature {
+  background:
+    linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0) 52%
+    ),
+    color-mix(in srgb, var(--glass-bg) 94%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 28px 58px -36px rgba(0, 0, 0, 0.7);
+}
+
+.nv-page--cooking .nv-feature__body {
+  gap: 12px;
+}
+
+.nv-page--cooking .nv-feature__title {
+  line-height: 1.85;
+}
+
+.nv-page--cooking .nv-feature__text {
+  font-size: 0.88rem;
+  line-height: 2.15;
+}
+
+.nv-page--cooking .nv-note {
+  margin-block: var(--nv-space-grid);
+  padding: 20px 22px;
+  border: 1px solid color-mix(in srgb, var(--nv-accent) 20%, var(--glass-border));
+  border-inline-start: 3px solid var(--nv-accent);
+  border-radius: 20px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.26) 0%,
+      rgba(255, 255, 255, 0) 48%
+    ),
+    color-mix(in srgb, var(--glass-bg) 92%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 22px 46px -38px rgba(35, 28, 46, 0.45);
+}
+
+.dark .nv-page--cooking .nv-note {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0) 48%
+    ),
+    color-mix(in srgb, var(--glass-bg) 94%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 22px 46px -36px rgba(0, 0, 0, 0.7);
+}
+
+.nv-page--cooking .nv-note__body p {
+  font-size: 0.88rem;
+  line-height: 2.15;
+}
+
+.nv-page--cooking .nv-trail__item {
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  background:
+    linear-gradient(
+      165deg,
+      rgba(255, 255, 255, 0.26) 0%,
+      rgba(255, 255, 255, 0) 52%
+    ),
+    color-mix(in srgb, var(--glass-bg) 90%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 20px 44px -36px rgba(35, 28, 46, 0.42);
+  backdrop-filter: var(--nv-blur);
+  -webkit-backdrop-filter: var(--nv-blur);
+}
+
+.dark .nv-page--cooking .nv-trail__item {
+  background:
+    linear-gradient(
+      165deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0) 52%
+    ),
+    color-mix(in srgb, var(--glass-bg) 92%, transparent);
+}
+
+/* صفحه‌های دستور پخت و مقاله‌ی آشپزی */
+.nv-page--cooking .nv-article,
+.nv-page--cooking .nv-recipe {
+  max-width: 880px;
+}
+
+.nv-page--cooking .nv-article__head,
+.nv-page--cooking .nv-recipe__head {
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.nv-page--cooking .nv-article__media,
+.nv-page--cooking .nv-recipe__media {
+  margin-bottom: 24px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: 26px;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 34px 64px -40px rgba(35, 28, 46, 0.5);
+}
+
+.dark .nv-page--cooking .nv-article__media,
+.dark .nv-page--cooking .nv-recipe__media {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 34px 64px -38px rgba(0, 0, 0, 0.75);
+}
+
+.nv-page--cooking .nv-recipe__intro {
+  padding: 18px 20px;
+  border: 1px solid var(--glass-border);
+  border-inline-start: 3px solid var(--nv-accent);
+  border-radius: 20px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.26) 0%,
+      rgba(255, 255, 255, 0) 48%
+    ),
+    color-mix(in srgb, var(--glass-bg) 92%, transparent);
+  font-size: 0.9rem;
+  line-height: 2.2;
+  backdrop-filter: var(--nv-blur);
+  -webkit-backdrop-filter: var(--nv-blur);
+}
+
+.dark .nv-page--cooking .nv-recipe__intro {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0) 48%
+    ),
+    color-mix(in srgb, var(--glass-bg) 94%, transparent);
+}
+
+.nv-page--cooking .nv-facts div {
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.nv-page--cooking .nv-ingredients,
+.nv-page--cooking .nv-steps,
+.nv-page--cooking .nv-recipe__tips,
+.nv-page--cooking .nv-nutrition {
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0) 46%
+    ),
+    color-mix(in srgb, var(--glass-bg) 92%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.46),
+    0 24px 50px -38px rgba(35, 28, 46, 0.44);
+  backdrop-filter: var(--nv-blur);
+  -webkit-backdrop-filter: var(--nv-blur);
+}
+
+.dark .nv-page--cooking .nv-ingredients,
+.dark .nv-page--cooking .nv-steps,
+.dark .nv-page--cooking .nv-recipe__tips,
+.dark .nv-page--cooking .nv-nutrition {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0) 46%
+    ),
+    color-mix(in srgb, var(--glass-bg) 94%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 24px 50px -36px rgba(0, 0, 0, 0.7);
+}
+
+.nv-page--cooking .nv-prose--article {
+  max-width: none;
+  margin-inline: 0;
+}
+
+.nv-page--cooking .nv-prose--article section {
+  padding: clamp(18px, 2.6vw, 26px);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0) 44%
+    ),
+    color-mix(in srgb, var(--glass-bg) 92%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.46),
+    0 24px 50px -38px rgba(35, 28, 46, 0.44);
+  backdrop-filter: var(--nv-blur);
+  -webkit-backdrop-filter: var(--nv-blur);
+}
+
+.dark .nv-page--cooking .nv-prose--article section {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0) 44%
+    ),
+    color-mix(in srgb, var(--glass-bg) 94%, transparent);
+}
+
+.nv-page--cooking .nv-prose--article section + section {
+  margin-top: var(--nv-space-grid);
+}
+
+.nv-page--cooking .nv-prose--article h2 {
+  position: relative;
+  margin-top: 0;
+  padding-inline-start: 16px;
+  color: var(--foreground);
+  font-size: clamp(1.1rem, 2vw, 1.32rem);
+  line-height: 1.8;
+}
+
+.nv-page--cooking .nv-prose--article h2::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.5em;
+  width: 4px;
+  height: 1em;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    var(--nv-accent),
+    color-mix(in srgb, var(--nv-accent) 25%, transparent)
+  );
+}
+
+.nv-page--cooking .nv-prose--article p {
+  color: color-mix(in srgb, var(--foreground) 84%, var(--muted));
+  font-size: 0.94rem;
+  line-height: 2.2;
+}
+
+@media (max-width: 640px) {
+  .nv-page--cooking .nv-feature {
+    border-radius: 22px;
+  }
+
+  .nv-page--cooking .nv-prose--article section {
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  .nv-page--cooking .nv-ingredients,
+  .nv-page--cooking .nv-steps,
+  .nv-page--cooking .nv-recipe__tips,
+  .nv-page--cooking .nv-nutrition {
+    border-radius: 20px;
+  }
 }

@@ -2,6 +2,7 @@
 
 import type { PointerEvent as ReactPointerEvent } from "react";
 import { useEffect, useRef } from "react";
+import { ArrowUpLeft } from "lucide-react";
 import {
   MotionConfig,
   motion,
@@ -272,7 +273,7 @@ function HowCard({
           <div className="how-card-bottom">
             <span>{step.detail}</span>
             <span className="how-card-arrow" aria-hidden="true">
-              ↙
+              <ArrowUpLeft size={15} strokeWidth={1.75} aria-hidden="true" />
             </span>
           </div>
         </div>

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { ATLAS_SYMBOLS } from "@/data/atlas";
 import {
   DREAM_PER_PAGE,
   dreamCategories,
@@ -10,6 +11,12 @@ import {
   symbolsByCategory,
   symbolsByLetter,
 } from "@/data/dream-library";
+import {
+  publishedPsychologyTests,
+  psychologyArticles,
+  psychologyCategories,
+  psychologyCategoryHref,
+} from "@/data/psychology";
 import { IS_LIVE, SITE_URL } from "@/lib/site";
 
 const FORTUNE_PATHS = [
@@ -28,6 +35,7 @@ const FORTUNE_PATHS = [
 ] as const;
 
 const CONTENT_PATHS = [
+  "/atlas",
   "/calendar",
   "/calendar/tabdil-tarikh",
   "/psychology",
@@ -98,6 +106,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}${path}`,
       changeFrequency: "monthly" as const,
       priority: 0.6,
+    })),
+    ...ATLAS_SYMBOLS.map((symbol) => ({
+      url: `${SITE_URL}/atlas/${symbol.category}/${symbol.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+    ...psychologyCategories.map((category) => ({
+      url: `${SITE_URL}${psychologyCategoryHref(category.slug)}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+    ...psychologyArticles.map((article) => ({
+      url: `${SITE_URL}/psychology/articles/${article.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+      ...(article.publishedAt || article.updatedAt
+        ? { lastModified: new Date(article.updatedAt ?? article.publishedAt!) }
+        : {}),
+    })),
+    ...publishedPsychologyTests().map((test) => ({
+      url: `${SITE_URL}/psychology/tests/${test.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
     })),
     ...dreamArchivePaths.map((path) => ({
       url: `${SITE_URL}${path}`,

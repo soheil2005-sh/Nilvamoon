@@ -5,6 +5,7 @@ import DateConverter from "@/components/calendar/DateConverter";
 import "@/components/calendar/calendar-polish.css";
 import JsonLd from "@/components/sections/JsonLd";
 import SectionHero from "@/components/sections/SectionHero";
+import SectionIcon from "@/components/sections/SectionIcon";
 import {
   SectionHeading,
   SectionNote,
@@ -79,27 +80,45 @@ export default function CalendarPage() {
         <div id="date-converter" className="nv-anchor" />
         <DateConverter />
 
-        <section id="calendar-guide" className="nv-prose">
+        <section id="calendar-guide" className="nv-cal-guide">
           <SectionHeading
             eyebrow="راهنمای کوتاه"
+            icon={<SectionIcon name="calendar" size={14} />}
             title="تقویم شمسی، قمری و میلادی چگونه کنار هم می‌آیند؟"
             lead="سه گاه‌شماری، سه ریتم متفاوت از شمردن روزها هستند. یک روزِ مشخص می‌تواند در هر سه، تاریخ متفاوتی داشته باشد."
           />
 
-          <h3>تقویم شمسی؛ تقویم رسمی ایران</h3>
-          <p>
-            تقویم هجری شمسی (جلالی) مبنای رسمی تاریخ در ایران است. سال آن با
-            اعتدال بهاری و نوروز آغاز می‌شود، شش ماه اول ۳۱ روز، پنج ماه بعد
-            ۳۰ روز و ماه اسفند در سال‌های کبیسه ۳۰ روز دارد. به همین دلیل
-            طول سال شمسی یا ۳۶۵ یا ۳۶۶ روز است.
-          </p>
+          <div className="nv-cal-guide__grid">
+            <article className="nv-editorial">
+              <header className="nv-editorial__head">
+                <span className="nv-editorial__icon" aria-hidden="true">
+                  <SectionIcon name="calendar" size={18} />
+                </span>
+                <h3>تقویم شمسی؛ تقویم رسمی ایران</h3>
+              </header>
+              <p>
+                تقویم هجری شمسی (جلالی) مبنای رسمی تاریخ در ایران است. سال آن
+                با اعتدال بهاری و نوروز آغاز می‌شود، شش ماه اول ۳۱ روز، پنج ماه
+                بعد ۳۰ روز و ماه اسفند در سال‌های کبیسه ۳۰ روز دارد. به همین
+                دلیل طول سال شمسی یا ۳۶۵ یا ۳۶۶ روز است.
+              </p>
+            </article>
 
-          <h3>تقویم هجری قمری؛ ماه‌های ماه‌محور</h3>
-          <p>
-            سال قمری حدود ۳۵۴ روز است و هر ماه با مشاهده‌ی هلال آغاز می‌شود.
-            چون طول سال قمری از سال شمسی کوتاه‌تر است، تاریخ قمری هر مناسبت
-            نسبت به تقویم شمسی هر سال حدود یازده روز جلو می‌افتد.
-          </p>
+            <article className="nv-editorial">
+              <header className="nv-editorial__head">
+                <span className="nv-editorial__icon" aria-hidden="true">
+                  <SectionIcon name="moon" size={18} />
+                </span>
+                <h3>تقویم هجری قمری؛ ماه‌های ماه‌محور</h3>
+              </header>
+              <p>
+                سال قمری حدود ۳۵۴ روز است و هر ماه با مشاهده‌ی هلال آغاز
+                می‌شود. چون طول سال قمری از سال شمسی کوتاه‌تر است، تاریخ قمری
+                هر مناسبت نسبت به تقویم شمسی هر سال حدود یازده روز جلو
+                می‌افتد.
+              </p>
+            </article>
+          </div>
 
           <SectionNote title="قرارداد محاسبه‌ی تاریخ قمری">
             <p>
@@ -112,75 +131,98 @@ export default function CalendarPage() {
             </p>
           </SectionNote>
 
-          <h3>تبدیل تاریخ مرحله‌به‌مرحله</h3>
-          <ol>
-            <li>تقویم مبدأ را انتخاب کن: شمسی، میلادی یا قمری.</li>
-            <li>سال، ماه و روز را وارد کن. تعداد روزهای هر ماه خودکار تنظیم می‌شود.</li>
-            <li>
-              نتیجه را در سه ردیف ببین؛ ردیف مبدأ با نشان «مبدأ» مشخص شده است.
-            </li>
-            <li>
-              با دکمه‌ی کپی، تاریخ کامل همان ردیف را برای پیام یا سند خود
-              بردار.
-            </li>
-          </ol>
+          <article className="nv-editorial nv-editorial--wide">
+            <header className="nv-editorial__head">
+              <span className="nv-editorial__icon" aria-hidden="true">
+                <SectionIcon name="clipboard" size={18} />
+              </span>
+              <h3>تبدیل تاریخ مرحله‌به‌مرحله</h3>
+            </header>
 
-          <h3>نمونه‌های واقعی</h3>
-          <p>
-            چند نمونه که با همین موتور محاسبه شده‌اند؛ می‌توانی آن‌ها را در
-            ابزار بالا هم امتحان کنی:
-          </p>
+            <ol className="nv-cal-steps">
+              <li>تقویم مبدأ را انتخاب کن: شمسی، میلادی یا قمری.</li>
+              <li>سال، ماه و روز را وارد کن. تعداد روزهای هر ماه خودکار تنظیم می‌شود.</li>
+              <li>
+                نتیجه را در سه ردیف ببین؛ ردیف مبدأ با نشان «مبدأ» مشخص شده است.
+              </li>
+              <li>
+                با دکمه‌ی کپی، تاریخ کامل همان ردیف را برای پیام یا سند خود
+                بردار.
+              </li>
+            </ol>
+          </article>
 
-          <div className="nv-table-wrap">
-            <table className="nv-table">
-              <caption>نمونه‌ی تبدیل تاریخ شمسی به میلادی</caption>
-              <thead>
-                <tr>
-                  <th scope="col">تاریخ شمسی</th>
-                  <th scope="col">تاریخ میلادی</th>
-                </tr>
-              </thead>
-              <tbody>
-                {examples.map((example) => {
-                  const [year, month, day] = example.jalali;
-                  const gregorian = jalaliToGregorian(year, month, day);
+          <article className="nv-editorial nv-editorial--wide nv-cal-table-panel">
+            <header className="nv-editorial__head">
+              <span className="nv-editorial__icon" aria-hidden="true">
+                <SectionIcon name="sparkles" size={18} />
+              </span>
+              <h3>نمونه‌های واقعی</h3>
+            </header>
+            <p>
+              چند نمونه که با همین موتور محاسبه شده‌اند؛ می‌توانی آن‌ها را در
+              ابزار بالا هم امتحان کنی:
+            </p>
 
-                  return (
-                    <tr key={example.label}>
-                      <th scope="row">{example.label}</th>
-                      <td>
-                        {faNumber(gregorian.day)} {faNumber(gregorian.month)}/
-                        {faNumber(gregorian.year)}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-
-          <h3>نام ماه‌ها در تقویم شمسی و قمری</h3>
-          <div className="nv-table-wrap">
-            <table className="nv-table">
-              <caption>نام ماه‌ها در تقویم شمسی و قمری</caption>
-              <thead>
-                <tr>
-                  <th scope="col">شماره</th>
-                  <th scope="col">شمسی</th>
-                  <th scope="col">قمری</th>
-                </tr>
-              </thead>
-              <tbody>
-                {JALALI_MONTHS.map((month, index) => (
-                  <tr key={month}>
-                    <td>{faNumber(index + 1)}</td>
-                    <th scope="row">{month}</th>
-                    <td>{HIJRI_MONTHS[index]}</td>
+            <div className="nv-table-wrap">
+              <table className="nv-table">
+                <caption>نمونه‌ی تبدیل تاریخ شمسی به میلادی</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">تاریخ شمسی</th>
+                    <th scope="col">تاریخ میلادی</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {examples.map((example) => {
+                    const [year, month, day] = example.jalali;
+                    const gregorian = jalaliToGregorian(year, month, day);
+
+                    return (
+                      <tr key={example.label}>
+                        <th scope="row">{example.label}</th>
+                        <td>
+                          {faNumber(gregorian.day)} {faNumber(gregorian.month)}/
+                          {faNumber(gregorian.year)}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article className="nv-editorial nv-editorial--wide nv-cal-table-panel">
+            <header className="nv-editorial__head">
+              <span className="nv-editorial__icon" aria-hidden="true">
+                <SectionIcon name="book" size={18} />
+              </span>
+              <h3>نام ماه‌ها در تقویم شمسی و قمری</h3>
+            </header>
+
+            <div className="nv-table-wrap">
+              <table className="nv-table">
+                <caption>نام ماه‌ها در تقویم شمسی و قمری</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">شماره</th>
+                    <th scope="col">شمسی</th>
+                    <th scope="col">قمری</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {JALALI_MONTHS.map((month, index) => (
+                    <tr key={month}>
+                      <td>{faNumber(index + 1)}</td>
+                      <th scope="row">{month}</th>
+                      <td>{HIJRI_MONTHS[index]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </article>
 
           <SectionNote title="دقت و محدوده‌ی پشتیبانی">
             <p>

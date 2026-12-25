@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import JsonLd from "@/components/sections/JsonLd";
-import { SectionNote, SectionTrail } from "@/components/sections/SectionParts";
+import { SectionTrail } from "@/components/sections/SectionParts";
 import FortunePageShell from "@/components/fortune/shared/FortunePageShell";
 import {
   getCookingCategory,
@@ -139,13 +139,6 @@ export default async function FoodArticlePage({ params }: PageProps) {
             ))}
           </div>
 
-          <SectionNote title="درباره‌ی این مطلب">
-            <p>
-              این مقاله آموزشی است و جای مشاوره‌ی پزشک یا متخصص تغذیه را
-              نمی‌گیرد. هیچ ماده‌ی غذایی در نیلوا‌مون به‌عنوان درمان بیماری
-              معرفی نمی‌شود.
-            </p>
-          </SectionNote>
         </article>
 
         {related.length > 0 && (

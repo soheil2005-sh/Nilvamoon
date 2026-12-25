@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="72%">
+      <stop offset="0%" stop-color="#1a3d66"/>
+      <stop offset="42%" stop-color="#0d2240"/>
+      <stop offset="100%" stop-color="#070e1a"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="50%" cy="48%" r="72%">
+      <stop offset="62%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#02060d" stop-opacity="0.72"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8e7b0"/>
+      <stop offset="28%" stop-color="#d4a24a"/>
+      <stop offset="52%" stop-color="#f3d48a"/>
+      <stop offset="78%" stop-color="#8d6424"/>
+      <stop offset="100%" stop-color="#e7c56e"/>
+    </linearGradient>
+    <linearGradient id="goldSoft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6e2a8"/>
+      <stop offset="100%" stop-color="#a67c32"/>
+    </linearGradient>
+    <radialGradient id="cobalt" cx="40%" cy="36%" r="72%">
+      <stop offset="0%" stop-color="#2f6fd0"/>
+      <stop offset="55%" stop-color="#163e86"/>
+      <stop offset="100%" stop-color="#0c2758"/>
+    </radialGradient>
+    <radialGradient id="turquoise" cx="42%" cy="38%" r="74%">
+      <stop offset="0%" stop-color="#bff6f2"/>
+      <stop offset="38%" stop-color="#3ec8c2"/>
+      <stop offset="100%" stop-color="#0e7f86"/>
+    </radialGradient>
+    <radialGradient id="ivory" cx="40%" cy="36%" r="75%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="70%" stop-color="#f4f7fb"/>
+      <stop offset="100%" stop-color="#d5dee8"/>
+    </radialGradient>
+    <radialGradient id="iris" cx="42%" cy="40%" r="75%">
+      <stop offset="0%" stop-color="#8ee7e4"/>
+      <stop offset="55%" stop-color="#1aa0b8"/>
+      <stop offset="100%" stop-color="#0b5f86"/>
+    </radialGradient>
+    <radialGradient id="pupil" cx="38%" cy="34%" r="72%">
+      <stop offset="0%" stop-color="#2a3344"/>
+      <stop offset="45%" stop-color="#0b0e14"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </radialGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#02060c" flood-opacity="0.45"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="n"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 0.18"/>
+      </feComponentTransfer>
+    </filter>
+    <radialGradient id="enamel" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1d4e96"/>
+      <stop offset="100%" stop-color="#0a2148"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="1200" fill="url(#bg)"/>
+  <rect width="1600" height="1200" filter="url(#grain)" opacity="0.35"/>
+  <rect width="1600" height="1200" fill="url(#vignette)"/>
+
+  <g transform="translate(800 612)" filter="url(#soft)">
+    <ellipse cx="0" cy="250" rx="230" ry="28" fill="#02060c" opacity="0.35"/>
+
+    <circle cx="0" cy="0" r="318" fill="none" stroke="url(#gold)" stroke-width="1.25" opacity="0.55"/>
+    <circle cx="0" cy="0" r="300" fill="none" stroke="#e7c56e" stroke-width="0.6" opacity="0.35"/>
+
+    <g stroke="url(#goldSoft)" fill="none" stroke-linecap="round" opacity="0.8">
+      <path d="M-250 -168c40-54 92-78 150-78" stroke-width="1.4"/>
+      <path d="M250 -168c-40-54-92-78-150-78" stroke-width="1.4"/>
+      <path d="M-262 40c-18 70 8 132 62 176" stroke-width="1.2"/>
+      <path d="M262 40c18 70-8 132-62 176" stroke-width="1.2"/>
+    </g>
+
+    <g fill="url(#gold)">
+      <ellipse cx="0" cy="-292" rx="16" ry="22"/>
+      <ellipse cx="0" cy="-332" rx="22" ry="28" fill="none" stroke="url(#gold)" stroke-width="7"/>
+      <rect x="-3.5" y="-314" width="7" height="28" rx="2"/>
+    </g>
+
+    <g fill="url(#enamel)" stroke="url(#gold)" stroke-width="2.2">
+      <path d="M0 -286 L18 -248 L0 -214 L-18 -248 Z"/>
+      <path d="M0 286 L18 248 L0 214 L-18 248 Z"/>
+      <path d="M-286 0 L-248 -18 L-214 0 L-248 18 Z"/>
+      <path d="M286 0 L248 -18 L214 0 L248 18 Z"/>
+    </g>
+
+    <circle r="252" fill="url(#gold)"/>
+    <circle r="236" fill="url(#cobalt)"/>
+    <g stroke="#e7c56e" stroke-width="1.1" opacity="0.7">
+      <path d="M0 -228 V-192"/>
+      <path d="M0 228 V192"/>
+      <path d="M-228 0 H-192"/>
+      <path d="M228 0 H192"/>
+      <path d="M-161 -161 L-136 -136"/>
+      <path d="M161 -161 L136 -136"/>
+      <path d="M-161 161 L-136 136"/>
+      <path d="M161 161 L136 136"/>
+    </g>
+    <circle r="186" fill="url(#turquoise)"/>
+    <circle r="124" fill="url(#ivory)"/>
+    <circle r="74" fill="url(#iris)"/>
+    <circle r="36" fill="url(#pupil)"/>
+    <circle cx="-10" cy="-12" r="8" fill="#ffffff" opacity="0.88"/>
+    <circle cx="8" cy="8" r="3" fill="#d7fbff" opacity="0.55"/>
+
+    <ellipse cx="-46" cy="-58" rx="78" ry="36" fill="#ffffff" opacity="0.16" transform="rotate(-28)"/>
+    <ellipse cx="70" cy="78" rx="50" ry="16" fill="#083048" opacity="0.12" transform="rotate(-28)"/>
+
+    <g fill="url(#gold)">
+      <circle cx="0" cy="-252" r="7"/>
+      <circle cx="178" cy="-178" r="5.5"/>
+      <circle cx="252" cy="0" r="7"/>
+      <circle cx="178" cy="178" r="5.5"/>
+      <circle cx="0" cy="252" r="7"/>
+      <circle cx="-178" cy="178" r="5.5"/>
+      <circle cx="-252" cy="0" r="7"/>
+      <circle cx="-178" cy="-178" r="5.5"/>
+    </g>
+  </g>
+</svg>

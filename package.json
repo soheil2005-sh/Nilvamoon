@@ -6,9 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:scoring": "node --import ./tests/register-loader.mjs --test tests/scoring.test.mjs"
   },
   "dependencies": {
+    "lucide-react": "^1.91.0",
     "motion": "^14.14.0",
     "next": "16.4.6",
     "react": "19.3.0",

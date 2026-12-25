@@ -1,27 +1,55 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 
+import AtlasSymbolCard from "@/components/atlas/AtlasSymbolCard";
 import FortunePageShell from "@/components/fortune/shared/FortunePageShell";
 import JsonLd from "@/components/sections/JsonLd";
-import SectionIcon from "@/components/sections/SectionIcon";
-import { SectionHeading } from "@/components/sections/SectionParts";
-import SectionHero from "@/components/sections/SectionHero";
+import { SectionHeading, SectionNote } from "@/components/sections/SectionParts";
 import {
-  dreamCategoryTitle,
-  dreamLetters,
-  dreamSymbolName,
-  dreamSymbols,
-  symbolsByLetter,
-} from "@/data/dream-library";
-import { ATLAS_CATEGORIES } from "@/data/symbol-atlas";
-import { faNumber } from "@/lib/calendar";
+  ATLAS_CATEGORIES,
+  ATLAS_DREAM_LIBRARY_CTA,
+  ATLAS_DREAM_LIBRARY_TEXT,
+  ATLAS_DREAM_LIBRARY_TITLE,
+  ATLAS_EYEBROW,
+  ATLAS_GUIDE,
+  ATLAS_INTRO,
+  ATLAS_PAGE_DESCRIPTION,
+  ATLAS_PAGE_TITLE,
+  getAtlasSymbolsByCategory,
+  type AtlasCategorySlug,
+} from "@/data/atlas";
 import { breadcrumbJsonLd, webPageJsonLd } from "@/lib/seo";
 
 import "./atlas.css";
 
-const TITLE = "اطلس نمادها؛ معنی نمادهای کهن، خواب و تاروت";
-const DESCRIPTION =
-  "اطلس نشانه‌های نیلوا‌مون؛ معنی نمادهای کهن و اسطوره‌ای، نمادهای خواب مثل آب و آینه، و نمادهای تاروت مثل ماه و خورشید.";
+const TITLE = ATLAS_PAGE_TITLE;
+const DESCRIPTION = ATLAS_PAGE_DESCRIPTION;
+
+const CATEGORY_GLYPHS: Record<AtlasCategorySlug, ReactNode> = {
+  dream: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M19.5 14.2A7.8 7.8 0 0 1 9.8 4.5a7.8 7.8 0 1 0 9.7 9.7Z" />
+      <path d="M17 5.5l.7 1.8 1.8.7-1.8.7L17 10.5l-.7-1.8-1.8-.7 1.8-.7.7-1.8Z" />
+    </svg>
+  ),
+  tarot: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="4" y="6" width="10" height="14" rx="2" />
+      <path d="M8.5 4.5h9A2.5 2.5 0 0 1 20 7v10.5" />
+      <path d="M9 11.5l1.2 2.2 2.3.3-1.7 1.6.4 2.3-2.2-1.1-2.2 1.1.4-2.3-1.7-1.6 2.3-.3L9 11.5Z" />
+    </svg>
+  ),
+  ancient: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3.5 9.2 12 4l8.5 5.2" />
+      <path d="M5.5 9.5v9.3M9.5 9.5v9.3M14.5 9.5v9.3M18.5 9.5v9.3" />
+      <path d="M3.5 20h17" />
+      <circle cx="12" cy="7.4" r="1.1" />
+    </svg>
+  ),
+};
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -33,18 +61,20 @@ export const metadata: Metadata = {
     url: "/atlas",
     locale: "fa_IR",
     type: "website",
+    images: [
+      {
+        url: "/images/atlas/atlas-dream-hero.webp",
+        alt: "چشم‌انداز رؤیایی دریاچه‌ای آرام در شب پرستاره برای اطلس نمادهای نیلوا‌مون",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/images/atlas/atlas-dream-hero.webp"],
   },
 };
-
-const ENTRY_MARKS = ["الف", "ب", "ج"] as const;
-
-/* فقط حرف‌هایی که نماد واقعی دارند، به ترتیب الفبای کتابخانه. */
-const LETTER_GROUPS = dreamLetters
-  .map((letter) => ({
-    letter,
-    symbols: symbolsByLetter(letter.letter),
-  }))
-  .filter((group) => group.symbols.length > 0);
 
 export default function AtlasPage() {
   return (
@@ -65,161 +95,128 @@ export default function AtlasPage() {
       />
 
       <div className="nv-page nv-page--atlas">
-        <SectionHero
-          tone="dream"
-          eyebrow="اطلس نشانه‌ها"
-          title="هر نشانه، داستان و روایتی برای کشف دارد"
-          lead="از نمادهای کهن و اسطوره‌ای تا تصویرهای خواب و کارت‌های تاروت؛ در این اطلس سه خانواده‌ی نماد کنار هم آمده‌اند و فهرست کامل نمادهای خواب هم با ترتیب الفبا در ادامه می‌آید."
-          meta={["سه خانواده‌ی نماد", `${faNumber(dreamSymbols.length)} نماد خواب`, "مرور الفبایی"]}
-          actions={[
-            { label: "کتابخانه‌ی نمادهای خواب", href: "/tabir-khab/library", primary: true },
-            { label: "تعبیر خواب با هوش مصنوعی", href: "/tabir-khab/ai" },
-          ]}
-        />
+        <header className="nv-atlas-hero" aria-labelledby="atlas-page-title">
+          <span className="nv-atlas-hero__orb nv-atlas-hero__orb--a" aria-hidden="true" />
+          <span className="nv-atlas-hero__orb nv-atlas-hero__orb--b" aria-hidden="true" />
 
-        <nav className="nv-atlas-tabs" aria-label="دسته‌بندی‌های اطلس">
+          <div className="nv-atlas-hero__inner">
+            <p className="nv-atlas-hero__eyebrow">
+              <span aria-hidden="true">✦</span>
+              {ATLAS_EYEBROW}
+              <span aria-hidden="true">✦</span>
+            </p>
+
+            <h1 id="atlas-page-title" className="nv-atlas-hero__title">
+              {ATLAS_PAGE_TITLE}
+            </h1>
+
+            <p className="nv-atlas-hero__lead">{ATLAS_INTRO}</p>
+
+            <div className="nv-atlas-hero__guide">
+              <strong>راهنمای استفاده</strong>
+              <p>{ATLAS_GUIDE}</p>
+            </div>
+          </div>
+        </header>
+
+        <nav className="nv-atlas-cats" aria-label="دسته‌بندی‌های اطلس">
           {ATLAS_CATEGORIES.map((category) => (
-            <a key={category.id} href={`#${category.id}`} className="nv-atlas-tab">
-              <span className="nv-atlas-tab__num" aria-hidden="true">
-                {category.number}
+            <Link
+              key={category.slug}
+              href={`#${category.slug}`}
+              className="nv-atlas-catcard"
+              data-category={category.slug}
+            >
+              <span className="nv-atlas-catcard__icon" aria-hidden="true">
+                {CATEGORY_GLYPHS[category.slug]}
               </span>
-              {category.tab}
-            </a>
+
+              <span className="nv-atlas-catcard__title">{category.title}</span>
+              <span className="nv-atlas-catcard__text">
+                {category.shortDescription}
+              </span>
+
+              <span className="nv-atlas-catcard__more">
+                دیدن این دسته
+                <span aria-hidden="true">←</span>
+              </span>
+            </Link>
           ))}
-          <a href="#dream-symbols" className="nv-atlas-tab nv-atlas-tab--all">
-            فهرست نمادهای خواب
-          </a>
         </nav>
 
-        {ATLAS_CATEGORIES.map((category) => (
-          <section
-            key={category.id}
-            id={category.id}
-            className="nv-atlas-block"
-            aria-labelledby={`atlas-${category.id}-title`}
-          >
-            <SectionHeading
-              eyebrow={`${category.number} — ${category.tab}`}
-              title={category.heading}
-              lead={category.summary}
-              id={`atlas-${category.id}-title`}
-            />
+        {ATLAS_CATEGORIES.map((category) => {
+          const symbols = getAtlasSymbolsByCategory(category.slug);
 
-            <p className="nv-atlas-era">{category.era}</p>
-
-            <ul className="nv-atlas-entries">
-              {category.entries.map((entry, index) => (
-                <li key={entry.name} className="nv-atlas-entry">
-                  <span className="nv-atlas-entry__mark" aria-hidden="true">
-                    {ENTRY_MARKS[index]}
-                  </span>
-                  <div>
-                    <h3 className="nv-atlas-entry__title">{entry.name}</h3>
-                    <p className="nv-atlas-entry__text">{entry.meaning}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-
-        <section
-          id="dream-symbols"
-          className="nv-atlas-block nv-atlas-symbols-block"
-          aria-labelledby="atlas-dream-symbols-title"
-        >
-          <SectionHeading
-            eyebrow="فهرست نمادهای خواب"
-            title="نماد خوابت را بر اساس حرف اول پیدا کن"
-            lead={`${faNumber(
-              dreamSymbols.length
-            )} نماد خواب در کتابخانه‌ی نیلوا‌مون ثبت شده است. حرف اول را انتخاب کن یا مستقیم روی نام نماد بزن تا صفحه‌ی کاملش را ببینی.`}
-            id="atlas-dream-symbols-title"
-          />
-
-          <nav className="nv-atlas-alpha" aria-label="حروف الفبای نمادهای خواب">
-            {LETTER_GROUPS.map(({ letter, symbols }) => (
-              <a
-                key={letter.slug}
-                href={`#atlas-letter-${letter.slug}`}
-                className="nv-atlas-alpha__link"
-                aria-label={`نمادهای خواب با حرف ${letter.letter}، ${faNumber(symbols.length)} نماد`}
-              >
-                <span className="nv-atlas-alpha__letter">{letter.letter}</span>
-                <span className="nv-atlas-alpha__count">{faNumber(symbols.length)}</span>
-              </a>
-            ))}
-          </nav>
-
-          {LETTER_GROUPS.map(({ letter, symbols }) => (
-            <div
-              key={letter.slug}
-              id={`atlas-letter-${letter.slug}`}
-              className="nv-atlas-letter"
+          return (
+            <section
+              key={category.slug}
+              id={category.slug}
+              className="nv-atlas-section"
+              data-category={category.slug}
+              aria-labelledby={`atlas-${category.slug}-title`}
             >
-              <div className="nv-atlas-letter__head">
-                <span className="nv-atlas-letter__badge" aria-hidden="true">
-                  {letter.letter}
-                </span>
-                <h3 className="nv-atlas-letter__title">
-                  حرف {letter.letter}
-                  <small>{faNumber(symbols.length)} نماد</small>
-                </h3>
-                <Link
-                  href={`/tabir-khab/library/letter/${letter.slug}`}
-                  className="nv-atlas-letter__archive"
-                >
-                  آرشیو این حرف
-                  <span aria-hidden="true">←</span>
-                </Link>
-              </div>
+              <SectionHeading
+                eyebrow={category.title}
+                title={category.heading}
+                lead={category.intro}
+                id={`atlas-${category.slug}-title`}
+              />
 
-              <ul className="nv-atlas-symbols">
+              <figure className="nv-atlas-banner">
+                <Image
+                  src={category.heroImage}
+                  alt={category.heroImageAlt}
+                  fill
+                  sizes="(max-width: 1200px) 94vw, 1120px"
+                  className="nv-atlas-banner__img"
+                />
+                <span className="nv-atlas-banner__veil" aria-hidden="true" />
+                <figcaption className="nv-atlas-banner__panel">
+                  <span className="nv-atlas-banner__mark" aria-hidden="true">
+                    ✦
+                  </span>
+                  <h3 className="nv-atlas-banner__title">{category.title}</h3>
+                </figcaption>
+              </figure>
+
+              <ul className="nv-atlas-grid">
                 {symbols.map((symbol) => (
                   <li key={symbol.slug}>
-                    <Link
-                      href={`/tabir-khab/library/symbol/${symbol.slug}`}
-                      className="nv-atlas-symbol"
-                    >
-                      <span className="nv-atlas-symbol__name">
-                        {dreamSymbolName(symbol)}
-                      </span>
-                      <span className="nv-atlas-symbol__cat">
-                        {dreamCategoryTitle(symbol.category)}
-                      </span>
-                    </Link>
+                    <AtlasSymbolCard symbol={symbol} />
                   </li>
                 ))}
               </ul>
-            </div>
-          ))}
-        </section>
 
-        <section className="nv-atlas-next" aria-label="مسیرهای مرتبط با نمادها">
-          <Link href="/tabir-khab/library" className="nv-atlas-next__link">
-            <span className="nv-atlas-next__icon" aria-hidden="true">
-              <SectionIcon name="book" size={22} />
-            </span>
-            <span>
-              <strong>کتابخانه‌ی نمادهای خواب</strong>
-              <small>نمادها را بر اساس حروف الفبا و موضوع مرور کن.</small>
-            </span>
-            <span className="nv-atlas-next__arrow" aria-hidden="true">
-              ←
-            </span>
-          </Link>
+              <div className="nv-atlas-section__note">
+                <SectionNote title={category.disclaimerTitle} tone="soft">
+                  <p>{category.disclaimer}</p>
+                </SectionNote>
+              </div>
+            </section>
+          );
+        })}
 
-          <Link href="/fal/tarot" className="nv-atlas-next__link">
-            <span className="nv-atlas-next__icon" aria-hidden="true">
-              <SectionIcon name="sparkles" size={22} />
-            </span>
-            <span>
-              <strong>فال تاروت</strong>
-              <small>نمادهای کارت‌ها را در یک تجربه‌ی کامل ببین.</small>
-            </span>
-            <span className="nv-atlas-next__arrow" aria-hidden="true">
-              ←
-            </span>
+        <section
+          id="dream-library"
+          className="nv-atlas-library"
+          aria-labelledby="atlas-library-title"
+        >
+          <div className="nv-atlas-library__body">
+            <p className="nv-atlas-library__eyebrow">
+              <span aria-hidden="true">✦</span>
+              کتابخانه‌ی تعبیر خواب
+            </p>
+            <h2 id="atlas-library-title" className="nv-atlas-library__title">
+              {ATLAS_DREAM_LIBRARY_TITLE}
+            </h2>
+            <p className="nv-atlas-library__text">
+              {ATLAS_DREAM_LIBRARY_TEXT}
+            </p>
+          </div>
+
+          <Link href="/tabir-khab/library" className="nv-atlas-library__cta">
+            {ATLAS_DREAM_LIBRARY_CTA}
+            <span aria-hidden="true">←</span>
           </Link>
         </section>
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 
 import {
   ISTIKHARA_DISCLAIMER,
@@ -9,25 +10,16 @@ import {
   type IstikharaEntry,
 } from "@/data/fortunes/istikhara";
 
-function OpenBookArt() {
+function QuranArt() {
   return (
-    <svg
-      viewBox="0 0 200 140"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="fe-vessel__art"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d="M100 36c-14-10-32-13-56-11v82c24-2 42 1 56 11 14-10 32-13 56-11V25c-24-2-42 1-56 11Z" />
-      <path d="M100 36v82" />
-      <path d="M60 48c10-1 18 1 24 5M60 64c10-1 18 1 24 5M60 80c10-1 18 1 24 5" opacity="0.5" />
-      <path d="M116 53c6-4 14-6 24-5M116 69c6-4 14-6 24-5M116 85c6-4 14-6 24-5" opacity="0.5" />
-      <path d="M100 20l3 6 6 3-6 3-3 6-3-6-6-3 6-3 3-6Z" />
-    </svg>
+    <Image
+      src="/images/istikhara/quran-istikhara-page.webp"
+      alt="قرآن گشوده بر رحل، در نور گرم و ملایم"
+      width={896}
+      height={660}
+      sizes="(max-width: 640px) 70vw, 240px"
+      className="fe-vessel__art fe-vessel__image"
+    />
   );
 }
 
@@ -69,7 +61,7 @@ export default function IstikharaResult() {
 
         <div className="fe-body">
           <div className="fe-vessel">
-            <OpenBookArt />
+            <QuranArt />
             <p className="fe-vessel__hint">
               {result
                 ? "آیه گشوده شد؛ با آرامش بخوان و تأمل کن."

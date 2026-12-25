@@ -156,6 +156,39 @@ export default function HafezFortune({ fontClassName }: HafezFortuneProps) {
 
             {hasDrawn ? "نیت تازه کردم، فال بگیر" : "نیت کردم، فال حافظ بگیر"}
           </button>
+
+          {/* راهنمای کوتاه: همیشه زیر دکمهٔ اصلی و کم‌رنگ‌تر از آن */}
+          <a
+            href="#hafez-howto-guide"
+            onClick={(event) => {
+              const target = document.getElementById("hafez-howto-guide");
+              if (!target) return;
+
+              event.preventDefault();
+
+              const prefersReducedMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)",
+              ).matches;
+
+              target.scrollIntoView({
+                behavior: prefersReducedMotion ? "auto" : "smooth",
+                block: "start",
+              });
+              window.history.replaceState(null, "", "#hafez-howto-guide");
+            }}
+            className="mt-3 inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full border px-5 py-1.5 text-[11px] font-semibold text-white/90 transition-colors duration-300 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+            style={{
+              borderColor: "rgba(255,255,255,0.32)",
+              background: "rgba(30,20,35,0.24)",
+              backdropFilter: "blur(14px)",
+              WebkitBackdropFilter: "blur(14px)",
+            }}
+          >
+            <span aria-hidden="true" className="text-[10px]" style={{ color: "#f0c46c" }}>
+              ✧
+            </span>
+            راهنما
+          </a>
         </div>
       </div>
 
