@@ -503,3 +503,104 @@ Runtime: `QUOTA_COOKIE_SECRET`; storage (`CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_D1
 4. **Optional**: verify the AI providers with real keys and network access from the host (the fallback chain compiles and runs, but no real model response was tested here).
 5. **Decision**: if the site will run on more than one app instance or serverless, move the in-memory rate limiter (15 req/min) to the existing D1/SQLite quota store. On a single Passenger instance it works as-is.
 6. **Review and commit** the changes when satisfied. This is done in the final phase; see Section 11. The rollback point tag `pre-production-cleanup-2026-12-26` points to the original clean commit; no destructive git command was used.
+
+---
+
+## 11. Final production preparation phase (2026-12-26)
+
+### 11.1 What changed in this final phase
+
+| File | Change |
+|---|---|
+| `src/lib/site.ts` | Indexing is now **disabled by default**. `IS_LIVE` is true only when `NEXT_PUBLIC_IS_LIVE=true` at build time in production; development and preview are always false. |
+| `src/app/robots.ts` | When indexing is off, `robots.txt` no longer uses `Disallow: /`; it allows `/`, disallows `/api/`, and omits `Sitemap`. When indexing is on, it adds `Host` and `Sitemap`. |
+| `server.js` (new, project root) | Minimal Passenger/cPanel startup wrapper. Loads `.next/standalone/server.js`, binds `127.0.0.1`, and does not set a port. |
+| `scripts/prepare-deploy.mjs` (new) | Cross-platform deploy preparation: builds the app, copies `public` into `.next/standalone`, copies `.next/static` into `.next/standalone/.next/static`, checks startup files, and reports package size. Does not delete source files or upload anything. |
+| `package.json` | Added script `"prepare:deploy": "node scripts/prepare-deploy.mjs"`. No dependency or version changes. |
+| `.env.example` (new) | Grouped variable names and safe placeholders only: website/SEO, AI providers, Cloudflare Workers AI, Cloudflare D1, quota/security, optional SQLite, other runtime settings, test-only base URL overrides. |
+| `.gitignore` | Keeps `.env*` ignored, with an exception for `.env.example`. |
+| `DEPLOYMENT-GUIDE.md` (new) | Persian deployment guide for the website owner: Node version, app root, startup file, env vars, Linux build, upload lists, install, restart, domain/SSL, checks, troubleshooting, cPanel logs, updates, Git rollback, indexing activation. |
+| `production-readiness-report.md` | Updated earlier SEO/hosting statements and added this final section. |
+
+No routes, pages, content, scoring formulas, AI fallback order, D1 integration, styles, animations, or dependencies were changed in this phase.
+
+### 11.2 Verification results (final)
+
+**Environment:** Windows 11 (Git Bash), Node.js **v26.14.0**, npm 11.21.3; Next.js 16.4.6, React 19.3.0. Linux and Node 22/24 were not available and were **not physically tested**.
+
+| Check | Command | Result |
+|---|---|---|
+| ESLint | `npm run lint` | Exit 0, **0 errors, 0 warnings** |
+| TypeScript | `npx tsc --noEmit` | Exit 0 |
+| Scoring tests | `npm run test:scoring` | **14/14 pass**, exit 0 (Node 26.14.0; single `DEP0205` warning from existing loader) |
+| Production build + package | `npm run prepare:deploy` | Exit 0; **269/269 static pages**; route table unchanged (94 rows) |
+| Final deployment package | `.next/standalone` after script | **140.58 MiB (147,410,331 bytes)**; live-mode build was 140.67 MiB (147,506,914 bytes) |
+| Asset verification script | Node script | 285 public files; **259/259 `.webp` files are real WebP**; tarot **78/78**; dream symbols **101/101** with 0 missing and 0 unclaimed; **197 local references, 0 missing**; required assets present |
+| SEO/quota module checks | Node script | **16/16 pass** (8 `IS_LIVE` matrix cases + 8 quota/secret/cookie checks) |
+
+**Asset notes:** The 24 non-WebP images in `public/` are intentional JPGs plus `og-image.jpg`. One pre-existing file, `public/images/experiences/love.jpg` (619,721 B), is PNG bytes with a `.jpg` extension. It renders correctly and the Next image optimizer accepts it. It was not changed in this task.
+
+**Indexing enabled** (temporary build with `NEXT_PUBLIC_IS_LIVE=true`, tested on the standalone server, then overwritten by the final default build):
+- `/`, `/fal/hafez`, `/psychology/tests/dass-42`, `/atlas/dream/water`: `<meta name="robots" content="index, follow">`.
+- Canonical and Open Graph URLs use `https://nilvamoon.ir` (e.g. canonical `https://nilvamoon.ir/fal/hafez`; image `https://nilvamoon.ir/og-image.jpg`).
+- `robots.txt`: `Allow: /`, `Disallow: /api/`, `Host: https://nilvamoon.ir`, `Sitemap: https://nilvamoon.ir/sitemap.xml`.
+- `sitemap.xml`: **220 URLs**, all `https://nilvamoon.ir`, **0** `/api/` URLs.
+
+**Indexing disabled** (final default build, `NEXT_PUBLIC_IS_LIVE` unset):
+- `/`, `/fal/tarot`, `/atlas/dream/water`, `/psychology/tests/gad-7`: `<meta name="robots" content="noindex, nofollow">`.
+- Canonical `https://nilvamoon.ir` and `og:url` / `og:image` still use the production domain.
+- `robots.txt`: `User-Agent: *`, `Allow: /`, `Disallow: /api/`; **no** `Disallow: /` and no `Sitemap` line (crawlers can read the noindex directive).
+- `sitemap.xml`: valid XML with **0 URLs**.
+
+**Routes and runtime** (final standalone server started through the root `server.js` wrapper, `NODE_ENV=production`, port 3126 on loopback):
+- **200** for `/`, `/fal`, `/fal/hafez`, `/fal/tarot`, `/fal/coffee`, `/fal/candle`, `/fal/tea`, `/fal/love`, `/fal/daily`, `/fal/birth-month`, `/fal/istikhara`, `/tabir-khab`, `/tabir-khab/ai`, `/tabir-khab/library`, `/tabir-khab/library/symbol/ab`, `/psychology`, `/psychology/articles/afsordegi`, `/psychology/tests`, `/psychology/tests/dass-42`, `/psychology/tests/gad-7`, `/psychology/tests/cesd-20`, `/atlas`, `/atlas/dream/water`, `/atlas/dream/snake`, `/atlas/ancient/sun`, `/atlas/tarot/sun`, `/cooking`, `/cooking/iranian`, `/calendar`, `/ai`, `/magazine`, `/experiences`.
+- `/calendar/tabdil-tarikh` → **308** redirect to `/calendar#date-converter` (existing intended behaviour).
+- `/no-such-page-final2` → **404**; `/atlas/dream/not-real-final2` → **404**.
+- `/og-image.jpg` → 200 `image/jpeg`, 63,446 B; `/fonts/IRANSansWeb.woff2` → 200 `font/woff2`; `/_next/image?url=%2Fimages%2Fdream-symbols%2Fwater.webp&w=640&q=75` → 200 `image/webp`; `/favicon.ico` → 200 `image/x-icon`; `/robots.txt` → 200 `text/plain`; `/sitemap.xml` → 200 `application/xml`.
+
+**API and quota security over HTTP:**
+- Invalid input `{messages:[]}` → **400** `invalid_input`; malformed JSON → **400**.
+- No AI provider keys → **503** `not_configured`, listing environment variable names only.
+- No `QUOTA_COOKIE_SECRET` or a weak (14-character) secret, with a fake provider key set: `POST /api/tabir-khab` and `GET /api/tabir-khab/quota` → **503** `quota_unavailable`. Logs contained only the configuration reason, with **0** matches for the fake key value and **0** stack-trace lines.
+- Valid secret + local SQLite: `GET /quota` → **200** `{"enforced":true,"limit":2,"remaining":2}` and a `Set-Cookie: nv_uid=…; Path=/; Max-Age=34560000; HttpOnly; SameSite=Lax; Secure` header.
+- Valid cookie → same identity, no new cookie; tampered cookie → rejected, new identity and new cookie issued. Module test: 2 reservations allowed, 3rd returns `limit`.
+- Real AI provider inference was **not** tested (no valid keys or external provider calls). No mock data replaced real functionality.
+
+**Browser check** (packaged preview Chromium): homepage and `/psychology/tests/dass-42` loaded with **no console messages**; every homepage network request returned 200. A coordinate click on a test radio did not change the selection in this check, so the full interactive questionnaire flow was not re-verified in the browser (its scoring logic is unchanged and scoring tests pass).
+
+### 11.3 Remaining warnings and limitations
+
+- The rate limiter is still an in-memory `Map` (15 requests/minute per client key). It resets on restart and is not shared between processes. It is usable on one Passenger instance; move it to D1/SQLite if the site runs on multiple instances.
+- A user who clears cookies gets a new identity; the per-IP daily limit (20) is the only bound for that case. This is the existing design.
+- AI provider APIs and Cloudflare D1 may be unreachable or slow from Iranian shared hosting. If D1 is unreachable and local SQLite is not enabled, quota fails closed with 503 and AI chat is unavailable; the rest of the site continues to work. Enabling `QUOTA_SQLITE_PATH` + `QUOTA_SQLITE_ALLOW=1` gives a working single-instance quota store.
+- Linux, Node 22/24, and Passenger/LiteSpeed were not available. All runtime checks used Node 26.14.0 on Windows. Native modules such as `sharp` must be installed/built on Linux; do not upload a Windows build.
+- `scripts/prepare-deploy.mjs` uses `shell: true` on Windows only to run `npm.cmd`; Node prints a harmless `DEP0190` deprecation warning there.
+- The test run prints Node's `DEP0205` deprecation warning for `module.register()` in the existing test loader; tests pass.
+- The GAD-7 dedicated hero image is still optional; the page uses the existing `gad-7-card.webp`.
+- `public/images/experiences/love.jpg` is PNG data with a `.jpg` name (pre-existing). It renders and optimizes correctly. Not changed.
+- `.env.local` exists in the local workspace (ignored, not committed) and was not modified.
+
+### 11.4 Hosting assumptions (not confirmed with the hosting provider)
+
+- The host provides cPanel Node.js App (Passenger/LiteSpeed) with Node 22 or 24, a terminal or file manager, persistent disk (~150 MiB package plus build workspace), and environment variable settings.
+- Application root = the project folder; Passenger sets `PORT`; the root `server.js` wrapper is accepted as the startup file and binds to `127.0.0.1`.
+- cPanel supports AutoSSL / Let's Encrypt for `nilvamoon.ir` and exposes app logs.
+- DNS for `nilvamoon.ir` can point to the hosting IP. If an assumption is false, adjust according to the panel; do not change ports manually.
+
+### 11.5 Final launch checklist
+
+- [ ] Set cPanel runtime env: `NODE_ENV=production`, `QUOTA_COOKIE_SECRET` (at least 32 random characters), quota storage (D1 variables or `QUOTA_SQLITE_PATH` + `QUOTA_SQLITE_ALLOW=1`), and at least one AI provider key.
+- [ ] Upload source without `.env.local`, Windows `node_modules`, Windows `.next`, temp folders, or databases.
+- [ ] On the Linux host: `npm ci`, then `NEXT_PUBLIC_IS_LIVE=false NEXT_PUBLIC_SITE_URL=https://nilvamoon.ir npm run prepare:deploy`.
+- [ ] In cPanel: select Node 22/24, set application root to the project folder, set startup file to `server.js`, and restart the app.
+- [ ] Verify `https://nilvamoon.ir/` loads with `noindex, nofollow`; `robots.txt` has no `Disallow: /`; sitemap is empty; `/og-image.jpg` and fonts return 200; a missing page returns 404.
+- [ ] Connect `nilvamoon.ir` DNS and enable SSL; confirm HTTPS works.
+- [ ] Review the live site while indexing is off; check app logs (`[ai]`, `[quota]`) and cPanel errors.
+- [ ] After approval: `NEXT_PUBLIC_IS_LIVE=true NEXT_PUBLIC_SITE_URL=https://nilvamoon.ir npm run prepare:deploy`, restart, verify `index, follow`, the robots `Sitemap` line, and 220 sitemap URLs; submit the sitemap in Google Search Console.
+- [ ] Optional: add dedicated GAD-7 hero art; monitor memory and logs; move the rate limiter to shared storage for multiple instances.
+
+### 11.6 Commit record
+
+- **Main production commit:** `597462e2ea4b9e67c34030c42a6fac0eb4c15feb` (`Prepare NilvaMoon for production deployment`). It includes the earlier cleanup plus this final phase source, configuration, env example, wrapper, deploy script, Persian guide, and report before this addendum.
+- This Section 11 addendum is saved in a small follow-up commit whose parent is the main production commit.
+- Rollback tag preserved: `pre-production-cleanup-2026-12-26` → `3259b42`. Nothing was pushed to GitHub.

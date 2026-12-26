@@ -292,6 +292,8 @@ NEXT_PUBLIC_IS_LIVE=false NEXT_PUBLIC_SITE_URL=https://nilvamoon.ir npm run prep
 pre-production-cleanup-2026-12-26
 ```
 
+کامیت نسخه‌ی آماده‌ی تولید فعلی: `597462e2ea4b9e67c34030c42a6fac0eb4c15feb` (کوتاه: `597462e`).
+
 اگر پروژه روی هاست clone گیت است:
 
 ```bash
