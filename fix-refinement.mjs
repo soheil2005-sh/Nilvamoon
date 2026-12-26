@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, execSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { execSync as ex } from 'node:child_process';
 function read(p){return readFileSync(p,'utf8')}
 function write(p,t){writeFileSync(p,t,'utf8')}
@@ -11,7 +11,7 @@ must(criteriaMatch,'CRITERIA block not found in HEAD');
 let criteria = criteriaMatch[0];
 // add images to each criterion object
 criteria = criteria.replace(/description:\n\s*("[^"]*"),\n\s*\},/g,
- (m,desc,i)=>{
+ (m,desc)=>{
    const imgs=[
      '"/images/psychology/tests/tests-overview-source.webp"',
      '"/images/psychology/tests/tests-overview-scoring.webp"',

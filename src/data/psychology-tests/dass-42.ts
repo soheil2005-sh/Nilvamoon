@@ -64,7 +64,6 @@ export const DASS42_CONTENT = {
     "این آزمون ابزار خودارزیابی و غربالگری است و جایگزین تشخیص یا ارزیابی تخصصی روان‌شناس یا روان‌پزشک نیست.",
   timeReference: "هفت روز گذشته",
   estimatedMinutes: 8,
-  image: "/images/psychology/tests/dass-42.webp",
   imageAlt:
     "تصویرسازی پنج آدم که دست در دست هم در یک دایره ایستاده‌اند",
   scoringNote:

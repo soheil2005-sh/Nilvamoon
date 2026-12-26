@@ -228,7 +228,7 @@ function cleanParagraphs(paragraphs) {
   );
 }
 
-function cleanFaq(items, term) {
+function cleanFaq(items) {
   const seen = new Set();
   const out = [];
   for (const item of items || []) {
@@ -453,7 +453,7 @@ function parseFaqLines(lines) {
   return items;
 }
 
-function sectionTitleLooksLikeInterpreter(title, term) {
+function sectionTitleLooksLikeInterpreter(title) {
   const m = title.match(/^تعبیر خواب .+? (?:از دیدگاه|از نظر|به روایت) (.+)$/);
   if (!m) return null;
   const person = m[1].trim();
@@ -499,9 +499,7 @@ function parseMarkdownArticle(raw, { slugHint } = {}) {
 
   const sections = [];
   let classicalSubsections = [];
-  let classicalFlushed = false;
   let hasPsych = false;
-  let hasIntroSection = false;
   let pendingScenarios = null;
 
   const pushClassical = () => {
@@ -755,7 +753,7 @@ function ensureUniqueIds(sections) {
   }
 }
 
-function deriveTitleTail(seoTitle, term) {
+function deriveTitleTail(seoTitle) {
   if (seoTitle) {
     let t = seoTitle.replace(/^تعبیر خواب\s+/, "").trim();
     const sep = t.search(/[|؛:]/);
@@ -1071,7 +1069,7 @@ function splitConcatFaq(body, questions) {
   return items;
 }
 
-function buildBlobArticle({ slug, term, raw, title, seoStartMarker, generalMarker, interpMarker, interpreterNames, psychMarker, scenMarker, scenarioTitles, faqMarker, faqQuestions, conclusionMarker, sourcesMarker }) {
+function buildBlobArticle({ slug, raw, title, generalMarker, interpMarker, interpreterNames, psychMarker, scenMarker, scenarioTitles, faqMarker, faqQuestions, conclusionMarker, sourcesMarker }) {
   // Intro
   const afterSeo = raw.slice(0, raw.indexOf("اطلاعات سئو مقاله"));
   let introRaw = afterSeo.trim();
@@ -1330,26 +1328,6 @@ function mergeArticles(base, extra) {
 function cleanExistingArticle(article) {
   const clone = JSON.parse(JSON.stringify(article));
 
-  const cleanDeep = (value) => {
-    if (typeof value === "string") return cleanPersian(value);
-    if (Array.isArray(value)) {
-      return value
-        .map((v) => cleanDeep(v))
-        .filter((v) => {
-          if (typeof v === "string") return v.length > 0;
-          return v !== null && v !== undefined;
-        });
-    }
-    if (value && typeof value === "object") {
-      const out = {};
-      for (const [k, v] of Object.entries(value)) {
-        out[k] = cleanDeep(v);
-      }
-      return out;
-    }
-    return value;
-  };
-
   clone.intro = cleanParagraphs(String(clone.intro || "").split("\n")).join("\n");
   clone.excerpt = cleanPersian(clone.excerpt || "");
   clone.metaDescription = cleanPersian(clone.metaDescription || "");
@@ -1450,7 +1428,6 @@ async function main() {
   const kimiLineIdx = f2Lines.findIndex((l, i) => i > grokLineIdx && /^KIMI:\s*$/i.test(l));
 
   const parseMarkdownBundle = (lines, label) => {
-    const text = lines.join("\n");
     const h1Indices = [];
     lines.forEach((l, i) => {
       if (/^#\s+/.test(l)) h1Indices.push(i);

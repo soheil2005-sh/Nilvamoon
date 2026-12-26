@@ -55,15 +55,64 @@ type QuotaStore = {
 
 /* ---------------- امضای کوکی هویت ---------------- */
 
-function getSecret(): string {
-  const dedicated = process.env.QUOTA_COOKIE_SECRET;
-  if (dedicated && dedicated.length >= 16) return dedicated;
+/* راز فقط برای توسعه‌ی محلی؛ در تولید هرگز استفاده نمی‌شود. */
+const DEV_ONLY_SECRET = "nilvamoon-quota-local-development-only";
+const MIN_PRODUCTION_SECRET_LENGTH = 32;
 
-  /*
-    اگر راز اختصاصی تنظیم نشده باشد، از توکن سمت سرور کلادفلر استفاده
-    می‌شود که هیچ‌وقت به مرورگر نمی‌رسد. تنظیم QUOTA_COOKIE_SECRET بهتر است.
-  */
-  return `nilvamoon-quota:${process.env.CLOUDFLARE_API_TOKEN ?? "local-dev"}`;
+export type QuotaSecretStatus =
+  | { ok: true; secret: string }
+  | { ok: false; reason: "missing" | "weak" };
+
+/**
+ * وضعیت راز امضای کوکی سهمیه.
+ * - در تولید (NODE_ENV=production یا استقرار میزبان‌شده): QUOTA_COOKIE_SECRET
+ *   الزامی است و باید دست‌کم ۳۲ نویسه باشد.
+ * - در توسعه‌ی محلی: اگر راز اختصاصی (دست‌کم ۱۶ نویسه) نباشد، یک راز
+ *   ثابت و صرفاً محلی استفاده می‌شود تا کوکی‌ها بین درخواست‌ها معتبر بمانند.
+ */
+export function quotaSecretStatus(
+  env: NodeJS.ProcessEnv = process.env
+): QuotaSecretStatus {
+  const dedicated = env.QUOTA_COOKIE_SECRET?.trim() ?? "";
+  const production = isProductionRuntime(env);
+
+  if (production) {
+    if (!dedicated) return { ok: false, reason: "missing" };
+    if (dedicated.length < MIN_PRODUCTION_SECRET_LENGTH) {
+      return { ok: false, reason: "weak" };
+    }
+    return { ok: true, secret: dedicated };
+  }
+
+  if (dedicated.length >= 16) return { ok: true, secret: dedicated };
+  return { ok: true, secret: DEV_ONLY_SECRET };
+}
+
+/**
+ * اگر راز سهمیه در تولید درست تنظیم نشده باشد، پیام قابل‌نمایش (بدون هیچ
+ * مقدار محرمانه‌ای) برمی‌گرداند؛ وگرنه null.
+ */
+export function quotaConfigError(
+  env: NodeJS.ProcessEnv = process.env
+): string | null {
+  const status = quotaSecretStatus(env);
+
+  if (status.ok) return null;
+
+  return status.reason === "weak"
+    ? `QUOTA_COOKIE_SECRET is too short. Production requires at least ${MIN_PRODUCTION_SECRET_LENGTH} characters.`
+    : "QUOTA_COOKIE_SECRET is not set. Production requires it to sign quota cookies.";
+}
+
+function getSecret(): string {
+  const status = quotaSecretStatus();
+
+  if (!status.ok) {
+    /* هیچ‌وقت راز را لاگ نمی‌کنیم؛ فقط علت پیکربندی را می‌گوییم. */
+    throw new Error("quota cookie secret is not configured for production");
+  }
+
+  return status.secret;
 }
 
 function sign(payload: string): string {
@@ -500,6 +549,21 @@ export type QuotaContext = {
 /** هویت سرورساخته را برمی‌گرداند و در صورت نیاز کوکی تازه می‌سازد. */
 export function createQuotaContext(request: Request): QuotaContext {
   const kind = quotaStorageKind();
+
+  /*
+    بدون راز معتبر هیچ کوکی‌ای امضا نمی‌شود تا هویت قابل جعل نباشد؛
+    reserveQuota در تولید با همین وضعیت fail-closed پاسخ می‌دهد.
+  */
+  if (!quotaSecretStatus().ok) {
+    return {
+      enforced: false,
+      storage: kind,
+      identity: newIdentity(),
+      setCookie: null,
+      ipHash: null,
+    };
+  }
+
   const existing = readIdentity(request);
   const identity = existing ?? newIdentity();
 
@@ -533,9 +597,27 @@ export type ReserveQuotaResult =
 export async function reserveQuota(
   context: QuotaContext
 ): Promise<ReserveQuotaResult> {
-  const store = getStore();
   const now = Date.now();
   const production = isProductionRuntime();
+
+  /*
+    در تولید اگر راز امضای کوکی معتبر نباشد، هیچ مدلی صدا زده نمی‌شود تا
+    کاربر نتواند با جعل هویت، سهمیه را دور بزند.
+  */
+  if (production && !quotaSecretStatus().ok) {
+    return {
+      ok: false,
+      reason: "unavailable",
+      quota: {
+        enforced: false,
+        limit: QUOTA_LIMIT,
+        remaining: QUOTA_LIMIT,
+        resetAt: null,
+      },
+    };
+  }
+
+  const store = getStore();
 
   function notEnforced(label: string): ReserveQuotaResult {
     /*

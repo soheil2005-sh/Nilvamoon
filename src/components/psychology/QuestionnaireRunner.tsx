@@ -38,6 +38,21 @@ export type QuestionnaireRunnerProps<TResult> = {
  * تکمیلی اختیاری (اگر باشد) در نمره‌گذاری شرکت نمی‌کند و می‌توان بدون پاسخ
  * از آن گذشت.
  */
+/** نمایش نتیجه در یک جزء جدا تا ارجاع‌های داخلی در مسیر رندر خوانده نشوند. */
+function ResultView<TResult>({
+  renderResult,
+  result,
+  answers,
+  restart,
+}: {
+  renderResult: QuestionnaireRunnerProps<TResult>["renderResult"];
+  result: TResult;
+  answers: Answers;
+  restart: () => void;
+}) {
+  return <>{renderResult({ result, answers, restart })}</>;
+}
+
 export default function QuestionnaireRunner<TResult>({
   testKey,
   questions,
@@ -186,11 +201,10 @@ export default function QuestionnaireRunner<TResult>({
     }, AUTO_ADVANCE_DELAY);
   }
 
-  function confirm() {
+  function confirm(now: number) {
     if (!currentQuestion || result !== null) return;
 
-    // جلوگیری از ثبت دوباره با کلیک‌های سریع.
-    const now = Date.now();
+    // جلوگیری از ثبت دوباره با کلیک‌های سریع (زمان از خود رویداد کلیک می‌آید).
     if (now - lastAdvanceRef.current < 350) return;
     lastAdvanceRef.current = now;
 
@@ -208,10 +222,9 @@ export default function QuestionnaireRunner<TResult>({
     });
   }
 
-  function skipOptional() {
+  function skipOptional(now: number) {
     if (!currentQuestion?.optional || result !== null) return;
 
-    const now = Date.now();
     if (now - lastAdvanceRef.current < 350) return;
     lastAdvanceRef.current = now;
 
@@ -243,7 +256,12 @@ export default function QuestionnaireRunner<TResult>({
   return (
     <div className="nv-dass-runner" ref={runnerRef}>
       {result !== null ? (
-        renderResult({ result, answers, restart })
+        <ResultView
+          renderResult={renderResult}
+          result={result}
+          answers={answers}
+          restart={restart}
+        />
       ) : currentQuestion ? (
         <div className="nv-dass-stage">
           <div className="nv-dass-stage__top">
@@ -344,7 +362,7 @@ export default function QuestionnaireRunner<TResult>({
               <button
                 type="button"
                 className="nv-dass-btn nv-dass-btn--ghost"
-                onClick={skipOptional}
+                onClick={(event) => skipOptional(event.timeStamp)}
               >
                 ادامه بدون پاسخ
               </button>
@@ -354,7 +372,7 @@ export default function QuestionnaireRunner<TResult>({
               <button
                 type="button"
                 className="nv-dass-btn nv-dass-btn--primary"
-                onClick={confirm}
+                onClick={(event) => confirm(event.timeStamp)}
                 disabled={selected === undefined}
               >
                 ثبت آزمون و مشاهده نتیجه

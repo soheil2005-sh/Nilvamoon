@@ -47,6 +47,7 @@ import { runProviderChain } from "@/lib/ai/fallback";
 import { callProvider } from "@/lib/ai/provider";
 import {
   createQuotaContext,
+  quotaConfigError,
   readQuota,
   releaseQuota,
   reserveQuota,
@@ -491,6 +492,25 @@ export async function POST(request: Request) {
     سهمیه پیش از فراخوانی مدل رزرو می‌شود. اگر هیچ مدلی پاسخ ندهد،
     همین رزرو آزاد می‌شود تا خطای سرویس، پیام کاربر را نسوزاند.
   */
+  /*
+    در تولید، اگر راز امضای کوکی سهمیه تنظیم نشده یا کوتاه باشد،
+    سرویس به‌صورت fail-closed با ۵۰۳ پاسخ می‌دهد و هیچ مدلی صدا زده نمی‌شود.
+  */
+  const quotaConfigIssue = quotaConfigError();
+
+  if (quotaConfigIssue) {
+    console.error(`[ai] quota configuration error: ${quotaConfigIssue}`);
+
+    return Response.json(
+      {
+        error:
+          "سرویس موقتاً در دسترس نیست. چند دقیقه دیگر دوباره امتحان کن.",
+        code: "quota_unavailable",
+      },
+      { status: 503, headers: { "Cache-Control": "no-store" } }
+    );
+  }
+
   const quotaContext: QuotaContext = createQuotaContext(request);
 
   function reply(

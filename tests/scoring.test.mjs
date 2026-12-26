@@ -112,15 +112,15 @@ test("GAD-7: all answers 0, 1, 2 and 3 give 0, 7, 14 and 21", () => {
 
 test("GAD-7: score band boundaries 4/5, 9/10 and 14/15", () => {
   const cases = [
-    [4, 0, "حداقل"],
-    [5, 1, "خفیف"],
-    [9, 1, "خفیف"],
-    [10, 2, "متوسط"],
-    [14, 2, "متوسط"],
-    [15, 3, "شدید"],
+    [4, "حداقل"],
+    [5, "خفیف"],
+    [9, "خفیف"],
+    [10, "متوسط"],
+    [14, "متوسط"],
+    [15, "شدید"],
   ];
 
-  for (const [expectedScore, _value, expectedLabel] of cases) {
+  for (const [expectedScore, expectedLabel] of cases) {
     const result = scoreGad7(buildGad7AnswersWithScore(expectedScore));
     assert.equal(result.score, expectedScore);
     assert.equal(result.band.label, expectedLabel);

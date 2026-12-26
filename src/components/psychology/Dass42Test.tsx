@@ -11,7 +11,6 @@ import {
   DASS42_CONTENT,
   DASS42_OPTIONS,
   DASS42_QUESTIONS,
-  DASS42_TOTAL_QUESTIONS,
 } from "@/data/psychology-tests/dass-42";
 import { faNumber } from "@/lib/calendar";
 import { scoreDass42 } from "@/lib/dass42";

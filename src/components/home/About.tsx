@@ -1,3 +1,4 @@
+import Link from "next/link";
 
 export default function About() {
   return (
@@ -48,7 +49,7 @@ export default function About() {
           </div>
 
           <div className="nm-about-actions">
-            <a href="/experiences" className="nm-about-primary">
+            <Link href="/experiences" className="nm-about-primary">
               <span>گشت‌وگذار در نیلوا‌مون</span>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path
@@ -59,9 +60,9 @@ export default function About() {
                   strokeLinejoin="round"
                 />
               </svg>
-            </a>
+            </Link>
 
-            <a href="/magazine" className="nm-about-secondary">
+            <Link href="/magazine" className="nm-about-secondary">
               <span>مطالعه مطالب مجله</span>
 <svg
   viewBox="0 0 24 24"
@@ -77,7 +78,7 @@ export default function About() {
     strokeLinecap="round"
     strokeLinejoin="round"
   />
-</svg>            </a>
+</svg>            </Link>
           </div>
         </div>
 
@@ -95,7 +96,7 @@ export default function About() {
 
           <div className="nm-about-index-list">
 
-            <a href="/fal" className="nm-about-index-item">
+            <Link href="/fal" className="nm-about-index-item">
               <span className="nm-about-number">۰۱</span>
               <span className="nm-about-item-copy">
                 <strong>فال و تجربه‌های نمادین</strong>
@@ -117,9 +118,9 @@ export default function About() {
     strokeLinecap="round"
     strokeLinejoin="round"
   />
-</svg>            </a>
+</svg>            </Link>
 
-            <a href="/tabir-khab" className="nm-about-index-item">
+            <Link href="/tabir-khab" className="nm-about-index-item">
               <span className="nm-about-number">۰۲</span>
               <span className="nm-about-item-copy">
                 <strong>تعبیر خواب با هوش مصنوعی</strong>
@@ -141,9 +142,9 @@ export default function About() {
     strokeLinecap="round"
     strokeLinejoin="round"
   />
-</svg>            </a>
+</svg>            </Link>
 
-            <a href="/atlas" className="nm-about-index-item">
+            <Link href="/atlas" className="nm-about-index-item">
               <span className="nm-about-number">۰۳</span>
               <span className="nm-about-item-copy">
                 <strong>اطلس نمادها و نشانه‌ها</strong>
@@ -166,9 +167,9 @@ export default function About() {
     strokeLinejoin="round"
   />
 </svg>
-            </a>
+            </Link>
 
-            <a href="/magazine" className="nm-about-index-item">
+            <Link href="/magazine" className="nm-about-index-item">
               <span className="nm-about-number">۰۴</span>
               <span className="nm-about-item-copy">
                 <strong>مجله، خودشناسی و سبک زندگی</strong>
@@ -190,7 +191,7 @@ export default function About() {
     strokeLinecap="round"
     strokeLinejoin="round"
   />
-</svg>            </a>
+</svg>            </Link>
 
           </div>
 

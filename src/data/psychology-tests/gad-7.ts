@@ -163,7 +163,12 @@ export const GAD7_CONTENT: ScreeningTestContent = {
   heroTitle: "پرسشنامه اضطراب فراگیر GAD-7",
   heroDescription:
     "نگرانی و تنش گاهی بخشی از زندگی روزمره می‌شوند. پرسشنامه GAD-7 کمک می‌کند میزان فراوانی برخی نشانه‌های اضطراب را در دو هفته‌ی گذشته بررسی کنی.",
-  heroImage: "/images/psychology/tests/gad-7-hero.webp",
+  /*
+    تصویر قهرمان اختصاصی GAD-7 هنوز ساخته نشده است؛ تا آن زمان از تصویر
+    کارت تأییدشده‌ی همین آزمون استفاده می‌شود (همان تصویری که پیش‌تر
+    fallback موجود در ScreeningExperience نمایش می‌داد).
+  */
+  heroImage: "/images/psychology/tests/gad-7-card.webp",
   heroImageAlt: "تصویرسازی معرفی پرسشنامه اضطراب فراگیر GAD-7",
   cardImage: "/images/psychology/tests/gad-7-card.webp",
   questionLabel: "۷ سؤال اصلی",

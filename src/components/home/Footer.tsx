@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 function MoonLogo() {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -104,12 +106,12 @@ export default function Footer() {
   دنیای اطرافت نگاه کنی.
 </p>
 
-            <a href="/#experiences" className="nmf2-back-home">
+            <Link href="/#experiences" className="nmf2-back-home">
    تجربه‌ قابلیت های نیلوا‌مون
   <span className="nmf2-back-icon">
     <ArrowIcon />
   </span>
-</a>
+</Link>
           </div>
 
           <div className="nmf2-opening-art" aria-hidden="true">
@@ -138,7 +140,7 @@ export default function Footer() {
           <div className="nmf2-grid">
 
             {/* تاروت */}
-            <a href="/fal" className="nmf2-card nmf2-tarot">
+            <Link href="/fal" className="nmf2-card nmf2-tarot">
               <div className="nmf2-card-copy">
                 <span className="nmf2-card-kicker">فال آنلاین و نمادشناسی</span>
 <h4>فال حافظ، تاروت و قهوه</h4>
@@ -191,10 +193,10 @@ export default function Footer() {
                 <span className="nmf2-tarot-spark nmf2-spark-a" />
                 <span className="nmf2-tarot-spark nmf2-spark-b" />
               </div>
-            </a>
+            </Link>
 
             {/* هوش مصنوعی */}
-              <a href="/tabir-khab" className="nmf2-card nmf2-ai">
+              <Link href="/tabir-khab" className="nmf2-card nmf2-ai">
                 <div className="nmf2-card-copy">
               <span className="nmf2-card-kicker">تعبیر خواب و هوش مصنوعی</span>
 <h4>خوابت را با هوش مصنوعی تعبیر کن</h4>
@@ -219,10 +221,10 @@ export default function Footer() {
                 <i className="nmf2-ai-point nmf2-point-b" />
                 <i className="nmf2-ai-point nmf2-point-c" />
               </div>
-            </a>
+            </Link>
 
             {/* روان‌شناسی */}
-            <a href="/psychology" className="nmf2-card nmf2-mind">
+            <Link href="/psychology" className="nmf2-card nmf2-mind">
               <div className="nmf2-card-copy">
                <span className="nmf2-card-kicker">روانشناسی و خودشناسی</span>
 <h4>دنیای درونت را بهتر بشناس</h4>
@@ -260,10 +262,10 @@ export default function Footer() {
                 </svg>
                 <span className="nmf2-mind-ring" />
               </div>
-            </a>
+            </Link>
 
             {/* آشپزی */}
-            <a href="/cooking" className="nmf2-card nmf2-kitchen">
+            <Link href="/cooking" className="nmf2-card nmf2-kitchen">
               <div className="nmf2-card-copy">
                <span className="nmf2-card-kicker">سبک زندگی و آشپزی</span>
 <h4>لذت زندگی با آشپزی و طعم های جدید </h4>
@@ -297,7 +299,7 @@ export default function Footer() {
                   <path d="M68 146H147" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity=".45" />
                 </svg>
               </div>
-            </a>
+            </Link>
           </div>
         </section>
 
@@ -354,19 +356,19 @@ export default function Footer() {
         {/* امضای نهایی */}
         <section className="nmf2-signoff">
           <div className="nmf2-brand-area">
-            <a href="/" className="nmf2-brand" aria-label="NilvaMoon - خانه">
+            <Link href="/" className="nmf2-brand" aria-label="NilvaMoon - خانه">
               <MoonLogo />
               <span className="nmf2-brand-name">NilvaMoon</span>
               <span className="nmf2-brand-caption">A LITTLE MAGIC WITHIN</span>
-            </a>
+            </Link>
             <p>کمی جادو، کمی معنا، و جهانی برای کشف کردن.</p>
           </div>
 
           <nav className="nmf2-nav" aria-label="پیوندهای پایانی">
-            <a href="/">خانه</a>
-            <a href="/fal">تجربه‌ها</a>
-            <a href="/magazine">مجله</a>
-            <a href="/#about">درباره نیلوا‌مون</a>
+            <Link href="/">خانه</Link>
+            <Link href="/fal">تجربه‌ها</Link>
+            <Link href="/magazine">مجله</Link>
+            <Link href="/#about">درباره نیلوا‌مون</Link>
           </nav>
         </section>
 <div className="nmf2-bottom">

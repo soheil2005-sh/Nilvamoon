@@ -11,7 +11,6 @@ import {
 } from "@/components/sections/SectionParts";
 import FortunePageShell from "@/components/fortune/shared/FortunePageShell";
 import { publishedPsychologyTests } from "@/data/psychology";
-import { faNumber } from "@/lib/calendar";
 import { breadcrumbJsonLd, webPageJsonLd } from "@/lib/seo";
 import PsychologyArticleCard from "@/components/psychology/PsychologyArticleCard";
 

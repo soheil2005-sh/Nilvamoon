@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "prepare:deploy": "node scripts/prepare-deploy.mjs",
     "test:scoring": "node --import ./tests/register-loader.mjs --test tests/scoring.test.mjs"
   },
   "dependencies": {

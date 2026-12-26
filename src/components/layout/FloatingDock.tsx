@@ -143,24 +143,24 @@ export default function FloatingDock() {
     animateTo(index);
   }
 
-  // اندازه‌گیری با offset (نه getBoundingClientRect) تا تحت تأثیر scale موبایل نباشد
-  function measure() {
-    const bar = barRef.current;
-    const tabs = tabsRef.current;
-    if (!bar || !tabs) return;
-
-    widthRef.current = bar.offsetWidth;
-    centersRef.current = tabRefs.current.map((tab) => {
-      if (!tab) return 0;
-      return tabs.offsetLeft + tab.offsetLeft + tab.offsetWidth / 2;
-    });
-    xRef.current = centersRef.current[selectedRef.current] ?? 0;
-    targetRef.current = xRef.current;
-    velocityRef.current = 0;
-    render();
-  }
-
   useLayoutEffect(() => {
+    // اندازه‌گیری با offset (نه getBoundingClientRect) تا تحت تأثیر scale موبایل نباشد
+    function measure() {
+      const bar = barRef.current;
+      const tabs = tabsRef.current;
+      if (!bar || !tabs) return;
+
+      widthRef.current = bar.offsetWidth;
+      centersRef.current = tabRefs.current.map((tab) => {
+        if (!tab) return 0;
+        return tabs.offsetLeft + tab.offsetLeft + tab.offsetWidth / 2;
+      });
+      xRef.current = centersRef.current[selectedRef.current] ?? 0;
+      targetRef.current = xRef.current;
+      velocityRef.current = 0;
+      render();
+    }
+
     measure();
     const ro = new ResizeObserver(() => {
       measure();
