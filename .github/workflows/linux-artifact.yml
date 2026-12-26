@@ -1,0 +1,74 @@
+name: Build Linux x64 production artifact
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build with Webpack
+        env:
+          NEXT_PUBLIC_SITE_URL: https://nilvamoon.ir
+          NEXT_PUBLIC_IS_LIVE: "false"
+        run: npx next build --webpack
+
+      - name: Prepare deploy package
+        run: node scripts/prepare-deploy.mjs --skip-build
+
+      - name: Verify Tailwind classes in production CSS
+        run: |
+          set -e
+          for c in flex grid gap-4 px-4 mx-auto; do
+            if grep -q "\.$c{" .next/static/css/*.css; then
+              echo "OK: .$c"
+            else
+              echo "MISSING: .$c"
+              exit 1
+            fi
+          done
+          echo "--- samples ---"
+          grep -ho "\.flex{[^}]*}" .next/static/css/*.css | head -1
+          grep -ho "\.grid{[^}]*}" .next/static/css/*.css | head -1
+          grep -ho "\.gap-4{[^}]*}" .next/static/css/*.css | head -1
+          grep -ho "\.px-4{[^}]*}" .next/static/css/*.css | head -1
+          grep -ho "\.mx-auto{[^}]*}" .next/static/css/*.css | head -1
+
+      - name: Check for Windows-specific paths
+        run: |
+          if grep -rl 'C:\\' .next/standalone --include='*.js' --include='*.json' > /tmp/winpaths.txt; then
+            echo "WARNING: Windows paths found in:"
+            cat /tmp/winpaths.txt
+          else
+            echo "OK: no Windows paths found"
+          fi
+
+      - name: Check native binaries are Linux x64
+        run: |
+          ls .next/standalone/node_modules/@next/ 2>/dev/null || true
+          ls .next/standalone/node_modules/sharp 2>/dev/null || true
+          file .next/standalone/node_modules/@next/swc-linux-x64-gnu/*.node 2>/dev/null || true
+
+      - name: Make ZIP
+        run: |
+          set -e
+          rm -rf .next/cache .next/dev
+          zip -qr nilvamoon-next-linux-x64.zip .next
+          ls -lh nilvamoon-next-linux-x64.zip
+          unzip -l nilvamoon-next-linux-x64.zip | tail -3
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nilvamoon-next-linux-x64
+          path: nilvamoon-next-linux-x64.zip
+          retention-days: 3
